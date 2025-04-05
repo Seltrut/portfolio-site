@@ -1,0 +1,105 @@
+{% extends "master.html" %}
+{% load static %}
+{% block title %}
+    Images
+{% endblock %}
+
+{% block styles %}
+    <!-- <link rel="stylesheet" href="{% static 'item_card.css' %}"/> -->
+    <link rel="stylesheet" href="{% static 'mosaic_render.css' %}"/>
+{% endblock %}
+
+{% block script %}
+<script>
+    function highlightAll(classname) {
+        var highlights = document.querySelectorAll('.' + classname)
+        highlights.forEach(element => {
+            console.log(element.classList);
+            element.style.border="3px solid red";
+    })
+    }
+
+    function removeHighlight(classname) {
+        var highlights = document.querySelectorAll('.' + classname);
+        highlights.forEach(element =>{
+            element.style.border="3px solid black";
+        })
+    }
+
+
+    $("#focus-panel").hide();
+
+    $(document).on('click',function(e){
+        if (!$('#focus-panel').is(e.target) && $('#focus-panel').has(e.target).length === 0 && !$('.mosaic-panel').is(e.target) && $('.mosaic-panel').has(e.target).length === 0){
+            $("#focus-panel").hide();
+            }
+        else{
+            $("#focus-panel").children().hide();
+            let x = e.target.attributes.getNamedItem('x').value
+            let y = e.target.attributes.getNamedItem('y').value
+            $('#directions-' + y + '-' + x).show()
+            $("#focus-panel").show();
+            location.hash = "instructions"
+            }
+    });
+</script>
+{% endblock %}
+
+
+{% block content %}
+    <h2>This is the image in mosaic lego form</h2>
+    <div class="mosaic">
+    {% for row in panels %}
+            {% for col in row %}
+                <img id="panel-{{forloop.parentloop.counter}}-{{forloop.counter}}" class="mosaic-panel" src="{{ col }}" role="button" x="{{forloop.counter}}" y="{{forloop.parentloop.counter}}" />
+            {% endfor %}
+        <!-- </div> -->
+            <br>
+    {% endfor %}
+    </div>
+    <div id="instructions" class="container-fluid">
+        <div class="row">
+            <h1>Instructions</h1>
+        </div>
+        <div class="row">
+        <div class="col-2"></div>
+        <div class="col-6 rounded" style="background-color: lightgray;">
+            <div id="focus-panel" style="display: none;">
+                {% for row in color_data%}
+                    {% for col in row %}
+                    <div id="directions-{{forloop.parentloop.counter}}-{{forloop.counter}}" style="display: none;">
+                        {% for color_row in col%}
+                            {% for color_col in color_row%}
+                                <div class="circle color-{{color_col|lower}}" style="display: table-cell; background-color: #{{color_col}};" >
+                                </div>
+                            {% endfor %}
+                            <br>&nbsp;
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        </div>
+        <div class="col-2"></div>
+        
+        </div>
+    </div>
+    <div class="scroll col-1">
+        {% for piece, info in pieces.items %}
+            <div  class="circle color-{{info.color|lower}}" style="background-color: #{{info.color}};" onmouseover="highlightAll('color-{{info.color|lower}}')" onmouseout="removeHighlight('color-{{info.color|lower}}')">
+                
+            </div>
+            <div style="display:table-cell">
+                Amount: {{info.amount}}
+                <br>
+                <a href="https://www.lego.com/en-us/pick-and-build/pick-a-brick?query={{piece}}&selectedElement={{piece}}" target="LegoTab">Buy from Lego</a>
+                <br>
+                <!-- <a href="#">Buy from BrickLink</a>
+                <br>
+                <a href="#">Buy from BrickOwl</a>
+                <br> -->
+            </div>
+            <br>
+        {% endfor %}
+        </div>
+{% endblock %}

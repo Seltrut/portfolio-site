@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>{% block title %}{% endblock %}</title>
+        {% load bootstrap5 %}
+        {% bootstrap_css %}
+        {% bootstrap_javascript %}
+        {% block styles %}
+        {% endblock %}
+        <!--link rel="stylesheet" href="{% static 'mystyles.css' %}" -->
+        <link rel="stylesheet" href="{% static 'nav.css' %}"/>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        {% block script %}
+        {% endblock %}
+    </head>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+    <body>
+        <div>
+          <!-- <nav class="navbar navbar-expand-lg navbar-scroll fixed-top shadow-0 border-bottom border-dark" data-mdb-navbar-init>
+            <div class="container">
+              <a class="navbar-brand" href="#!"><i class="fab fa-mdb fa-4x"></i></a>
+              <button class="navbar-toggler" type="button" data-mdb-collapse-init
+                data-mdb-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto">
+                  <li class="nav-item">
+                    <a class="nav-link" href="#!">Our Story</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      Projects
+                    </a>
+                    <ul class="dropdown-menu nav-dropdown" aria-labelledby="navbarDropdown" >
+                      <li><a class="dropdown-item" href="/upload">Lego Pixel Art</a></li>
+                      <li><a class="dropdown-item" href="#">Crosswords</a></li>
+                      <li><hr class="dropdown-divider"></li>
+                      <li><a class="dropdown-item" href="/horoscope">Horoscope</a></li>
+                    </ul>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#!">Write</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#!">Sign In</a>
+                  </li>
+                  <button type="button" class="btn btn-dark ms-3">Get Started</button>
+                </ul>
+              </div>
+            </div>
+          </nav> -->
+            
+            <nav class="navbar navbar-expand-lg navbar-light fixed-top navbar-scroll shadow-0 border-bottom" data-mdb-navbar-init>
+                <div class="container-fluid container-fill">
+                  <a class="navbar-brand" href="#"></a>
+                  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                  </button>
+                  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                      <li class="nav-item">
+                        <a class="nav-link link-light" aria-current="page" href="/">About</a>
+                      </li>
+                      <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                          Projects
+                        </a>
+                        <ul class="dropdown-menu nav-dropdown" aria-labelledby="navbarDropdown" >
+                          <li><a class="dropdown-item" href="/upload">Lego Pixel Art</a></li>
+                          <li><a class="dropdown-item" href="#">Crosswords</a></li>
+                          <li><hr class="dropdown-divider"></li>
+                          <li><a class="dropdown-item" href="/horoscope">Horoscope</a></li>
+                        </ul>
+                      </li>
+                      <!-- <li class="nav-item hover-overlay">
+                        <a class="nav-link " href="/members">Members</a>
+                      </li> -->
+                      <li class="nav-item">
+                        <a class="nav-link link-light" href="/inventory">Shop</a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </nav>
+              {% block content %}
+              {% endblock %}
+        </div>
+    </body>
+</html>

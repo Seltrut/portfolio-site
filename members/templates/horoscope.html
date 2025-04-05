@@ -1,0 +1,58 @@
+{% extends "master.html" %}
+{% load static %}
+{% block title %}
+    Horoscope
+{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'horoscope.css' %}"/>
+{% endblock %}
+
+{% block content %}
+    <script>
+        astro_dict={ 
+                "Aries":"{{data.Aries | safe}}", 
+                "Taurus":"{{data.Taurus | safe}}", 
+                "Gemini":"{{data.Gemini | safe}}", 
+                "Cancer":"{{data.Cancer | safe}}", 
+                "Leo":"{{data.Leo | safe}}", 
+                "Virgo":"{{data.Virgo | safe}}", 
+                "Libra":"{{data.Libra | safe}}", 
+                "Scorpio":"{{data.Scorpio | safe}}", 
+                "Saggittarius":"{{data.Saggittarius | safe}}", 
+                "Capricorn":"{{data.Capricorn | safe}}", 
+                "Aquarius":"{{data.Aquarius | safe}}", 
+                "Pisces":"{{data.Pisces | safe}}", 
+        };
+        //Swap the picture and horoscope text to the chosen zodiac sign
+        function displaySign() {
+            let selector = document.getElementById("id_select_your_sign")
+            let sign = selector.options[selector.selectedIndex].text
+            document.getElementById("zodiac-img").src = "../media/astro/" + sign + ".png"
+            document.getElementById("zodiac-img").alt = sign
+            horoscopeText = document.getElementById("horoscope");
+            horoscopeText.innerHTML = astro_dict[sign];
+            
+            let data = document.getElementById("hiddendiv")
+            data.classList.remove("is-hidden")
+        }
+    </script>
+    <form id="choose-horoscope" action="/horoscope/" method="post" enctype="multipart/form-data" onchange="this.form.submit()">
+        {% csrf_token %}
+        <div class="select-wrapper form-column form-column-field">
+            <body class="custom-select custom-select-sm" id="sign-select" onChange="displaySign();" onload="displaySign();"  defer>
+                {{ form.select_your_sign }}
+            </body>
+        </div>
+    </form>
+    <div id="horoscope-container" class="container-fluid" style="color: white; background-color: cyan; position: fixed; top: 0; left: 0;">
+        <img id="zodiac-img" src="" alt="">
+        <div>
+            <div id="horoscope" style="color: black;"></div>
+        </div>
+        <p style="color:white;" id="horoscope-text"></p>
+    </div>
+    <div id="hiddendiv" class="is-hidden" style="z-index: 10; color: black; position:fixed; top: 40%; left: 40%;" >
+        <div>This is some dumb data I want to show but not really</div>
+    </div>
+{% endblock %}

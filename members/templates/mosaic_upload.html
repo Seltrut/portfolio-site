@@ -1,0 +1,21 @@
+{% extends "master.html" %}
+{% load static %}
+{% block title %}
+    Images
+{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'item_card.css' %}"/>
+{% endblock %}
+
+{% block content %}
+    <h2>This is where you'll upload an image</h2>
+
+    <div>
+        {{other_data}}
+    </div>
+    <form action="" method="post" enctype="multipart/form-data" class="dropzone">
+        {% csrf_token %}
+        <button type="submit">Upload</button>
+    </form>
+{% endblock %}

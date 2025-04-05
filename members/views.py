@@ -1,0 +1,126 @@
+from django.shortcuts import render, redirect
+from django.http import HttpResponse
+from django.template import loader
+from .models import Member, Item, UploadedImage, UserDetails, Horoscope, LegoBrick
+from .forms import UploadImageForm, AstroForm
+from .services import MosaicMakerService
+from .helpers import AstroHelper, ImageDisplayHelper
+from datetime import date
+import cv2
+
+
+def members(request):
+    mymembers = Member.objects.all().values()
+    template = loader.get_template('all_members.html')
+    context = {
+        'mymembers': mymembers
+    }
+    return HttpResponse(template.render(context, request))
+
+#Storefront inventory
+def inventory(request):
+    inventory = Item.objects.all().values()
+    template = loader.get_template('inventory.html')
+    context = {
+        'inventory': inventory
+    }
+    return HttpResponse(template.render(context, request))
+
+def details(request, slug):
+    mymember = Member.objects.get(slug=slug)
+    template = loader.get_template('details.html')
+    context = {
+        'mymember': mymember,
+    }
+    return HttpResponse(template.render(context, request))
+
+#Storefront individual listing
+def listing(request, slug):
+    item = Item.objects.get(slug=slug)
+    #item_details.html does not exist yet
+    template = loader.get_template('item_details.html')
+    context = {
+        'item': item,
+    }
+    return HttpResponse(template.render(context, request))
+
+def main(request):
+    template = loader.get_template('main.html')
+    context = {
+        'authenticated': request.user.is_authenticated,
+    }
+    return HttpResponse(template.render())
+
+#Testing for portfolio site
+def upload_image(request):    
+    if request.method == 'POST':
+        service = MosaicMakerService()
+        pieces_dict, mosaic = service.create_mosaic_from_image(request.FILES.get('image'))
+        piece_data = {}
+        for piece in pieces_dict.keys():
+            piece_data[piece] = {
+                'amount': pieces_dict[piece],
+                'color': LegoBrick.objects.get(lego_id=piece).hex_cd,
+            }
+
+        display_helper = ImageDisplayHelper()
+        
+        mosaic_panels = [[display_helper.numpy_to_uri(cv2.cvtColor(mosaic[x][y].image, cv2.COLOR_BGR2RGB) ) for x in range(len(mosaic))] for y in range(len(mosaic[0]))]
+        color_data = [[get_panel_data(mosaic[x][y]) for x in range(len(mosaic))] for y in range(len(mosaic[0]))]
+        template = loader.get_template('mosaic_render.html')
+        context = {
+            'panels': mosaic_panels,
+            'color_data': color_data,
+            'pieces' : piece_data
+        }
+        return HttpResponse(template.render(context, request))
+    else:
+        form = UploadImageForm()
+        images = UploadedImage.objects.filter(user=request.user) if request.user.is_authenticated else UploadedImage.objects.all()
+        template = loader.get_template('upload_image.html')
+        context = {
+            'form': form,
+            'images': images
+        }
+        return HttpResponse(template.render(context, request))
+        
+def success(request):
+    return HttpResponse('successfully uploaded')
+
+def astro(request):
+    astro_helper = AstroHelper()
+    zodiac_date = UserDetails.objects.all().get(user=request.user).date_of_birth if request.user.is_authenticated else date.today()
+    zodiac_sign = astro_helper.find_zodiac_sign(zodiac_date.day, zodiac_date.month)
+    form = AstroForm(initial = {'select_your_sign' : Horoscope.objects.all().get(sign=zodiac_sign)})
+
+    horoscope_data = dict()
+    for entry in Horoscope.objects.all():
+        horoscope_data[entry.sign] = entry.today
+
+    template = loader.get_template('horoscope.html')
+    context = {
+        'form': form,
+        'data': horoscope_data,
+    }
+    
+    return HttpResponse(template.render(context, request))
+
+def mosaic(request):
+    if request.method == 'POST':
+        template = loader.get_template('mosaic_render.html')
+        context = {
+            'data':'This is the page when the mosaic is rendered' 
+        }
+    else:
+        template = loader.get_template('mosaic_upload.html')
+        context = {
+            'other_data':'This is the page before the image is uploaded' 
+        }
+    return HttpResponse(template.render(context, request))
+
+
+def get_panel_data(panel): 
+    panel_data =[[panel.pieces[x][y].hex_cd for x in range(len(panel.pieces))] for y in range(len(panel.pieces[0]))]
+    return panel_data
+# 
+# Create your views here.

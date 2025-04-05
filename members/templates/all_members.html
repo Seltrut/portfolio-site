@@ -1,0 +1,33 @@
+{% extends "master.html" %}
+
+{% block title %}
+    My Tennis Club - List of all Members
+{% endblock %}
+
+
+{% block content %}
+    <div class="mycard">
+        <h1>Members</h1>
+        <div role="tabpanel" class="container">
+            <div class="list-group" id="list-tab" role="tablist" style="width: 30%;">
+            {% for x in mymembers %}
+                {% if forloop.first%}
+                    <a class="list-group-item list-group-item-action active" id="list-{{x.slug}}-list" data-bs-toggle="list" href="#{{x.slug}}-tab" role="tab" aria-controls="list-{{x.slug}}">{{ x.firstname }} {{ x.lastname }}</a>
+                {% else %}
+                    <a class="list-group-item list-group-item-action" id="list-{{x.slug}}-list" data-bs-toggle="list" href="#{{x.slug}}-tab" role="tab" aria-controls="list-{{x.slug}}">{{ x.firstname }} {{ x.lastname }}</a>
+                {% endif %}
+            {% endfor %}
+            </div>
+
+            <div class="tab-content" style="width: 30%;">
+                {% for x in mymembers %}
+                    {% if forloop.first%}
+                        {% include "member_card.html" with is_active=" show active"%}
+                    {% else %}
+                        {% include "member_card.html" with is_active=""%}
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>     
+    </div>
+{% endblock %}

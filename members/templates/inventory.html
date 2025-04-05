@@ -1,0 +1,25 @@
+{% extends "master.html" %}
+{% load static %}
+{% block title %}
+    Inventory
+{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'item_card.css' %}"/>
+{% endblock %}
+
+{% block content %}
+    <div class="inventory">
+        <div id="cards_landscape_wrap-2">
+            <div class="container">
+                <!-- Card presume start of for loop-->
+                <div class="row justify-content-around">
+                {% for x in inventory %}
+                    {% include "item_card.html" %}
+                {% endfor %}
+                </div>
+                <!-- End of card -->
+            </div>
+        </div>
+    </div>
+{% endblock %}

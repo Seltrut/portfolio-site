@@ -1,0 +1,32 @@
+from django.contrib import admin
+from .models import Member, Item, UploadedImage, Horoscope, UserDetails, LegoBrick
+
+
+# Register your models here.
+
+class MemberAdmin(admin.ModelAdmin):
+    list_display = ('firstname', 'lastname', 'joined_date')
+    prepopulated_fields = {'slug': ('firstname', 'lastname')}
+
+class ItemAdmin(admin.ModelAdmin):
+    list_display = ('title', 'desc')
+    prepopulated_fields = {'slug': ('title', 'desc')}
+
+class UploadedImageAdmin(admin.ModelAdmin):
+    list_display = ('image', 'user', 'uploadDtTm')
+
+class HoroscopeAdmin(admin.ModelAdmin):
+    list_display = ('horoscope_id', 'sign', 'today', 'tomorrow')
+
+class UserDetailsAdmin(admin.ModelAdmin):
+    list_display = ('user', 'date_of_birth')
+
+class LegoBrickAdmin(admin.ModelAdmin):
+    list_display = ('brick_id', 'lego_id','rebrick_id', 'piece_id', 'name', 'hex_cd')
+
+admin.site.register(Member, MemberAdmin)
+admin.site.register(Item, ItemAdmin)
+admin.site.register(UploadedImage, UploadedImageAdmin)
+admin.site.register(Horoscope, HoroscopeAdmin)
+admin.site.register(UserDetails, UserDetailsAdmin)
+admin.site.register(LegoBrick, LegoBrickAdmin)

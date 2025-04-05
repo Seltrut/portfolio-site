@@ -1,0 +1,22 @@
+{% extends "master.html" %}
+{% load static %}
+{% block title %}
+    Login
+{% endblock %}
+
+<!-- {% block styles %}
+    <link rel="stylesheet" href="{% static 'item_card.css' %}"/>
+{% endblock %} -->
+
+{% block content %}
+    <h2>Log In</h2>
+    {% if user.is_authenticated %}
+        <p>You are already logged in as {{request.user.username}}</p>
+    {% else %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Log In</button>
+    </form>
+    {% endif %}
+{% endblock %}

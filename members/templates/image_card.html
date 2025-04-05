@@ -1,0 +1,20 @@
+<div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
+    <a href="">
+        <div class="card-flyer">
+            <div class="text-box">
+                <div class="image-box">
+                    <img src='../../media/{{x.image}}' alt="" class="h-100"/>
+                </div>
+                <div class="text-container">
+                    {% if x.user %}
+                    <h6>{{x.user}}</h6>
+                    {%else%}
+                    <h6>{{x.uploadDtTm}}</h6>
+                    {% endif %}
+                    
+                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+                </div>
+            </div>
+        </div>
+    </a>
+</div>
