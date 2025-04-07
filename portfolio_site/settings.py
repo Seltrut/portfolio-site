@@ -120,17 +120,6 @@ if IS_HEROKU_APP:
 else:
     DATABASES = {
     'default': {
-        # 'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        # 'NAME': 'dabgtv13jsag9',
-        # 'USER': 'uagsu52rod8p92',
-        # 'PASSWORD': 'passp6e3b7f7fd99b401f74a5edd29b84a207140b6d1650fd422acb20d61c51350183',
-        # 'HOST': 'cf980tnnkgv1bp.cluster-czrs8kj4isg7.us-east-1.rds.amazonaws.com',
-        # 'PORT': '5432'
-        #superuser:
-        #user: matt
-        #pass: matt
-        #email: mb@matt.com
-
         #SQLite config (original)
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
