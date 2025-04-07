@@ -12,7 +12,7 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 
 from pathlib import Path
 from django.contrib.auth.decorators import login_required
-import os
+import os, dj_database_url
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -25,7 +25,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-d)+)r=8ewu4o_w(%4je62e^2!$i4qou)ur3q66vf5zjb1@lows'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
+
+# The `DYNO` env var is set on Heroku CI, but it's not a real Heroku app, so we have to
+# also explicitly exclude CI:
+# https://devcenter.heroku.com/articles/heroku-ci#immutable-environment-variables
+IS_HEROKU_APP = "DYNO" in os.environ and "CI" not in os.environ
 
 ALLOWED_HOSTS = ['*']
 
@@ -79,18 +84,52 @@ WSGI_APPLICATION = 'portfolio_site.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
-DATABASES = {
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql_psycopg2',
+#         'NAME': 'dabgtv13jsag9',
+#         'USER': 'uagsu52rod8p92',
+#         'PASSWORD': 'passp6e3b7f7fd99b401f74a5edd29b84a207140b6d1650fd422acb20d61c51350183',
+#         'HOST': 'cf980tnnkgv1bp.cluster-czrs8kj4isg7.us-east-1.rds.amazonaws.com',
+#         'PORT': '5432'
+#         #superuser:
+#         #user: matt
+#         #pass: matt
+#         #email: mb@matt.com
+
+#         #SQLite config (original)
+#         # 'ENGINE': 'django.db.backends.sqlite3',
+#         # 'NAME': BASE_DIR / 'db.sqlite3',
+#     }
+# }
+
+if IS_HEROKU_APP:
+    # In production on Heroku the database configuration is derived from the `DATABASE_URL`
+    # environment variable by the dj-database-url package. `DATABASE_URL` will be set
+    # automatically by Heroku when a database addon is attached to your Heroku app. See:
+    # https://devcenter.heroku.com/articles/provisioning-heroku-postgres#application-config-vars
+    # https://github.com/jazzband/dj-database-url
+    DATABASES = {
+        "default": dj_database_url.config(
+            env="DATABASE_URL",
+            conn_max_age=600,
+            conn_health_checks=True,
+            ssl_require=True,
+        ),
+    }
+else:
+    DATABASES = {
     'default': {
-        # 'ENGINE': 'django.db.backends.postgresql',
-        # 'NAME': 'postgres',
-        # 'USER': 'masteruser',
-        # 'PASSWORD': 'password',
-        # 'HOST': 'w3-django-project.cz7i8r2m0ulz.us-east-2.rds.amazonaws.com',
+        # 'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        # 'NAME': 'dabgtv13jsag9',
+        # 'USER': 'uagsu52rod8p92',
+        # 'PASSWORD': 'passp6e3b7f7fd99b401f74a5edd29b84a207140b6d1650fd422acb20d61c51350183',
+        # 'HOST': 'cf980tnnkgv1bp.cluster-czrs8kj4isg7.us-east-1.rds.amazonaws.com',
         # 'PORT': '5432'
-        ##superuser:
-        ##user: matt
-        ##pass: matt
-        ##email: mb@matt.com
+        #superuser:
+        #user: matt
+        #pass: matt
+        #email: mb@matt.com
 
         #SQLite config (original)
         'ENGINE': 'django.db.backends.sqlite3',
