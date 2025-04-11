@@ -25,7 +25,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-d)+)r=8ewu4o_w(%4je62e^2!$i4qou)ur3q66vf5zjb1@lows'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 # The `DYNO` env var is set on Heroku CI, but it's not a real Heroku app, so we have to
 # also explicitly exclude CI:
@@ -83,25 +83,6 @@ WSGI_APPLICATION = 'portfolio_site.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
-
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.postgresql_psycopg2',
-#         'NAME': 'dabgtv13jsag9',
-#         'USER': 'uagsu52rod8p92',
-#         'PASSWORD': 'passp6e3b7f7fd99b401f74a5edd29b84a207140b6d1650fd422acb20d61c51350183',
-#         'HOST': 'cf980tnnkgv1bp.cluster-czrs8kj4isg7.us-east-1.rds.amazonaws.com',
-#         'PORT': '5432'
-#         #superuser:
-#         #user: matt
-#         #pass: matt
-#         #email: mb@matt.com
-
-#         #SQLite config (original)
-#         # 'ENGINE': 'django.db.backends.sqlite3',
-#         # 'NAME': BASE_DIR / 'db.sqlite3',
-#     }
-# }
 
 if IS_HEROKU_APP:
     # In production on Heroku the database configuration is derived from the `DATABASE_URL`
