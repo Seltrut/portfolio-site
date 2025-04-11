@@ -125,3 +125,9 @@ class ImageDisplayHelper():
     def numpy_to_uri(self, numpy_image):
         image = self.numpy_to_image(numpy_image)
         return self.image_to_uri(image)
+    
+class DataHelper():
+
+    def save_all(new_entries):
+        for entry in new_entries:
+            entry.save()

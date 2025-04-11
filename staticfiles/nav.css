@@ -1,15 +1,15 @@
-dropdown-item:hover {
+/* dropdown-item:hover {
     background-color:  rgb(112, 74, 155);
     color: white;
-}
+} */
 
 .dropdown-item {
-    color: white;
+    color: #DCDBCD;
 }
 
 .nav-dropdown {
     background-color: rgb(154, 99, 218);
-    color: white;
+    color: #DCDBCD;
 }
 
 /*
@@ -21,19 +21,21 @@ nav {
 .navbar-scroll .nav-link,
 .navbar-scroll .navbar-toggler-icon,
 .navbar-scroll .navbar-brand {
-  color: #262626;
+  color: #DCDBCD;
 }
 
 /* Color of the navbar BEFORE scroll */
 .navbar-scroll {
-  background-color: #FFC017;
+  /* background-color: #ECB686; */
+  background-color: #5A7C8D;
+  color: #DCDBCD;
 }
 
 /* Color of the links AFTER scroll */
 .navbar-scrolled .nav-link,
 .navbar-scrolled .navbar-toggler-icon,
 .navbar-scroll .navbar-brand {
-  color: #262626;
+  color: #DCDBCD;
 }
 
 /* Color of the navbar AFTER scroll */
@@ -50,4 +52,5 @@ nav {
   font-size: unset;
   height: 3.5rem;
 }
+
 

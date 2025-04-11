@@ -1,0 +1,31 @@
+{% extends "master.html" %}
+{% load static %}
+{% block title %}
+    Matt Bolopue
+{% endblock %}
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'landing.css' %}"/>
+{% endblock %}
+
+{% block content %}
+    <section id="intro" style="margin-top: 5rem;">
+        <h1>This is the about section</h1>
+        <div class="rounded-3" style="margin-right: 20vw; background-color: tan; border: 3px rgb(138, 117, 91) solid; width: 40vw; height: 30vh;"></div>
+    </section>
+     <section id="about" style="display: inline-block;">
+        <h1>This is the about section</h1>
+     </section>
+
+     <section id="projects">
+        <h1>This is the project section</h1>
+     </section>
+
+     <section id="contact">
+        <h1>This is the contact section</h1>
+     </section>
+
+     <section id="shop">
+        <h1>This is the shop section</h1>
+     </section>
+
+{% endblock %}

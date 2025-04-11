@@ -1,7 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
 from django.conf import settings
-# from taggit.managers import TaggableManager
+from taggit.managers import TaggableManager
 
 # Create your models here.
 class Member(models.Model):
@@ -35,7 +35,6 @@ class Horoscope(models.Model):
     horoscope_id = models.AutoField(primary_key=True)
     sign = models.CharField(max_length=20)
     today = models.CharField(max_length=1000)
-    tomorrow = models.CharField(max_length=1000)
 
     def __str__(self) -> str:
         return f'{self.sign}'
@@ -43,7 +42,7 @@ class Horoscope(models.Model):
 class HoroscopeHist(models.Model):
     horo_hist_id = models.IntegerField(primary_key=True)
     sign = models.CharField(max_length=20)
-    date = models.DateField()
+    date = models.DateField(auto_now_add=True)
     horoscope = models.CharField(max_length=1000)
 
     def __str__(self) -> str:
@@ -107,6 +106,8 @@ class UserDetails(models.Model):
 # class Organization(models):
 #     org_id = models.IntegerField(primary_key=True)
 #     name = models.CharField(max_length=100)
+#     rating = mo
+    # rating = models.FloatField(validators=[MinValueV])
 
 #     pass
 
@@ -117,6 +118,7 @@ class UserDetails(models.Model):
 #     date_time = models.DateTimeField(auto_now_add=True)
 #     content = models.TextField()
 #     interview = models.BooleanField(null=False, default=False)
+
 class LegoBrick(models.Model):
     brick_id = models.AutoField(primary_key=True)
     rebrick_id = models.IntegerField(null=False)
@@ -136,3 +138,12 @@ class Things(models.Model):
 
     def __str__(self):
         return f'{self.name}'
+    
+class Ornament(models.Model):
+    ornament_id = models.AutoField(primary_key=True)
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, null=True, on_delete=models.CASCADE, db_column='user')
+    name = models.CharField(max_length=255)
+    desc = models.CharField(max_length=1000)
+    last_used = models.DateField(auto_now_add=True)
+    image = models.ImageField(upload_to=f'uploads/ornaments/', null=True)
+    # tags = TaggableManager()

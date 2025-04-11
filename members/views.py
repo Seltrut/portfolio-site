@@ -44,8 +44,8 @@ def listing(request, slug):
     }
     return HttpResponse(template.render(context, request))
 
-def main(request):
-    template = loader.get_template('main.html')
+def landing(request):
+    template = loader.get_template('landing.html')
     context = {
         'authenticated': request.user.is_authenticated,
     }
