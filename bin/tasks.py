@@ -1,15 +1,17 @@
-from .constants import zodiac_signs, tone_modifiers, weird_modifiers
+from ..members.constants import zodiac_signs, tone_modifiers, weird_modifiers
 import openai
 from openai import OpenAI
 from random import randrange, choice
-from .models import Horoscope, HoroscopeHist
-from .helpers import DataHelper
+from ..members.models import Horoscope, HoroscopeHist
+from ..members.helpers import DataHelper
 
 
 client = OpenAI(
     # This is the default and can be omitted
     api_key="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",
 )
+
+
 
 def get_horoscopes():
     Horoscope.objects.all()
@@ -25,22 +27,18 @@ def get_horoscopes():
     DataHelper.save_all(histories)
 
 def ask_chatgpt_for_horoscope(sign: str):
-    tone = '' if randrange(10) % 2 is 0 else choice(tone_modifiers)
+    tone = '' if randrange(10) % 2 == 0 else choice(tone_modifiers)
     weird = choice(weird_modifiers)
-    input = 'Give me a ' + tone + ' horoscope for ' + sign + ' ' + weird
+    prompt = 'Give me a ' + tone + ' horoscope for ' + sign + ' ' + weird
     response = client.responses.create(
         model="gpt-4o",
-        instructions="You are a coding assistant that talks like a pirate.",
-        input="How do I check if a Python object is an instance of a class?",
+        input=prompt,
     )
     return response.output_text
 
 
 openai.api_key = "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"
 def get_horoscope(sign: str):
-
-
-
     response = client.responses.create(
         model="gpt-4o",
         instructions="You are a coding assistant that talks like a pirate.",
@@ -48,3 +46,5 @@ def get_horoscope(sign: str):
     )
 
     print(response.output_text)
+
+get_horoscopes()
