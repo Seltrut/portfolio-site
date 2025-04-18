@@ -1,24 +1,21 @@
-from ..members.constants import zodiac_signs, tone_modifiers, weird_modifiers
+from members.constants import tone_modifiers, weird_modifiers
 import openai
 from openai import OpenAI
 from random import randrange, choice
-from ..members.models import Horoscope, HoroscopeHist
-from ..members.helpers import DataHelper
+from members.models import Horoscope, HoroscopeHist
+from members.helpers import DataHelper
+import os
 
 
 client = OpenAI(
-    # This is the default and can be omitted
-    api_key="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",
+    api_key=os.environ.get('OPENAI_API_KEY'),
 )
-
-
 
 def get_horoscopes():
     Horoscope.objects.all()
     histories = []
     for entry in Horoscope.objects.all():
         sign = entry.sign
-        old = entry.today
         horoscope = ask_chatgpt_for_horoscope(sign)
         history = HoroscopeHist(sign=sign, horoscope=horoscope)
         histories.append(history)
@@ -47,4 +44,6 @@ def get_horoscope(sign: str):
 
     print(response.output_text)
 
-get_horoscopes()
+if __name__ == '__main__':
+    get_horoscopes()
+    ##add additional tasks here

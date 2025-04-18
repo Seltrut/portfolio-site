@@ -1,0 +1,56 @@
+/* dropdown-item:hover {
+    background-color:  rgb(112, 74, 155);
+    color: white;
+} */
+
+.dropdown-item {
+    color: #DCDBCD;
+}
+
+.nav-dropdown {
+    background-color: rgb(154, 99, 218);
+    color: #DCDBCD;
+}
+
+/*
+nav {
+    border-radius: 10px;
+} */
+
+/* Color of the links BEFORE scroll */
+.navbar-scroll .nav-link,
+.navbar-scroll .navbar-toggler-icon,
+.navbar-scroll .navbar-brand {
+  color: #DCDBCD;
+}
+
+/* Color of the navbar BEFORE scroll */
+.navbar-scroll {
+  /* background-color: #ECB686; */
+  background-color: #5A7C8D;
+  color: #DCDBCD;
+}
+
+/* Color of the links AFTER scroll */
+.navbar-scrolled .nav-link,
+.navbar-scrolled .navbar-toggler-icon,
+.navbar-scroll .navbar-brand {
+  color: #DCDBCD;
+}
+
+/* Color of the navbar AFTER scroll */
+.navbar-scrolled {
+  background-color: #fff;
+}
+
+/* An optional height of the navbar AFTER scroll */
+.navbar.navbar-scroll.navbar-scrolled {
+  padding-top: auto;
+  padding-bottom: auto;
+}
+.navbar-brand {
+  font-size: unset;
+  height: 3.5rem;
+}
+
+

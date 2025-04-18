@@ -3,7 +3,9 @@ from . panel import Panel
 from . piece import Piece
 
 import numpy as np
-import cv2, math, os
+import cv2
+import math
+import os
 
 class MosaicMakerService():
 

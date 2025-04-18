@@ -1,4 +1,3 @@
-from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from django.template import loader
 from .models import Member, Item, UploadedImage, UserDetails, Horoscope, LegoBrick
@@ -49,13 +48,13 @@ def landing(request):
     context = {
         'authenticated': request.user.is_authenticated,
     }
-    return HttpResponse(template.render())
+    return HttpResponse(template.render(context))
 
 #Testing for portfolio site
 def upload_image(request):    
     if request.method == 'POST':
-        service = MosaicMakerService()
-        pieces_dict, mosaic = service.create_mosaic_from_image(request.FILES.get('image'))
+        mos_maker_service = MosaicMakerService()
+        pieces_dict, mosaic = mos_maker_service.create_mosaic_from_image(request.FILES.get('image'))
         piece_data = {}
         for piece in pieces_dict.keys():
             piece_data[piece] = {
@@ -89,9 +88,9 @@ def success(request):
 
 def astro(request):
     astro_helper = AstroHelper()
-    zodiac_date = UserDetails.objects.all().get(user=request.user).date_of_birth if request.user.is_authenticated else date.today()
+    zodiac_date = UserDetails.objects.get(user=request.user).date_of_birth if request.user.is_authenticated else date.today()
     zodiac_sign = astro_helper.find_zodiac_sign(zodiac_date.day, zodiac_date.month)
-    form = AstroForm(initial = {'select_your_sign' : Horoscope.objects.all().get(sign=zodiac_sign)})
+    form = AstroForm(initial = {'select_your_sign' : Horoscope.objects.get(sign=zodiac_sign)})
 
     horoscope_data = dict()
     for entry in Horoscope.objects.all():

@@ -1,0 +1,142 @@
+select{ 
+    align-self: end;
+    height: 10%;
+    width: 100%;
+    background-color: rgb(8,34,137);
+    color: goldenrod;
+    font-family: Arial, Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: 7vh;
+    margin:auto;
+    text-align-last: center;
+    text-align: center;
+    border-radius: 16px;
+    border: none;
+}
+
+option{
+    text-align: center;
+}
+/* #zodiac-img {
+    position: fixed;
+    left: 10vw;
+    top: 20vh;
+    opacity: 1;
+    animation: zodiac-anim 2s;
+}
+
+@keyframes zodiac-anim {
+    40% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.2;
+    }
+    60% {
+        opacity: 0.4;
+    }
+    70% {
+        opacity: 0.6;
+    }
+    80% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 1;
+        left: 10vw;
+        top: 20vh
+    }
+
+    from {
+        opacity: 0;
+        top: -100%
+    }
+    to {
+        opacity: 1;
+        top: 20vh;
+    }
+} */
+
+
+#horoscope {
+    position: fixed;
+    left: 5%;
+    top: 70vh;
+    opacity: 1;
+    animation: fade-in 2s;
+    font-family: Arial, Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: 7vh;
+}
+
+
+@keyframes fade-in {
+    50%{
+       opacity: 0;
+    }
+    60%{
+        opacity: 0.2;
+     }
+     70%{
+        opacity: 0.4;
+     }
+     80%{
+        opacity: 0.6;
+     }
+     90%{
+        opacity: 0.8;
+     }
+     100%{
+        opacity: 1;
+     }
+
+    from { 
+        opacity: 0;
+        left: -100%;
+        top: -100%;
+        rotate: -90deg;
+     }
+     to { 
+        opacity: 1; 
+        left: 5%;
+        top: 70vh;
+        rotate: 0deg;
+    }
+}
+
+@keyframes fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  } 
+
+.hi{
+    opacity: 0;
+}
+
+.show {
+    opacity: 1;
+}
+
+#choose-horoscope {
+    position: fixed;
+    bottom: 5%;
+    right: 5%;
+    z-index: 5;
+}
+
+#horoscope-container{
+    position: fixed;
+    top: 10%;
+    bottom: 0;
+    left: 10%;
+    right: 0;
+}
+
+.is-hidden {
+    display: none;
+}
+/* .select-wrapper{
+    height: 10vh;
+    width: 10vw;
+    overflow-y: visible;
+} */

@@ -2,6 +2,7 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.conf import settings
 from taggit.managers import TaggableManager
+from .constants import zodiac_signs
 
 # Create your models here.
 class Member(models.Model):
@@ -25,7 +26,7 @@ class Item(models.Model):
     
 
 class UploadedImage(models.Model):
-    image = models.ImageField(upload_to=f'uploads/')
+    image = models.ImageField(upload_to='uploads/')
     uploadDtTm = models.DateTimeField(auto_now_add=True)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.CASCADE, db_column='user')
     # image = models.ImageField(upload_to=f'uploads/{user.name}')
@@ -145,5 +146,5 @@ class Ornament(models.Model):
     name = models.CharField(max_length=255)
     desc = models.CharField(max_length=1000)
     last_used = models.DateField(auto_now_add=True)
-    image = models.ImageField(upload_to=f'uploads/ornaments/', null=True)
+    image = models.ImageField(upload_to='uploads/ornaments/', null=True)
     # tags = TaggableManager()
