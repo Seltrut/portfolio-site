@@ -45,6 +45,7 @@ class HoroscopeHist(models.Model):
     sign = models.CharField(max_length=20)
     date = models.DateField(auto_now_add=True)
     horoscope = models.CharField(max_length=1000)
+    prompt = models.CharField(max_length=200, default='nothing')
 
     def __str__(self) -> str:
         return f'{self.sign}: {self.date}'

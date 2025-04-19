@@ -8,47 +8,51 @@
     <link rel="stylesheet" href="{% static 'horoscope.css' %}"/>
 {% endblock %}
 
+{% block script %}
+<script type="text/javascript">
+    astro_dict={ 
+            "Aries":"{{data.Aries | safe}}", 
+            "Taurus":"{{data.Taurus | safe}}", 
+            "Gemini":"{{data.Gemini | safe}}", 
+            "Cancer":"{{data.Cancer | safe}}", 
+            "Leo":"{{data.Leo | safe}}", 
+            "Virgo":"{{data.Virgo | safe}}", 
+            "Libra":"{{data.Libra | safe}}", 
+            "Scorpio":"{{data.Scorpio | safe}}", 
+            "Saggittarius":"{{data.Saggittarius | safe}}", 
+            "Capricorn":"{{data.Capricorn | safe}}", 
+            "Aquarius":"{{data.Aquarius | safe}}", 
+            "Pisces":"{{data.Pisces | safe}}", 
+    };
+
+    $(document).on('contentchanged', '#horoscope', function() {
+        var me = this;             
+        this.style.animation = 'none';
+        setTimeout(function() {
+            me.style.animation = 'fade-in 2s';
+        }, 10);
+    });
+
+
+    //Swap the picture and horoscope text to the chosen zodiac sign
+    function displaySign() {
+        let selector = document.getElementById("id_select_your_sign")
+        let sign = selector.options[selector.selectedIndex].text
+        document.getElementById("zodiac-img").src = "../media/astro/" + sign + ".png"
+        document.getElementById("zodiac-img").alt = sign
+        horoscopeText = document.getElementById("horoscope");
+        horoscopeText.innerHTML = astro_dict[sign];
+        $('#horoscope').trigger('contentchanged')
+    }
+
+</script>
+{% endblock %}
+
 {% block content %}
-    <script>
-        astro_dict={ 
-                "Aries":"{{data.Aries | safe}}", 
-                "Taurus":"{{data.Taurus | safe}}", 
-                "Gemini":"{{data.Gemini | safe}}", 
-                "Cancer":"{{data.Cancer | safe}}", 
-                "Leo":"{{data.Leo | safe}}", 
-                "Virgo":"{{data.Virgo | safe}}", 
-                "Libra":"{{data.Libra | safe}}", 
-                "Scorpio":"{{data.Scorpio | safe}}", 
-                "Saggittarius":"{{data.Saggittarius | safe}}", 
-                "Capricorn":"{{data.Capricorn | safe}}", 
-                "Aquarius":"{{data.Aquarius | safe}}", 
-                "Pisces":"{{data.Pisces | safe}}", 
-        };
-
-        $(document).on('contentchanged', '#horoscope', function() {
-            var me = this;             
-            this.style.animation = 'none';
-            setTimeout(function() {
-                me.style.animation = 'fade-in 2s';
-            }, 10);
-        });
-
-
-        //Swap the picture and horoscope text to the chosen zodiac sign
-        function displaySign() {
-            let selector = document.getElementById("id_select_your_sign")
-            let sign = selector.options[selector.selectedIndex].text
-            document.getElementById("zodiac-img").src = "../media/astro/" + sign + ".png"
-            document.getElementById("zodiac-img").alt = sign
-            horoscopeText = document.getElementById("horoscope");
-            horoscopeText.innerHTML = astro_dict[sign];
-            $('#horoscope').trigger('contentchanged')
-        }
-    </script>
     <form id="choose-horoscope" action="/horoscope/" method="post" enctype="multipart/form-data" onchange="this.form.submit()">
         {% csrf_token %}
         <div class="select-wrapper form-column form-column-field">
-            <body class="custom-select custom-select-sm" id="sign-select" onChange="displaySign();" onload="displaySign();"  defer>
+            <body class="custom-select custom-select-sm" id="sign-select" onchange="displaySign();" onload="displaySign();"  defer>
                 {{ form.select_your_sign }}
             </body>
         </div>
