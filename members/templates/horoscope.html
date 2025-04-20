@@ -25,6 +25,7 @@
             "Pisces":"{{data.Pisces | safe}}", 
     };
 
+    //Reset the animation 
     $(document).on('contentchanged', '#horoscope', function() {
         var me = this;             
         this.style.animation = 'none';
@@ -38,7 +39,7 @@
     function displaySign() {
         let selector = document.getElementById("id_select_your_sign")
         let sign = selector.options[selector.selectedIndex].text
-        document.getElementById("zodiac-img").src = "../media/astro/" + sign + ".png"
+        document.getElementById("zodiac-img").src = "https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/zodiac/"+ sign + ".png"
         document.getElementById("zodiac-img").alt = sign
         horoscopeText = document.getElementById("horoscope");
         horoscopeText.innerHTML = astro_dict[sign];

@@ -24,13 +24,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-d)+)r=8ewu4o_w(%4je62e^2!$i4qou)ur3q66vf5zjb1@lows'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
 # The `DYNO` env var is set on Heroku CI, but it's not a real Heroku app, so we have to
 # also explicitly exclude CI:
 # https://devcenter.heroku.com/articles/heroku-ci#immutable-environment-variables
 IS_HEROKU_APP = "DYNO" in os.environ and "CI" not in os.environ
+
+# SECURITY WARNING: don't run with debug turned on in production!
+DEBUG = True if IS_HEROKU_APP else False
 
 ALLOWED_HOSTS = ['*']
 
