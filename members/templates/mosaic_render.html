@@ -31,7 +31,7 @@
 
     $(document).on('click',function(e){
         if (!$('#focus-panel').is(e.target) && $('#focus-panel').has(e.target).length === 0 && !$('.mosaic-panel').is(e.target) && $('.mosaic-panel').has(e.target).length === 0){
-            $("#focus-panel").hide();
+            // $("#focus-panel").hide();
             }
         else{
             $("#focus-panel").children().hide();
@@ -57,23 +57,24 @@
             <br>
     {% endfor %}
     </div>
-    <div id="instructions" class="container-fluid">
+    <div id="instructions" >
         <div class="row">
             <h1>Instructions</h1>
         </div>
-        <div class="row">
+        <div class="row instructions">
         <div class="col-2"></div>
-        <div class="col-6 rounded" style="background-color: lightgray;">
+        <div class="col-6 rounded" style="background-color: lightgray; height: 100vh;">
             <div id="focus-panel" style="display: none;">
                 {% for row in color_data%}
                     {% for col in row %}
                     <div id="directions-{{forloop.parentloop.counter}}-{{forloop.counter}}" style="display: none;">
                         {% for color_row in col%}
+                            <div style="display: inline-flex;">
                             {% for color_col in color_row%}
-                                <div class="circle color-{{color_col|lower}}" style="display: table-cell; background-color: #{{color_col}};" >
+                                <div class="circle piece color-{{color_col|lower}}" style="background-color: #{{color_col}}; white-space: nowrap;" >
                                 </div>
                             {% endfor %}
-                            <br>&nbsp;
+                            </div>
                         {% endfor %}
                     </div>
                     {% endfor %}
@@ -84,9 +85,9 @@
         
         </div>
     </div>
-    <div class="scroll col-1">
+    <!-- <div class="scroll col-1">
         {% for piece, info in pieces.items %}
-            <div  class="circle color-{{info.color|lower}}" style="background-color: #{{info.color}};" onmouseover="highlightAll('color-{{info.color|lower}}')" onmouseout="removeHighlight('color-{{info.color|lower}}')">
+            <div  class="circle instruction color-{{info.color|lower}}" style="background-color: #{{info.color}};" onmouseover="highlightAll('color-{{info.color|lower}}')" onmouseout="removeHighlight('color-{{info.color|lower}}')">
                 
             </div>
             <div style="display:table-cell">
@@ -98,8 +99,37 @@
                 <br>
                 <a href="#">Buy from BrickOwl</a>
                 <br> -->
-            </div>
+            <!-- </div>
             <br>
         {% endfor %}
+        </div> --> 
+
+        <div class="arrow-left" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">Toggle right offcanvas</div>
+
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel" data-bs-backdrop="false" data-bs-scroll="true" style="width: 15vw;">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasRightLabel">Pieces</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
+        <div class="offcanvas-body" data-bs-backdrop="false">
+            <div class="scroll col-1">
+                {% for piece, info in pieces.items %}
+                    <div  class="circle instruction color-{{info.color|lower}}" style="background-color: #{{info.color}};" onmouseover="highlightAll('color-{{info.color|lower}}')" onmouseout="removeHighlight('color-{{info.color|lower}}')">
+                        
+                    </div>
+                    <div style="display:table-cell">
+                        Amount: {{info.amount}}
+                        <br>
+                        <a href="https://www.lego.com/en-us/pick-and-build/pick-a-brick?query={{piece}}&selectedElement={{piece}}" target="LegoTab">Buy from Lego</a>
+                        <br>
+                        <!-- <a href="#">Buy from BrickLink</a>
+                        <br>
+                        <a href="#">Buy from BrickOwl</a>
+                        <br> -->
+                    </div>
+                    <br>
+                {% endfor %}
+                </div>
+        </div>
+
 {% endblock %}

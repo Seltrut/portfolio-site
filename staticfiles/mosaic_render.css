@@ -1,11 +1,23 @@
 .circle {
   aspect-ratio: 1/1;
   border-radius: 50%;
-  width: 8vh;
-  height: 8vh;
+
   /* max-width: 100px;
   max-height: 100px; */
   border: 3px solid black;
+}
+
+.circle.instruction {
+  width: 8vh;
+  height: 8vh;
+  min-height: 10px;
+  min-width: 10px;
+}
+
+.circle.piece {
+  aspect-ratio: 1/1;
+  width: 2vw;
+  height: 2vw;
 }
 
 .mosaic-panel {
@@ -42,36 +54,36 @@
 
 div.scroll {
   height: 90vh;
-  overflow: scroll;
+  
+  overflow-y: scroll;
   scrollbar-width: thin;
   scrollbar-color: blue orange;
   font-size: 0.7vw;
   padding-bottom: 10%;
   position: fixed;
   top: 5rem;
-  right: 4rem;
+  right: 1vw;
 }
 
 #focus-panel {
-  background-color: lightgray;
-  /* display: inline-block; */
-  height: 100vh;
+  aspect-ratio: 1/1;
+  height: 80vh;
   line-height: 30%;
-  /* margin-top: 10vh; */
-  /* margin-bottom: 12%; */
   padding-top: 5vh;
   padding-left: 9vw;
   margin-right: 9vw;
   border-radius: 20%;
 }
 
-#col-6 {
+.col-6 {
   background-color: lightgray;
-  /* display: inline-block; */
-  height: 50vh;
-  margin-top: 100vh;
+  height: 10vh;
   margin-bottom: 10vh;
   border-radius: 20%;
+}
+
+.row.instructions {
+  height: 10vh;
 }
 
 .hide {
@@ -84,4 +96,15 @@ div.scroll {
   margin-right: 3px;
   margin-right:3px;
   
+}
+
+.arrow-left { 
+  position: fixed;
+  right: 0;
+  top: 50vh;
+  width: 0; 
+  height: 0; 
+  border-top: 60px solid transparent;
+  border-bottom: 60px solid transparent; 
+  border-right:60px solid blue; 
 }
