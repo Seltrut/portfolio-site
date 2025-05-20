@@ -26,6 +26,31 @@
         })
     }
 
+    function generateCSV() {
+        let csvRows = []
+        csvRows.push("elementId,quantity")
+        {% for piece, info in pieces.items %}
+            csvRows.push("{{piece}},{{info.amount}}")
+        {% endfor %}
+
+        let data = csvRows.join('\n');
+        
+        const blob = new Blob([data], { type: 'text/csv' });
+    
+        // Create a URL for the Blob
+        const url = URL.createObjectURL(blob);
+        
+        // Create an anchor tag for downloading
+        const a = document.createElement('a');
+        
+        // Set the URL and download attribute of the anchor tag
+        a.href = url;
+        a.download = '{{filename}}_pieces.csv';
+        
+        // Trigger the download by clicking the anchor tag
+        a.click();
+    }
+
 
     $("#focus-panel").hide();
 
@@ -53,13 +78,13 @@
             {% for col in row %}
                 <img id="panel-{{forloop.parentloop.counter}}-{{forloop.counter}}" class="mosaic-panel" src="{{ col }}" role="button" x="{{forloop.counter}}" y="{{forloop.parentloop.counter}}" />
             {% endfor %}
-        <!-- </div> -->
             <br>
     {% endfor %}
     </div>
     <div id="instructions" >
         <div class="row">
             <h1>Instructions</h1>
+            <!-- <button type="button" class="btn btn-primary" onclick="generateCSV()">Primary</button> -->
         </div>
         <div class="row instructions">
         <div class="col-2"></div>
@@ -85,51 +110,33 @@
         
         </div>
     </div>
-    <!-- <div class="scroll col-1">
-        {% for piece, info in pieces.items %}
-            <div  class="circle instruction color-{{info.color|lower}}" style="background-color: #{{info.color}};" onmouseover="highlightAll('color-{{info.color|lower}}')" onmouseout="removeHighlight('color-{{info.color|lower}}')">
-                
-            </div>
-            <div style="display:table-cell">
-                Amount: {{info.amount}}
-                <br>
-                <a href="https://www.lego.com/en-us/pick-and-build/pick-a-brick?query={{piece}}&selectedElement={{piece}}" target="LegoTab">Buy from Lego</a>
-                <br>
-                <!-- <a href="#">Buy from BrickLink</a>
-                <br>
-                <a href="#">Buy from BrickOwl</a>
-                <br> -->
-            <!-- </div>
-            <br>
-        {% endfor %}
-        </div> --> 
-
-        <div class="arrow-left" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">Toggle right offcanvas</div>
-
-        <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel" data-bs-backdrop="false" data-bs-scroll="true" style="width: 15vw;">
-        <div class="offcanvas-header">
-            <h5 class="offcanvas-title" id="offcanvasRightLabel">Pieces</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <div class="offcanvas-body" data-bs-backdrop="false">
-            <div class="scroll col-1">
-                {% for piece, info in pieces.items %}
-                    <div  class="circle instruction color-{{info.color|lower}}" style="background-color: #{{info.color}};" onmouseover="highlightAll('color-{{info.color|lower}}')" onmouseout="removeHighlight('color-{{info.color|lower}}')">
-                        
-                    </div>
-                    <div style="display:table-cell">
-                        Amount: {{info.amount}}
-                        <br>
-                        <a href="https://www.lego.com/en-us/pick-and-build/pick-a-brick?query={{piece}}&selectedElement={{piece}}" target="LegoTab">Buy from Lego</a>
-                        <br>
-                        <!-- <a href="#">Buy from BrickLink</a>
-                        <br>
-                        <a href="#">Buy from BrickOwl</a>
-                        <br> -->
-                    </div>
-                    <br>
-                {% endfor %}
+    <div class="arrow-left" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">Toggle right offcanvas</div>
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel" data-bs-backdrop="false" data-bs-scroll="true" style="width: 15vw;">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasRightLabel">Pieces</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body" data-bs-backdrop="false">
+        <button type="button" class="btn btn-primary" onclick="generateCSV()" style="width: 10vw;">Download CSV</button>
+        <div class="scroll col-1">
+            
+            {% for piece, info in pieces.items %}
+                <div  class="circle instruction color-{{info.color|lower}}" style="background-color: #{{info.color}};" onmouseover="highlightAll('color-{{info.color|lower}}')" onmouseout="removeHighlight('color-{{info.color|lower}}')">
+                    
                 </div>
+                <div style="display:table-cell">
+                    Amount: {{info.amount}}
+                    <br>
+                    <a href="https://www.lego.com/en-us/pick-and-build/pick-a-brick?query={{piece}}&selectedElement={{piece}}" target="LegoTab">Buy from Lego</a>
+                    <br>
+                    <!-- <a href="#">Buy from BrickLink</a>
+                    <br>
+                    <a href="#">Buy from BrickOwl</a>
+                    <br> -->
+                </div>
+                <br>
+            {% endfor %}
         </div>
+    </div>
 
 {% endblock %}

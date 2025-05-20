@@ -1,3 +1,4 @@
+import json
 from django.http import HttpResponse
 from django.template import loader
 from .models import Member, Item, UploadedImage, UserDetails, Horoscope, LegoBrick
@@ -54,7 +55,9 @@ def landing(request):
 def upload_image(request):    
     if request.method == 'POST':
         mos_maker_service = MosaicMakerService()
-        pieces_dict, mosaic = mos_maker_service.create_mosaic_from_image(request.FILES.get('image'))
+        uploaded_image = request.FILES['image']
+        print(uploaded_image.name.split('.')[0])
+        pieces_dict, mosaic = mos_maker_service.create_mosaic_from_image(uploaded_image)
         piece_data = {}
         for piece in pieces_dict.keys():
             piece_data[piece] = {
@@ -70,7 +73,9 @@ def upload_image(request):
         context = {
             'panels': mosaic_panels,
             'color_data': color_data,
-            'pieces' : piece_data
+            'pieces' : piece_data,
+            'pieces_json' : json.dumps(piece_data),
+            'filename': uploaded_image.name.split('.')[0]
         }
         return HttpResponse(template.render(context, request))
     else:
@@ -79,7 +84,7 @@ def upload_image(request):
         template = loader.get_template('upload_image.html')
         context = {
             'form': form,
-            'images': images
+            'images': images,
         }
         return HttpResponse(template.render(context, request))
         
