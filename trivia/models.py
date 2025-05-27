@@ -1,4 +1,5 @@
 from django.db import models
+from django.conf import settings
 
 # Create your models here.
 CATEGORY_CHOICES = (
@@ -32,5 +33,5 @@ class TriviaQuestion(models.Model):
     category = models.CharField(max_length=20, choices=CATEGORY_CHOICES, null=True)
     difficulty = models.CharField(max_length=10, choices=DIFFICULTY_CHOICES, default='Easy')
     property = models.ForeignKey(Property, on_delete=models.CASCADE)
-    
+    submitter = models.OneToOneField(settings.AUTH_USER_MODEL, null=True, on_delete=models.CASCADE, db_column='user')
 

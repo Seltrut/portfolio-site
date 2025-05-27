@@ -1,6 +1,11 @@
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
+from rest_framework import routers
 from . import views
+
+router = routers.DefaultRouter()
+router.register(r'users', views.UserViewSet)
+router.register(r'groups', views.GroupViewSet)
 
 urlpatterns = [
     path('', views.landing, name='landing'),
@@ -8,7 +13,8 @@ urlpatterns = [
     path('inventory/details/<slug:slug>', views.listing, name='listing'),
     path('upload', views.upload_image, name='upload_image'),
     path('horoscope/', views.astro, name='astro'),
-    path('mosaic/', views.mosaic, name='mosaic')
+    path('mosaic/', views.mosaic, name='mosaic'),
+    path('api/', include(router.urls))
 ]
 
 admin.autodiscover()

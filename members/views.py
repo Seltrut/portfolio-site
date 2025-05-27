@@ -1,9 +1,12 @@
 import json
 from django.http import HttpResponse
 from django.template import loader
+from django.contrib.auth.models import Group, User
+from rest_framework import permissions, viewsets
 from .models import Member, Item, UploadedImage, UserDetails, Horoscope, LegoBrick
 from .forms import UploadImageForm, AstroForm
 from .services import MosaicMakerService
+from .serializers import GroupSerializer, UserSerializer
 from .helpers import AstroHelper, ImageDisplayHelper
 from datetime import date
 import cv2
@@ -126,5 +129,21 @@ def mosaic(request):
 def get_panel_data(panel): 
     panel_data =[[panel.pieces[x][y].hex_cd for x in range(len(panel.pieces))] for y in range(len(panel.pieces[0]))]
     return panel_data
+
+class UserViewSet(viewsets.ModelViewSet):
+    """
+    API endpoint that allows users to be viewed or edited
+    """
+    queryset = User.objects.all().order_by('-date_joined')
+    serializer_class = UserSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+class GroupViewSet(viewsets.ModelViewSet):
+    """
+    API endpoint that allows groups to be viewed or edited
+    """
+    queryset = Group.objects.all().order_by('name')
+    serializer_class = GroupSerializer
+    permission_classes = [permissions.IsAuthenticated]
 # 
 # Create your views here.
