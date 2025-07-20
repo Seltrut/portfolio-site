@@ -5,15 +5,16 @@
 {% endblock %}
 
 {% block styles %}
-    <link rel="stylesheet" href="{% static 'item_card.css' %}"/>
+    <!-- <link rel="stylesheet" href="{% static 'item_card.css' %}"/> -->
 {% endblock %}
 
 {% block content %}
     <div class="inventory">
         <div id="cards_landscape_wrap-2">
-            <div class="container">
+            <div class="items-center w-full">
                 <!-- Card presume start of for loop-->
-                <div class="row justify-content-around">
+                <!-- <div class="row justify-content-around"> -->
+                <div class="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5 gap-2 px-10 xl:px-48 items-center w-full py-2">
                 {% for x in inventory %}
                     {% include "item_card.html" %}
                 {% endfor %}

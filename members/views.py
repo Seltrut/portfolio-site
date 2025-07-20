@@ -2,11 +2,13 @@ import json
 from django.http import HttpResponse
 from django.template import loader
 from django.contrib.auth.models import Group, User
-from rest_framework import permissions, viewsets
+from rest_framework import permissions, viewsets, status
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
 from .models import Member, Item, UploadedImage, UserDetails, Horoscope, LegoBrick
 from .forms import UploadImageForm, AstroForm
 from .services import MosaicMakerService
-from .serializers import GroupSerializer, UserSerializer
+from .serializers import GroupSerializer, UserSerializer, HoroscopeSerializer
 from .helpers import AstroHelper, ImageDisplayHelper
 from datetime import date
 import cv2
@@ -78,7 +80,8 @@ def upload_image(request):
             'color_data': color_data,
             'pieces' : piece_data,
             'pieces_json' : json.dumps(piece_data),
-            'filename': uploaded_image.name.split('.')[0]
+            'filename': uploaded_image.name.split('.')[0],
+            'num_cols': len(mosaic_panels)
         }
         return HttpResponse(template.render(context, request))
     else:
@@ -145,5 +148,38 @@ class GroupViewSet(viewsets.ModelViewSet):
     queryset = Group.objects.all().order_by('name')
     serializer_class = GroupSerializer
     permission_classes = [permissions.IsAuthenticated]
+
+@api_view(['GET'])
+def horoscope_list(request):
+    """
+    List all horoscopes
+    """
+    if request.method == 'GET':
+        horoscopes = Horoscope.objects.all()
+        serializer = HoroscopeSerializer(horoscopes, many=True)
+        return Response(serializer.data)
+    
+@api_view(['GET', 'PUT', 'DELETE'])
+def horoscope_details(request, sign):
+    """
+    View, update, and delete data for an individual horoscope
+    """
+    try:
+        horoscope = Horoscope.objects.filter(sign=sign.capitalize()).first()
+    except Horoscope.DoesNotExist:
+        return Response(status=status.HTTP_404_NOT_FOUND)
+    
+    if request.method == 'GET':
+        serializer = HoroscopeSerializer(horoscope)
+        return Response(serializer.data)
+    elif request.method == 'PUT':
+        serializer = HoroscopeSerializer(horoscope, data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    elif request.method == 'DELETE':
+        horoscope.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
 # 
 # Create your views here.

@@ -21,17 +21,18 @@
 }
 
 .mosaic-panel {
-  height: auto;
+  /* height: auto;
   width: auto;
-  max-width: 20em;
-  max-height: 20em;
+  /* max-width: 20em;
+  max-height: 20em; 
   overflow-x: scroll;
   transition: 0.5s ease;
-  float: none;
+  float: none; */
+  transition: 0.2s ease;
 }
 
 .mosaic {
-  border: 3px solid black;
+  /* border: 3px solid black;
   border-radius: 5vh;
   margin:auto;
   display: block;
@@ -40,17 +41,14 @@
   width: 70vw;
   margin-left: 7.5vw;
   margin-top:5vh;
-  align-items:start;
+  align-items:start; */
 }
 
-.mosaic-panel:hover {
+/* .mosaic-panel:hover {
   opacity: 0.5;
-}
+} */
 
-.mosaic-panel:focus {
-  opacity: 0.5;
-  border: 20px red;
-}
+
 
 div.scroll {
   height: 90vh;
@@ -66,7 +64,6 @@ div.scroll {
 }
 
 #focus-panel {
-  aspect-ratio: 1/1;
   height: 80vh;
   line-height: 30%;
   padding-top: 5vh;
@@ -96,15 +93,4 @@ div.scroll {
   margin-right: 3px;
   margin-right:3px;
   
-}
-
-.arrow-left { 
-  position: fixed;
-  right: 0;
-  top: 50vh;
-  width: 0; 
-  height: 0; 
-  border-top: 60px solid transparent;
-  border-bottom: 60px solid transparent; 
-  border-right:60px solid blue; 
 }

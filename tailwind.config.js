@@ -1,9 +1,42 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   purge: ['./**/templates/*.html'],
-  content: [],
+  content: ["./portfolio_site/staticfiles/*.js"],
+   safelist: [
+      {
+        pattern: /grid-cols-.*/,
+      }
+  ],
   theme: {
-    extend: {},
+    extend: {
+      screens: {
+        'tallscreen': { 'raw': '(min-aspect-ratio: 13/20)'},
+      },
+      keyframes: {
+        'open-menu': {
+          '0%': { transform: 'scaleY(0)'},
+          // '50%': { transform: 'scaleY(1.2)'},
+          '100%': { transform: 'scaleY(1)'},
+        },
+        'open-menu-item': {
+          '0%': { transform: 'translateX(-100vw)',},
+          '100%': { transform: 'translateX(0vw)'},
+        }
+      },
+      animation: {
+        'open-menu': 'open-menu 0.5s ease-in-out forwards',
+        'open-menu-item-1': 'open-menu-item 0.5s ease-in forwards',
+        'open-menu-item-2': 'open-menu-item 0.6s ease-in backwards',
+        'open-menu-item-3': 'open-menu-item 0.7s ease-in forwards',
+        'open-menu-item-4': 'open-menu-item 8s ease-in forwards',
+        'open-menu-item-5': 'open-menu-item 120s ease-in 30s forwards',
+      }
+    },
+    safelist: [
+      {
+        pattern: /grid-cols-./,
+      }
+    ]
   },
   plugins: [],
 }

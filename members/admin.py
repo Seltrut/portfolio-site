@@ -9,7 +9,7 @@ class MemberAdmin(admin.ModelAdmin):
     prepopulated_fields = {'slug': ('firstname', 'lastname')}
 
 class ItemAdmin(admin.ModelAdmin):
-    list_display = ('title', 'desc')
+    list_display = ('title', 'desc', 'price')
     prepopulated_fields = {'slug': ('title', 'desc')}
 
 class UploadedImageAdmin(admin.ModelAdmin):

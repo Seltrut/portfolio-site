@@ -5,13 +5,13 @@
 {% endblock %}
 
 {% block styles %}
-    <link rel="stylesheet" href="{% static 'upload.css' %}"/>
-    <link rel="stylesheet" href="{% static 'item_card.css' %}"/>
+    <!-- <link rel="stylesheet" href="{% static 'upload.css' %}"/>
+    <link rel="stylesheet" href="{% static 'item_card.css' %}"/> -->
 {% endblock %}
 
 {% block content %}
     
-    <h2>Upload Images</h2>
+    <!-- <h2>Upload Images</h2> -->
     <div id="drop-area">
         <form action="" method="post" enctype="multipart/form-data" class="upload-form">
             {% csrf_token %}
@@ -20,11 +20,10 @@
             <button type="submit">Upload</button>
         </form>
     </div>
-
+<!-- 
     <div class="inventory">
         <div id="cards_landscape_wrap-2">
             <div class="container">
-                <!-- Card presume start of for loop-->
                 <div class="row justify-content-around">
                 {% for x in images %}
                     {% include "image_card.html" %}
@@ -32,5 +31,5 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> -->
 {% endblock %}

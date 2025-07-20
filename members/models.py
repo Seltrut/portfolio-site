@@ -54,14 +54,7 @@ class UserDetails(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, null=True, on_delete=models.CASCADE, db_column='user')
     date_of_birth = models.DateField(null=False)
     ## What else is needed in user defails
-
-# class MosaicDirections(models.Model):
-#     is_paid = models.BooleanField(default=False)
-#     paid_user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.CASCADE, db_column='user', default=None)
     
-
-
-
 # ## Forum models
 # class ForumPost(models.Model):
 #     post_id = models.IntegerField(primary_key=True)
