@@ -21,36 +21,10 @@
 }
 
 .mosaic-panel {
-  /* height: auto;
-  width: auto;
-  /* max-width: 20em;
-  max-height: 20em; 
-  overflow-x: scroll;
-  transition: 0.5s ease;
-  float: none; */
   transition: 0.2s ease;
 }
 
-.mosaic {
-  /* border: 3px solid black;
-  border-radius: 5vh;
-  margin:auto;
-  display: block;
-  white-space: nowrap;
-  overflow-x: auto;
-  width: 70vw;
-  margin-left: 7.5vw;
-  margin-top:5vh;
-  align-items:start; */
-}
-
-/* .mosaic-panel:hover {
-  opacity: 0.5;
-} */
-
-
-
-div.scroll {
+/* div.scroll {
   height: 90vh;
   
   overflow-y: scroll;
@@ -61,23 +35,22 @@ div.scroll {
   position: fixed;
   top: 5rem;
   right: 1vw;
-}
+} */
 
 #focus-panel {
-  height: 80vh;
-  line-height: 30%;
-  padding-top: 5vh;
+  /* line-height: 30%;
+  /* padding-top: 5vh; 
   padding-left: 9vw;
   margin-right: 9vw;
-  border-radius: 20%;
+  border-radius: 20%; */
 }
 
-.col-6 {
+/* .col-6 {
   background-color: lightgray;
   height: 10vh;
   margin-bottom: 10vh;
   border-radius: 20%;
-}
+} */
 
 .row.instructions {
   height: 10vh;
@@ -88,9 +61,7 @@ div.scroll {
 }
 
 .panel-div {
-  /* padding:3px; */
   margin-top: 3px;
   margin-right: 3px;
   margin-right:3px;
-  
 }

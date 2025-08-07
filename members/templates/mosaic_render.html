@@ -1,33 +1,28 @@
 {% extends "master.html" %}
 {% load static %}
 {% block title %}
-    Images
+    Your Brick Mosaic
 {% endblock %}
 
 {% block styles %}
     <link rel="stylesheet" href="{% static 'mosaic_render.css' %}"/>
-
 {% endblock %}
 
 {% block script %}
 <script>
+    //Highlight all pieces with the same color (classname)
     function highlightAll(classname) {
         var highlights = document.querySelectorAll('.' + classname)
         highlights.forEach(element => {
-            // elemet.classList.toggle('border-double')
-            // element.classList.toggle('border-purple-500')
-            // element.classList.toggle
             element.style.border="3px solid red";
     })
     }
 
+    // Remove highlight from previously highlighted pieces
     function removeHighlight(classname) {
         var highlights = document.querySelectorAll('.' + classname);
         highlights.forEach(element =>{
-            // element.classList.toggle('flex')
             element.style.border="3px solid black";
-            // elemet.classList.toggle('border-double')
-            // element.classList.toggle('border-purple-500')
         })
     }
 
@@ -61,7 +56,6 @@
 
     $(document).on('click',function(e){
         if (!$('#focus-panel').is(e.target) && $('#focus-panel').has(e.target).length === 0 && !$('.mosaic-panel').is(e.target) && $('.mosaic-panel').has(e.target).length === 0){
-            // $("#focus-panel").hide();
             }
         else{
             $("#focus-panel").children().hide();
@@ -72,7 +66,6 @@
             $('html,body').animate({
                 scrollTop: $("#instructions").offset().top + 10
             });
-            // location.hash = "instructions"
             }
     });
 </script>
@@ -80,32 +73,29 @@
 
 
 {% block content %}
-    <section class="mosaic p-10 items-start bg-gray-600">
-        <div class="w-full p-2 md:p-12 lg:p-32 grid grid-cols-{{num_cols}} gap-1 md:gap-0 lg:overflow-x-scroll">
-        {% with tabindex="1" %}
+    <section class="flex p-10 bg-gray-600">
+        <div class="w-full p-2 md:p-12 lg:p-32 grid grid-cols-{{num_cols}} gap-1 md:gap-0 content-stretch">
         {% for row in panels %}
                 {% for col in row %}
                     <img id="panel-{{forloop.parentloop.counter}}-{{forloop.counter}}" class="mosaic-panel gap-1 md:gap-0 outline-none hover:outline-double hover:outline-indigo-600 hover:z-50 hover:border-4 focus:outline-green-400 focus:z-50 focus:border-4 focus:outline-double" src="{{ col }}" role="button" x="{{forloop.counter}}" y="{{forloop.parentloop.counter}}" tabindex="1"/>
                 {% endfor %}
         {% endfor %}
-        {% endwith %}
-            </div>
-    </section>
-    <div id="instructions" >
-        <div class="row">
-            <h1 class="text-3xl font-bold underline">Instructions</h1>
         </div>
-        <div class="row instructions  w-fit h-fit">
-        <div class="col-2"></div>
-        <div class="col-6 rounded bg-gray-800 h-fit">
-            <div id="focus-panel" style="display: none;">
+    </section>
+    <section class="h-fit bg-gray-800 text-yellow-50 p-12" id="instructions" >
+        <div class="text-3xl font-sans font-bold underline">
+            Instructions
+        </div>
+        <div class="w-fit h-fit">
+        <div class="rounded bg-gray-800 p-4">
+            <div class="m-10 w-screen" id="focus-panel">
                 {% for row in color_data%}
                     {% for col in row %}
-                    <div class="none"id="directions-{{forloop.parentloop.counter}}-{{forloop.counter}}" style="display: none;">
+                    <div class="hidden justify-items-center" id="directions-{{forloop.parentloop.counter}}-{{forloop.counter}}">
                         {% for color_row in col%}
-                            <div style="display: inline-flex;">
+                            <div class="inline-flex">
                             {% for color_col in color_row%}
-                                <div class="h-5 w-5 sm:h-10 sm:w-10 md:h-15 md:w-15 lg:h-20 lg:w-20 rounded-full border-4 border-black flex color-{{color_col|lower}}" style="background-color: #{{color_col}}; white-space: nowrap;" >
+                                <div class="h-5 w-5 md:size-10 lg:size-16 xl:size-20  rounded-full border-2 xl:border-4 border-black flex color-{{color_col|lower}}" style="background-color: #{{color_col}};" >
                                 </div>
                             {% endfor %}
                             </div>
@@ -113,36 +103,30 @@
                     </div>
                     {% endfor %}
                 {% endfor %}
-            </div>
-        </div>
-        <div class="col-1 hidden md:block h-5/6 fixed bottom-0 right-0 m-10 overflow-y-scroll">
-        {% for piece, info in pieces.items %}
-            <div  class="rounded-full h-5 w-5 sm:h-10 sm:w-10 md:h-15 md:w-15 lg:h-20 lg:w-20  instruction color-{{info.color|lower}}" style="background-color: #{{info.color}};" onmouseover="highlightAll('color-{{info.color|lower}}')" onmouseout="removeHighlight('color-{{info.color|lower}}')">
                 
             </div>
-            <div style="display:table-cell">
-                Amount: {{info.amount}}
-                <br>
-                <a href="https://www.lego.com/en-us/pick-and-build/pick-a-brick?query={{piece}}&selectedElement={{piece}}" target="LegoTab">Buy from Lego</a>
-                <br>
-                <!-- <a href="#">Buy from BrickLink</a>
-                <br>
-                <a href="#">Buy from BrickOwl</a>
-                <br> -->
+            
+        </div>
+        <button type="button" class="rounded bg-blue-500 text-white w-8/12 h-12" onclick="generateCSV()">Download CSV</button>
+        <div class="grid grid-cols-5 w-fit h-96 xl:block xl:h-5/6 xl:w-1/6 xl:fixed xl:bottom-0 xl:right-0 m-10 overflow-y-scroll origin-center">
+        {% for piece, info in pieces.items %}
+            <div class="p-2 bg-green-600 border-b-2 border-red-400">
+                <div  class="rounded-full h-5 w-5 sm:h-10 sm:w-10 md:h-15 md:w-15 lg:h-20 lg:w-20 instruction color-{{info.color|lower}}" style="background-color: #{{info.color}};" onmouseover="highlightAll('color-{{info.color|lower}}')" onmouseout="removeHighlight('color-{{info.color|lower}}')">
+                    
+                </div>
+                <div class="table-cell">
+                    Amount: {{info.amount}}
+                    <!-- <br>
+                    <a href="https://www.lego.com/en-us/pick-and-build/pick-a-brick?query={{piece}}&selectedElement={{piece}}" target="LegoTab">Buy from Lego</a>
+                    <br> -->
+                    <!-- <a href="#">Buy from BrickLink</a>
+                    <br>
+                    <a href="#">Buy from BrickOwl</a>
+                    <br> -->
+                </div>
             </div>
-            <br>
         {% endfor %}
         </div>
-        <!-- <div class="col-2"></div> -->
-        
         </div>
-    </div>
-    <!-- <div class="arrow-left" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">Toggle right offcanvas</div> -->
-    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel" data-bs-backdrop="false" data-bs-scroll="true" style="width: 15vw;">
-
-
-    <button type="button" class="rounded bg-blue-500 text-white" onclick="generateCSV()" style="width: 10vw;">Download CSV</button>
-    
-
-
+    </section>
 {% endblock %}

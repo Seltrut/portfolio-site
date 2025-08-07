@@ -4,28 +4,27 @@
     Matt Bolopue
 {% endblock %}
 {% block styles %}
-    <!-- <link rel="stylesheet" href="{% static 'landing.css' %}"/> -->
+{% endblock %}
+{% block script %}
+<script src="{% static 'beatthedeck.js' %}"></script>
 {% endblock %}
 
 {% block content %}
-    <section id="intro" style="margin-top: 5rem;">
-        <h1>This is the about section</h1>
-        <div class="rounded-3" style="margin-right: 20vw; background-color: tan; border: 3px rgb(138, 117, 91) solid; width: 40vw; height: 30vh;"></div>
+    <section id="intro" class="w-screen h-screen bg-green-400 p-10">
+        <div class="rounded-3" style="margin-right: 20vw; background-color: tan; border: 3px rgb(138, 117, 91) solid; width: 40vw; height: 30vh;">
+         This is the about section
+        </div>
     </section>
-     <section id="about" style="display: inline-block;">
-        <h1>This is the about section</h1>
-     </section>
 
-     <section id="projects">
+     <section id="projects" class="w-screen h-screen bg-red-400 p-10 inline-block">
+        <div class="inline-block">
+            {% include "playing_card.html" %}
+        </div>
+        
         <h1>This is the project section</h1>
      </section>
 
-     <section id="contact">
+     <section id="contact" class="w-screen h-screen bg-violet-500">
         <h1>This is the contact section</h1>
      </section>
-
-     <section id="shop">
-        <h1>This is the shop section</h1>
-     </section>
-
 {% endblock %}

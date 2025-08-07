@@ -2,3 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer utilities {
+    .sale-card .card:nth-child(even) {
+        @apply bg-gray-700
+    }
+    .sale-card .card:nth-child(odd) {
+        @apply bg-gray-300
+    }
+}

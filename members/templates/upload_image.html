@@ -12,14 +12,24 @@
 {% block content %}
     
     <!-- <h2>Upload Images</h2> -->
-    <div id="drop-area">
+     <section class="h-screen bg-gray-500 text-white content-center flex">
+        <div class="m-auto rounded p-32 border-4 border-dashed border-yellow-400" id="drop-area">
+        <form action="" method="post" enctype="multipart/form-data" class="upload-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button class="rounded bg-indigo-400 p-2" type="submit">Upload</button>
+        </form>
+    </div>
+     </section>
+    <!-- <div id="drop-area">
         <form action="" method="post" enctype="multipart/form-data" class="upload-form">
             {% csrf_token %}
             {{ form.as_p }}
 
             <button type="submit">Upload</button>
         </form>
-    </div>
+    </div> -->
 <!-- 
     <div class="inventory">
         <div id="cards_landscape_wrap-2">

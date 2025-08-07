@@ -1,8 +1,8 @@
 from django import forms
 from .models import UploadedImage, Horoscope
 
-class UploadImageForm(forms.ModelForm):\
-
+class UploadImageForm(forms.ModelForm):
+    image = forms.ImageField(label='')
     class Meta: 
         model = UploadedImage
         fields = ['image',]
@@ -15,11 +15,9 @@ class UploadImageForm(forms.ModelForm):\
             })
         }
 
-
 class LoginForm(forms.ModelForm):
     class Meta:
         fields =['username', 'password',]
-
 
 class AstroForm(forms.Form):
     select_your_sign = forms.ModelChoiceField(

@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'members',
     'trivia',
     'rest_framework',
+    'beatthedeck',
     # 'bootstrap5',
     # 'django_crontab',
 ]

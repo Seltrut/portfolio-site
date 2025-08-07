@@ -93,9 +93,6 @@ def upload_image(request):
             'images': images,
         }
         return HttpResponse(template.render(context, request))
-        
-def success(request):
-    return HttpResponse('successfully uploaded')
 
 def astro(request):
     astro_helper = AstroHelper()

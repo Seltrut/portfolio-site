@@ -11,10 +11,10 @@ urlpatterns = [
     path('', views.landing, name='landing'),
     path('inventory/', views.inventory, name='inventory'),
     path('inventory/details/<slug:slug>', views.listing, name='listing'),
-    path('upload', views.upload_image, name='upload_image'),
+    path('mosaic/', views.upload_image, name='mosaic_maker'),
     path('horoscope/', views.astro, name='astro'),
-    path('mosaic/', views.mosaic, name='mosaic'),
-    path('api/', include(router.urls)),
+    # path('mosaic/', views.mosaic, name='mosaic'),
+    path('api/', include(router.urls), name='api'),
     path('api/horoscope', views.horoscope_list),
     path('api/horoscope/<str:sign>', views.horoscope_details)
 ]
