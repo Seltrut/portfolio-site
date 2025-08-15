@@ -136,7 +136,7 @@ class Things(models.Model):
     
 class Ornament(models.Model):
     ornament_id = models.AutoField(primary_key=True)
-    user = models.OneToOneField(settings.AUTH_USER_MODEL, null=True, on_delete=models.CASCADE, db_column='user')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.CASCADE, db_column='user')
     name = models.CharField(max_length=255)
     desc = models.CharField(max_length=1000)
     last_used = models.DateField(auto_now_add=True)
