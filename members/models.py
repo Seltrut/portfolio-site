@@ -140,5 +140,9 @@ class Ornament(models.Model):
     name = models.CharField(max_length=255)
     desc = models.CharField(max_length=1000)
     last_used = models.DateField(auto_now_add=True)
-    image = models.ImageField(upload_to='uploads/ornaments/', null=True)
-    # tags = TaggableManager()
+    image = models.URLField(null=True, default="")
+    year = models.IntegerField(null=False)
+    tags = TaggableManager()
+
+    def __str__(self):
+        return f'{self.name}: {self.last_used}'

@@ -36,15 +36,23 @@ class LegoDBHelper():
       rebrick.init(self.API_KEY)
 
     def retrieve_color_info(self, color_id):
+
       response = rebrick.lego.get_color(color_id)
       return json.loads(response.read())
 
-    ## Returns all pieces in the database with the given piece id
     def get_by_piece_id(self, piece_id: int):
+       '''
+       Returns all pieces in the database with the
+       given piece id
+       '''
        return LegoBrick.objects.all().filter(piece_id=piece_id)
     
     ## Returns all the hex codes that a piece with the given id is available in
     def get_hex_cds_by_id(self, piece_id: int):
+       '''
+       Returns all the hex codes that a piece with the
+       given id is available in
+       '''
        return LegoBrick.objects.all().filter(piece_id=piece_id).values_list('hex_cd', flat=True).distinct()
         
 ASTRO_CHOICES = (
@@ -64,9 +72,10 @@ ASTRO_CHOICES = (
 class AstroHelper():
 
     def find_zodiac_sign(self, day, month): 
-      
-        # checks month and date within the valid range 
-        # of a specified zodiac 
+        '''
+        Checks moth and date within the valid range of 
+        a specified zodiac
+        '''
         
         if month == 3: 
             astro_sign = 'Pisces' if (day < 21) else 'Aries'
@@ -108,21 +117,32 @@ class AstroHelper():
     
 ## Helper for allowing opencv images to be displayed in the browser without saving them to the database/disk
 class ImageDisplayHelper():
+    '''
+    Helper for allowing opencv images to be displayed
+    in the browser without saving them to the 
+    database/disk
+    '''
 
-    ## Create a PIL image from a numpy array
     def numpy_to_image(self, numpy_image):
+        '''
+        Create a PIL image from a numpy array
+        '''
         image = Image.fromarray(numpy_image, 'RGB')
         return image
     
-    ## Create a uri from a PIL image
     def image_to_uri(self, pil_image:Image):
+        '''
+        Create a uri from a PIL image
+        '''
         data = BytesIO()
         pil_image.save(data, 'JPEG')
         data64 = base64.b64encode(data.getvalue())
         return u'data:img/jpeg;base64,'+data64.decode('utf-8') 
     
-    ## Create a uri from a numpy array
     def numpy_to_uri(self, numpy_image):
+        '''
+        Create a uri from a numpy array
+        '''
         image = self.numpy_to_image(numpy_image)
         return self.image_to_uri(image)
     

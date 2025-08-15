@@ -30,7 +30,7 @@ def trivia_question_details(request, sign):
         return Response(status=status.HTTP_404_NOT_FOUND)
     
     if request.method == 'GET':
-        serializer = TriviaQuestion(question)
+        serializer = TriviaQuestionSerializer(question)
         return Response(serializer.data)
     elif request.method == 'PUT':
         serializer = TriviaQuestionSerializer(question, data=request.data)

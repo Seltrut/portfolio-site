@@ -44,12 +44,11 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'taggit',
     'members',
     'trivia',
     'rest_framework',
     'beatthedeck',
-    # 'bootstrap5',
-    # 'django_crontab',
 ]
 
 MIDDLEWARE = [
@@ -180,3 +179,5 @@ REST_FRAMEWORK = {
     #     'rest_framework.parsers.JSONParser',
     # )
 }
+
+TAGGIT_CASE_INSENSITIVE = True

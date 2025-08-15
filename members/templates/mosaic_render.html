@@ -10,28 +10,23 @@
 
 {% block script %}
 <script>
-    //Highlight all pieces with the same color (classname)
-    function highlightAll(classname) {
-        var highlights = document.querySelectorAll('.' + classname)
-        highlights.forEach(element => {
-            element.style.border="3px solid red";
-    })
-    }
-
-    // Remove highlight from previously highlighted pieces
-    function removeHighlight(classname) {
+    function toggleHighlight(classname) {
         var highlights = document.querySelectorAll('.' + classname);
         highlights.forEach(element =>{
-            element.style.border="3px solid black";
+            element.classList.toggle("border-red-600")
+            element.classList.toggle("border-black")
         })
     }
-
+    let csvRows = []
     function generateCSV() {
-        let csvRows = []
-        csvRows.push("elementId,quantity")
-        {% for piece, info in pieces.items %}
-            csvRows.push("{{piece}},{{info.amount}}")
-        {% endfor %}
+        if(csvRows.length == 0){
+            csvRows.push("elementId,quantity")
+            {% for piece, info in pieces.items %}
+                csvRows.push("{{piece}},{{info.amount}}")
+            {% endfor %}
+            console.log("making the csv")
+        }
+        
 
         let data = csvRows.join('\n');
         
@@ -73,11 +68,11 @@
 
 
 {% block content %}
-    <section class="flex p-10 bg-gray-600">
-        <div class="w-full p-2 md:p-12 lg:p-32 grid grid-cols-{{num_cols}} gap-1 md:gap-0 content-stretch">
+    <section class="flex p-4 bg-gray-600">
+        <div class="w-2/3 p-2  grid grid-cols-{{num_cols}} md:gap-0 content-stretch">
         {% for row in panels %}
                 {% for col in row %}
-                    <img id="panel-{{forloop.parentloop.counter}}-{{forloop.counter}}" class="mosaic-panel gap-1 md:gap-0 outline-none hover:outline-double hover:outline-indigo-600 hover:z-50 hover:border-4 focus:outline-green-400 focus:z-50 focus:border-4 focus:outline-double" src="{{ col }}" role="button" x="{{forloop.counter}}" y="{{forloop.parentloop.counter}}" tabindex="1"/>
+                    <img id="panel-{{forloop.parentloop.counter}}-{{forloop.counter}}" class="mosaic-panel gap-1 md:gap-0 outline-none hover:outline-double hover:outline-indigo-600 hover:z-50 hover:border-4 focus:outline-green-400 focus:z-50 focus:border-4 focus:outline-double transi" src="{{ col }}" role="button" x="{{forloop.counter}}" y="{{forloop.parentloop.counter}}" tabindex="1"/>
                 {% endfor %}
         {% endfor %}
         </div>
@@ -86,16 +81,20 @@
         <div class="text-3xl font-sans font-bold underline">
             Instructions
         </div>
-        <div class="w-fit h-fit">
+        <div class="w-full h-fit block justify-center text-xl">
+            <div> Click on a panel above to view instructions</div>
+            <div> Hover over a piece to highlight each piece of that color in each panel</div>
+        </div>
+        <div class="w-full h-fit">
         <div class="rounded bg-gray-800 p-4">
-            <div class="m-10 w-screen" id="focus-panel">
+            <div class="m-auto xl:m-10 w-5/6" id="focus-panel">
                 {% for row in color_data%}
                     {% for col in row %}
                     <div class="hidden justify-items-center" id="directions-{{forloop.parentloop.counter}}-{{forloop.counter}}">
                         {% for color_row in col%}
                             <div class="inline-flex">
                             {% for color_col in color_row%}
-                                <div class="h-5 w-5 md:size-10 lg:size-16 xl:size-20  rounded-full border-2 xl:border-4 border-black flex color-{{color_col|lower}}" style="background-color: #{{color_col}};" >
+                                <div class="h-5 w-5 md:size-10 lg:size-16 xl:size-20 rounded-full border-2 lg:border-4 border-black flex color-{{color_col|lower}}" style="background-color: #{{color_col}};" >
                                 </div>
                             {% endfor %}
                             </div>
@@ -103,19 +102,18 @@
                     </div>
                     {% endfor %}
                 {% endfor %}
-                
             </div>
-            
         </div>
-        <button type="button" class="rounded bg-blue-500 text-white w-8/12 h-12" onclick="generateCSV()">Download CSV</button>
-        <div class="grid grid-cols-5 w-fit h-96 xl:block xl:h-5/6 xl:w-1/6 xl:fixed xl:bottom-0 xl:right-0 m-10 overflow-y-scroll origin-center">
+        <button type="button" class="rounded-t-xl xl:rounded bg-blue-500 text-white w-full h-12 xl:hidden" onclick="generateCSV()">Download CSV</button>
+        <div class="grid grid-cols-5 w-full h-8/12 xl:block xl:h-5/6 xl:w-1/12 xl:fixed xl:bottom-36 xl:right-0 overflow-y-scroll origin-center xl:rounded-xl bg-indigo-400 border-b-4 xl:border-none border-bl">
+        <button type="button" class="rounded-t-xl xl:rounded bg-blue-500 text-white w-full h-12 hidden xl:block" onclick="generateCSV()">Download CSV</button>
         {% for piece, info in pieces.items %}
-            <div class="p-2 bg-green-600 border-b-2 border-red-400">
-                <div  class="rounded-full h-5 w-5 sm:h-10 sm:w-10 md:h-15 md:w-15 lg:h-20 lg:w-20 instruction color-{{info.color|lower}}" style="background-color: #{{info.color}};" onmouseover="highlightAll('color-{{info.color|lower}}')" onmouseout="removeHighlight('color-{{info.color|lower}}')">
-                    
-                </div>
+            <div class="p-2 bg-indigo-400 content-center w-full m-auto grid grid-cols-2">
+                <div  class="rounded-full size-5 sm:size-10 md:size-15 lg:size-20 instruction color-{{info.color|lower}} border-4 border-black hover:border-red-600 m-auto" style="background-color: #{{info.color}};" onmouseover="toggleHighlight('color-{{info.color|lower}}')" onmouseout="toggleHighlight('color-{{info.color|lower}}')"></div>
                 <div class="table-cell">
                     Amount: {{info.amount}}
+                    <br>
+                    Piece ID: {{piece}}
                     <!-- <br>
                     <a href="https://www.lego.com/en-us/pick-and-build/pick-a-brick?query={{piece}}&selectedElement={{piece}}" target="LegoTab">Buy from Lego</a>
                     <br> -->

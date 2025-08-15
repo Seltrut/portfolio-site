@@ -7,6 +7,7 @@ router = routers.DefaultRouter()
 router.register(r'users', views.UserViewSet)
 router.register(r'groups', views.GroupViewSet)
 
+
 urlpatterns = [
     path('', views.landing, name='landing'),
     path('inventory/', views.inventory, name='inventory'),
@@ -16,7 +17,9 @@ urlpatterns = [
     # path('mosaic/', views.mosaic, name='mosaic'),
     path('api/', include(router.urls), name='api'),
     path('api/horoscope', views.horoscope_list),
-    path('api/horoscope/<str:sign>', views.horoscope_details)
+    path('api/horoscope/<str:sign>', views.horoscope_details),
+    path('api/ornaments', views.ornament_list),
+    path('api/ornaments/<int:id>', views.ornament_details),
 ]
 
 admin.autodiscover()

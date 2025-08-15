@@ -1,9 +1,8 @@
 from django.contrib import admin
-from .models import Member, Item, UploadedImage, Horoscope, HoroscopeHist, UserDetails, LegoBrick
+from .models import Member, Item, UploadedImage, Horoscope, HoroscopeHist, UserDetails, LegoBrick, Ornament
 
 
 # Register your models here.
-
 class MemberAdmin(admin.ModelAdmin):
     list_display = ('firstname', 'lastname', 'joined_date')
     prepopulated_fields = {'slug': ('firstname', 'lastname')}
@@ -27,6 +26,9 @@ class LegoBrickAdmin(admin.ModelAdmin):
 class HoroscopeHistAdmin(admin.ModelAdmin):
     list_display = ('horo_hist_id', 'sign', 'date', 'horoscope')
 
+class OrnamentAdmin(admin.ModelAdmin):
+    list_display = ('name', 'desc', 'last_used', 'user', 'image', 'tags', 'year')
+
 admin.site.register(Member, MemberAdmin)
 admin.site.register(Item, ItemAdmin)
 admin.site.register(UploadedImage, UploadedImageAdmin)
@@ -34,3 +36,4 @@ admin.site.register(Horoscope, HoroscopeAdmin)
 admin.site.register(HoroscopeHist, HoroscopeHistAdmin)
 admin.site.register(UserDetails, UserDetailsAdmin)
 admin.site.register(LegoBrick, LegoBrickAdmin)
+admin.site.register(Ornament, OrnamentAdmin)

@@ -1,5 +1,5 @@
 from django.contrib.auth.models import Group, User
-from .models import Horoscope
+from .models import Horoscope, Ornament
 from rest_framework import serializers
 
 class UserSerializer(serializers.HyperlinkedModelSerializer):
@@ -16,3 +16,8 @@ class HoroscopeSerializer(serializers.ModelSerializer):
     class Meta:
         model = Horoscope
         fields = ['horoscope_id', 'sign', 'today']
+
+class OrnamentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Ornament
+        fields = ['name', 'desc', 'last_used', 'user']

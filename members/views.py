@@ -5,10 +5,10 @@ from django.contrib.auth.models import Group, User
 from rest_framework import permissions, viewsets, status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
-from .models import Member, Item, UploadedImage, UserDetails, Horoscope, LegoBrick
+from .models import Member, Item, UploadedImage, UserDetails, Horoscope, LegoBrick, Ornament
 from .forms import UploadImageForm, AstroForm
 from .services import MosaicMakerService
-from .serializers import GroupSerializer, UserSerializer, HoroscopeSerializer
+from .serializers import GroupSerializer, UserSerializer, HoroscopeSerializer, OrnamentSerializer
 from .helpers import AstroHelper, ImageDisplayHelper
 from datetime import date
 import cv2
@@ -146,6 +146,45 @@ class GroupViewSet(viewsets.ModelViewSet):
     serializer_class = GroupSerializer
     permission_classes = [permissions.IsAuthenticated]
 
+@api_view(['GET', 'POST'])
+def ornament_list(request):
+    user = request.user
+    print("THIS IS THE USER _________________________________________________")
+    print(user)
+    print("THIS IS THE USER _________________________________________________")
+
+    if request.method == 'GET':
+        ornaments = Ornament.objects.filter(user=user)
+        serializer = OrnamentSerializer(ornaments, many=True)
+        return Response(serializer.data)
+    elif request.method == 'POST':
+        serializer = OrnamentSerializer(data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+@api_view(['GET', 'PUT', 'DELETE'])
+def ornament_details(request, id):
+    user = request.user
+    try:
+        ornament = Ornament.objects.get(ornament_id=id, user=user)
+    except Ornament.DoesNotExist:
+        return Response(status=status.HTTP_404_NOT_FOUND)
+    
+    if request.method == 'GET':
+        serializer = OrnamentSerializer(ornament, data=request.data)
+        return Response(serializer.data)
+    elif request.method == 'PUT':
+        serializer = OrnamentSerializer(ornament, data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    elif request.method == 'DELETE':
+        ornament.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+    
 @api_view(['GET'])
 def horoscope_list(request):
     """
