@@ -18,7 +18,7 @@ urlpatterns = [
     path('api/', include(router.urls), name='api'),
     path('api/horoscope', views.horoscope_list),
     path('api/horoscope/<str:sign>', views.horoscope_details),
-    path('api/ornaments', views.ornament_list),
+    path('api/ornaments/<str:username>', views.ornament_list),
     path('api/ornaments/<int:id>', views.ornament_details),
 ]
 

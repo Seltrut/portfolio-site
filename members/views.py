@@ -147,12 +147,12 @@ class GroupViewSet(viewsets.ModelViewSet):
     permission_classes = [permissions.IsAuthenticated]
 
 @api_view(['GET', 'POST'])
-def ornament_list(request):
-    user = request.user
-    print("THIS IS THE USER _________________________________________________")
-    print(user)
-    print("THIS IS THE USER _________________________________________________")
-
+def ornament_list(request, username):
+#def ornament_list(request):
+    #user = request.user
+    ## TODO: create login api and use the current user instead of passing a username
+    # user = request.user
+    user = User.objects.get(username=username)
     if request.method == 'GET':
         ornaments = Ornament.objects.filter(user=user)
         serializer = OrnamentSerializer(ornaments, many=True)
