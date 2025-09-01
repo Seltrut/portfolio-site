@@ -1,4 +1,8 @@
-var num = document.getElementById("gameBoard").childElementCount;
+var gamestateJSON;
+var cardNum;
+
+let midnight = new Date();
+midnight.setUTCHours(23, 59, 59, 999);
 const faceValues = new Map([
   ["A", 14],
   ["J", 11],
@@ -7,26 +11,36 @@ const faceValues = new Map([
 ]);
 
 var disabledDecks = 0;
-var decksInGame = document.getElementsByName('deck').length
-var gamestate = new Array(decksInGame).fill(0)
+var decksInGame = document.getElementsByName('deck').length;
+var gamestate;
+var cardOrderNums;
+
+/**
+ * When a button is clicked, make an AJAX call to the backend to get the next card and play it on the deck
+ */
 $('button').on('click', function(e) {
-    console.log(this.id)
-    console.log("DECKS IN GAME: " + decksInGame)
     let dir = this.getAttribute('dir')
     let decknum = this.getAttribute('decknum')
-    console.log("num: " + num)
-    
-    console.log("dir: " + dir)
-    console.log("decknum: " + decknum)
     let deck = $('#deck-'+decknum)
     
     let cardValue = deck.attr('value')
-    $.getJSON("../api/card/"+num+"/", function(data, status){
-        num = num + 1;
+    $.getJSON("../api/card/"+cardNum+"/", function(data, status){
+        cardOrderNums[decknum-1] = cardNum
+        cardNum = cardNum + 1;
         checkIsDeckValid(deck, decknum, dir, cardValue, data.value, data.suit)
     });
 })
 
+/**
+ * Checks if the deck that was just played on is still playable.
+ * Disables the deck if the value of the card played was opposite to the direction that the user clicked
+ * @param {object} deck 
+ * @param {number} decknum 
+ * @param {string} dir 
+ * @param {number} cardValue 
+ * @param {number} nextCardValue 
+ * @param {string} nextCardSuit 
+ */
 function checkIsDeckValid(deck, decknum, dir, cardValue, nextCardValue, nextCardSuit) {
     deck.attr('value', nextCardValue)
 
@@ -42,32 +56,117 @@ function checkIsDeckValid(deck, decknum, dir, cardValue, nextCardValue, nextCard
 
     if(((dir == 'up') && (trueCardValue <= cardValue)) || ((dir == 'down') && (trueCardValue >= cardValue))) {
         //TODO: work on what it looks like
-        deck.css('background-color', 'red').css('opacity','0.5');
-        $('#play-' + decknum).find('*').attr('disabled', true)
-        console.log("WORNG BUTTON CLICKED, DECK IS DEAD")
+        disableDeck(decknum)
         gamestate[decknum-1] = 1
-        disabledDecks = disabledDecks + 1;
     }
+    saveGameState(new Date(), gamestate, cardNum, cardOrderNums)
 
     if(isGameOver()) {
-        console.log(gamestate)
-        console.log(gamestate.length)
-        var cookie = ""
-        for(i = 0; i < gamestate.length; i++) {
-            cookie = i % 3 == 0 && i > 0 ? cookie + '\n' : cookie;
-            cookie = gamestate[i] == 0 ? cookie + "🟩": cookie + "🟥";
-        }
-        console.log(cookie)
-        document.cookie="gamestate="+cookie
-        /**
-         * TODO: 
-         * create gamestate cookie
-         * show div that displays the gamestate and allows the user to share
-         * blur everything behind the share div
-         */
+        displayGameEndScreen()
     }
 }
 
+/**
+ * Check if the game is over based on the next card to play and the number of decks that have been disabled
+ * @returns 
+ */
 function isGameOver(){
-    return num > 50 || disabledDecks >= decksInGame
+    return cardNum > 50 || disabledDecks >= decksInGame
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    try {
+        gamestateJSON = JSON.parse(localStorage.getItem('gamestate'))
+    } catch (error) {
+        gamestateJSON = null
+    }
+    
+    let currentDate = new Date()
+    if(gamestateJSON === null || !sameDay(currentDate, new Date(gamestateJSON.date))) {
+        cardOrderNums = new Array(decksInGame)
+        for(let i = 0; i < cardOrderNums.length; i++) {
+            cardOrderNums[i] = i;
+        }
+        gamestate = new Array(decksInGame).fill(0);
+    }
+    else {
+        cardOrderNums = gamestateJSON.orderNums
+        gamestate = gamestateJSON.deckState
+
+    }
+
+    saveGameState(currentDate, gamestate, document.getElementById("gameBoard").childElementCount, cardOrderNums)
+
+    gamestate = gamestateJSON.deckState
+    cardNum = gamestateJSON.nextCardID
+
+    for(let i = 0; i < gamestate.length; i++) {
+        if(gamestate[i] == 1) {
+            disableDeck(i+1)
+        }
+    }
+
+    if(isGameOver()) {
+        displayGameEndScreen();
+    }
+}, false)
+
+/**
+ * Determines if the two dates are the same, ignoring time
+ * @param {Date} d1 
+ * @param {Date} d2 
+ * @returns {boolean}
+ */
+function sameDay(d1, d2) {
+    return d1.getFullYear() === d2.getFullYear() &&
+        d1.getMonth() === d2.getMonth() &&
+        d1.getDate() === d2.getDate();
+}
+
+/**
+ * Saves the gamestate to localstorage so the user can navigate away from the page and return to it later.
+ * @param {Date} currentDate 
+ * @param {Number[]} disabledDecks 
+ * @param {Number} cardID 
+ */
+function saveGameState(currentDate, disabledDecks, cardID, cardOrderNums) {
+    gamestateJSON = {
+        date: currentDate,
+        deckState: disabledDecks,
+        nextCardID: cardID,
+        orderNums: cardOrderNums
+    }
+    localStorage.setItem('gamestate', JSON.stringify(gamestateJSON))
+    document.cookie= 'gamestate='+JSON.stringify(cardOrderNums)+';expires=' + midnight+';path=/'
+}
+
+/**
+ * Disables the given deck.
+ * @param {Number} deckNum 
+ */
+function disableDeck(deckNum) {
+    let deck = $('#deck-'+deckNum)
+    deck.css('background-color', 'red').css('opacity','0.5');
+    $('#play-' + deckNum).find('*').attr('disabled', true)
+    disabledDecks = disabledDecks + 1
+}
+
+/**
+ * Displays the endgame screen with shareable results
+ */
+function displayGameEndScreen() {
+    setTimeout(1000)
+    document.getElementById('beatTheDeck').classList.add('blur-md')
+    /**
+     * TODO: This method
+     */
+    // console.log(gamestate)
+    // console.log(gamestate.length)
+    // var cookie = ""
+    // for(i = 0; i < gamestate.length; i++) {
+    //     cookie = i % 3 == 0 && i > 0 ? cookie + '\n' : cookie;
+    //     cookie = gamestate[i] == 0 ? cookie + "🟩": cookie + "🟥";
+    // }
+    // console.log(cookie)
+    // console.log('game is over, creating cookie')
 }

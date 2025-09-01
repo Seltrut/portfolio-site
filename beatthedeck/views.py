@@ -1,37 +1,81 @@
+import json
 from django.template import loader
 from django.http import HttpResponse
 from .forms import DifficultyForm
 from .models import Card
-from.serializers import CardSerializer
-from rest_framework import permissions, viewsets, status
+from .serializers import CardSerializer
+from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
+from datetime import datetime, time, timezone
+from .constants import DIFFICULTY, BTD_COOKIE_NAME
 
-# Create your views here.
+
 def beat_the_deck(request):
-    daily_run_complete = request.COOKIES.get('seltrut.dev/beat_the_deck/daily_run_complete')
+    '''
+    Display beat the deck game.
+    If user has not chosen a difficulty today, display the difficulty selection screen.
+    Otherwise display the board screen with the users current gamestate reflected.
+    '''
+    try:
+        order_nums = json.loads(request.COOKIES.get(BTD_COOKIE_NAME))
+        daily_run_difficulty = len(order_nums)
+    except ValueError:
+        daily_run_difficulty = None
+    except TypeError:
+        daily_run_difficulty = None
+    except json.JSONDecodeError:
+        daily_run_difficulty = None
 
-    print(f'daily run complete? {daily_run_complete}')
-    if request.method == 'POST':
+    if daily_run_difficulty is not None:
+        return saved_game(request, order_nums)
+    elif request.method == 'POST':
         form = DifficultyForm(request.POST)
         if form.is_valid():
-            difficulty_level = int(form.cleaned_data['difficulty_level'])
-            print(difficulty_level)
-            dealt_cards = Card.objects.all().order_by('order_number')[:difficulty_level]
-            template = loader.get_template('beat_the_deck.html')
-            context = {'cards': dealt_cards}
-            return HttpResponse(template.render(context, request))
+            return new_game(form, request)
+        else:
+            return difficulty_form(request, True)
     else:
-        template = loader.get_template('difficulty_selection.html')
-        form = DifficultyForm()
-        context = {'form': form}
-        return HttpResponse(template.render(context, request))
+        return difficulty_form(request, False)
+    
+def new_game(form, request):
+    difficulty_level = int(form.cleaned_data[DIFFICULTY])
+    dealt_cards = Card.objects.all().order_by('order_number')[:difficulty_level]
+    template = loader.get_template('beat_the_deck.html')
+    context = {
+        'cards': dealt_cards
+    }
+    response = HttpResponse(template.render(context, request))
+    # response.set_cookie(key=BTD_COOKIE_NAME, value=str(difficulty_level), expires=datetime.combine(datetime.now(timezone.utc).today(), time.max), path='/')
+    return response
+
+def difficulty_form(request, has_errors: bool):
+    template = loader.get_template('difficulty_selection.html')
+    form = DifficultyForm()
+    context = {
+        'form': form,
+        'error': '',
+    }
+    if has_errors:
+        context['error'] = 'Something went wrong, please try again'
+    
+    return HttpResponse(template.render(context, request))
+
+def saved_game(request, order_nums):
+    dealt_cards = Card.objects.filter(order_number__in=order_nums)
+    sorted_cards = sorted(dealt_cards, key=lambda obj: order_nums.index(obj.order_number))
+    template = loader.get_template('beat_the_deck.html')
+    context = { 
+        'cards': sorted_cards
+    }
+    response = HttpResponse(template.render(context, request))
+    return response
 
 @api_view(['GET'])
 def card_details(request, order_number):
-    """
+    '''
     Retrieve the info for a card with a certain order number
-    """
+    '''
     try:
         card = Card.objects.get(order_number=order_number)
     except Card.DoesNotExist:
@@ -39,22 +83,3 @@ def card_details(request, order_number):
     
     serializer = CardSerializer(card)
     return Response(serializer.data)
-
-
-    # try:
-    #     question = TriviaQuestion.objects.filter(sign=sign.capitalize()).first()
-    # except TriviaQuestion.DoesNotExist:
-    #     return Response(status=status.HTTP_404_NOT_FOUND)
-    
-    # if request.method == 'GET':
-    #     serializer = TriviaQuestion(question)
-    #     return Response(serializer.data)
-    # elif request.method == 'PUT':
-    #     serializer = TriviaQuestionSerializer(question, data=request.data)
-    #     if serializer.is_valid():
-    #         serializer.save()
-    #         return Response(serializer.data)
-    #     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-    # elif request.method == 'DELETE':
-    #     question.delete()
-    #     return Response(status=status.HTTP_204_NO_CONTENT)

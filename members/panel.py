@@ -6,6 +6,10 @@ from . helpers import ColorHelper
 ## One lego panel for building a mosaic
 ## In general will  consist of 16 x 16 pieces
 class Panel:
+    '''
+    One brick panel for building a mosaic.
+    In general will consist of 16 x 16 pieces
+    '''
     
     def __init__(self) -> None:
         self.__side_len = 16
@@ -24,6 +28,9 @@ class Panel:
     
     ## Creates a panel filled with white pieces
     def create_blank_panel(self) -> list[list[Piece]]:
+        '''
+        Initialize the panel with all white (blank) Pieces
+        '''
         pieces = []
         for i in range(self.__side_len):
             row = []
@@ -34,14 +41,19 @@ class Panel:
             pieces.append(row)
         return pieces
 
-    ## Replace the piece at the given (x,y) position
     def add(self, x:int, y:int, piece:Piece) -> None:
+        '''
+        Replace the piece at the given (x,y) position on the panel
+        with a new one of the designated color
+        '''
         if self.pieces[x][y].get_lego_id() == 0:
             self.pieces[x][y] = piece
             self.image = self.add_dot(x, y, self.image, piece.color)
 
-    ## Creates a single dot representation of a piece of the given color at coordinates (x,y)
     def add_dot(self, x:int, y:int, img:np.ndarray, color) -> np.ndarray:
+        '''
+        Creates a single dot representation of a piece of the given color at coordinates (x,y)
+        '''
         radius = 25
         diameter = 2 * radius
         color = (int(color[0]), int(color[1]), int(color[2]))
@@ -51,6 +63,9 @@ class Panel:
     
     ## replace the piece at location (x,y) with the given piece
     def color_dot(self, x:int, y:int, piece:Piece) -> None:
+        '''
+        Replace the piece at location (x,y) with the given piece
+        '''
         radius = 25
         diameter = 2 * radius
         color = piece.color
@@ -59,9 +74,12 @@ class Panel:
         self.image = cv2.circle(self.image, center_coord, radius, color, -1)
         self.pieces[x][y].set_color(color)
 
-    ## Returns the set of unique pieces
-    ## If the set is empty the set is generated from the current pieces on the panel
     def get_unique_pieces(self) -> dict:
+        '''
+        Returns the set of unique pieces.
+        if the set is empty the set is generated from the current piece
+        on the panel.
+        '''
         if not self.unique_pieces:
             for row in self.pieces:
                 print('row')
@@ -76,19 +94,25 @@ class Panel:
                         self.unique_pieces[key] = 1
         return self.unique_pieces
     
-    ## Displays the panel in it's own window
     def display(self, x, y) -> None:
+        '''
+        Displays the panel in it's own window
+        '''
         cv2.imshow(f'panel {x} {y}', self.image)
         cv2.waitKey(0)
 
-    ## Save the panel itself to an image on the local disk
     @DeprecationWarning
     def save(self, img_name: str, x: int, y: int) -> None:
+        '''
+        DEPRECATED
+        Save the panel itself to an image on the local disk
+        '''
         directory = '/media/mosaics/'
         cv2.imwrite(f'{directory}{img_name}{x}x{y}.jpg')
 
 ## Tests displaying a panel
 def test_create_panel_image(p:Panel) -> None:
+    
     cv2.imshow('test',p.image)
     cv2.waitKey(0)
 

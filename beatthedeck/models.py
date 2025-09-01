@@ -1,6 +1,5 @@
 from django.db import models
 
-# Create your models here.
 SUIT_CHOICES = (
     ('HEARTS', 'Hearts'),
     ('DIAMONDS', 'Diamonds'),
@@ -26,6 +25,6 @@ VALUE_CHOICES = (
 
 class Card(models.Model):
     card_id = models.AutoField(primary_key=True)
-    value = models.CharField(max_length=2, choices=VALUE_CHOICES, null=False)
+    value = models.CharField(max_length=2, choices=VALUE_CHOICES, null=False, editable=False)
     suit = models.CharField(max_length=8, choices=SUIT_CHOICES, null=False)
-    order_number = models.IntegerField(null=False, unique=True)
+    order_number = models.IntegerField(null=False)

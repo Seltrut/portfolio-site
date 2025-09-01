@@ -1,4 +1,4 @@
-from . helpers import ColorHelper, LegoDBHelper
+from . helpers import ColorHelper, BrickDBHelper
 from . panel import Panel
 from . piece import Piece
 
@@ -8,14 +8,19 @@ import math
 import os
 
 class MosaicMakerService():
+    '''
+    Service for creating a brick mosaic from an image
+    '''
 
     def __init__(self) -> None:
         self.pieces_in_order = []
         self.color_dict = {}
         self.pieces_dict = {}    
 
-    ## Determines the closes lego color for the piece available to the given color
     def find_closest_color(self, available_colors, avg_color):
+        '''
+        Determines the closest available brick color to the given color
+        '''
         colors = np.array(available_colors)
         color = np.array(avg_color)
 
@@ -30,8 +35,10 @@ class MosaicMakerService():
         self.pieces_in_order.append(key)
         return smallest_distance[0] 
 
-    ## Converts a list of hex codes to a list of BGR color tupes
     def hex_to_rgb_list(self, bricks):
+        '''
+        Converts a list of hex codes to a list of BGR color tuples
+        '''
         color_helper = ColorHelper()
         color_dict = {color_helper.hex_to_bgr(brick.hex_cd):brick.lego_id for brick in bricks}
         colors =  list(color_dict.keys())
@@ -40,13 +47,17 @@ class MosaicMakerService():
     ## saves the directions when the directions was just one image
     @DeprecationWarning
     def save_direction_pieces(self, img, dir_name):
+        '''
+        **DEPRECATED**
+        Saves the directions to a file on the disk
+        '''
         print('saving pieces')
         pieces = []
         directory = f'./{dir_name} directions'
         if not os.path.exists(directory):
             os.mkdir(directory)
         os.chdir(directory)
-        interval = 200 #THis is arbitrary, it
+        interval = 200 #This is arbitrary
         for i in range(0, img.shape[0], interval):
             for j in range(0,img.shape[1], interval):
                 piece = img[i:i+interval, j:j+interval]
@@ -54,8 +65,11 @@ class MosaicMakerService():
                 cv2.imwrite(f'{dir_name} {int(i/interval)}x{int(j/interval)}.png', piece)
 
     def create_mosaic_from_image(self, image):
-        lego_db_helper = LegoDBHelper()
-        bricks = lego_db_helper.get_by_piece_id(6141)
+        '''
+        Creates a brick mosaic from a given image 
+        '''
+        brick_db_helper = BrickDBHelper()
+        bricks = brick_db_helper.get_by_piece_id(6141)
 
         colors, self.color_dict = self.hex_to_rgb_list(bricks)
         img = cv2.imdecode(np.fromstring(image.read(), np.uint8), cv2.IMREAD_COLOR)

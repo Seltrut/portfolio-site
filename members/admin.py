@@ -1,7 +1,6 @@
 from django.contrib import admin
 from .models import Member, Item, UploadedImage, Horoscope, HoroscopeHist, UserDetails, LegoBrick, Ornament
 
-
 # Register your models here.
 class MemberAdmin(admin.ModelAdmin):
     list_display = ('firstname', 'lastname', 'joined_date')

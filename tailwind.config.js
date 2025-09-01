@@ -6,7 +6,8 @@ module.exports = {
    safelist: [
       {
         pattern: /grid-cols-.*/,
-      }
+      },
+      'blur-md'
   ],
   theme: {
     extend: {

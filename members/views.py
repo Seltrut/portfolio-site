@@ -24,6 +24,10 @@ def members(request):
 
 #Storefront inventory
 def inventory(request):
+    '''
+    Returns an HTTP Response containing the storefront listing 
+    all of the currently available items for sale
+    '''
     inventory = Item.objects.all().values()
     template = loader.get_template('inventory.html')
     context = {
@@ -32,6 +36,7 @@ def inventory(request):
     return HttpResponse(template.render(context, request))
 
 def details(request, slug):
+
     mymember = Member.objects.get(slug=slug)
     template = loader.get_template('details.html')
     context = {
@@ -41,6 +46,10 @@ def details(request, slug):
 
 #Storefront individual listing
 def listing(request, slug):
+    '''
+    Returns an HTTP Response with the details for an item that is for sale
+    (does not exist yet)
+    '''
     item = Item.objects.get(slug=slug)
     #item_details.html does not exist yet
     template = loader.get_template('item_details.html')
@@ -50,6 +59,9 @@ def listing(request, slug):
     return HttpResponse(template.render(context, request))
 
 def landing(request):
+    '''
+    Returns an HTTP Response containing the landing page for the site
+    '''
     template = loader.get_template('landing.html')
     context = {
         'authenticated': request.user.is_authenticated,
@@ -57,7 +69,12 @@ def landing(request):
     return HttpResponse(template.render(context))
 
 #Testing for portfolio site
-def upload_image(request):    
+def upload_image(request):
+    '''
+    Returns an HTTP Response that allows the user to upload an image.
+    If the user has uploaded an image returns the instructions for 
+    creating a brick mosaic out of the image.
+    '''
     if request.method == 'POST':
         mos_maker_service = MosaicMakerService()
         uploaded_image = request.FILES['image']
@@ -95,6 +112,12 @@ def upload_image(request):
         return HttpResponse(template.render(context, request))
 
 def astro(request):
+    '''
+    Returns an HTTP Response containing horoscope data.
+    Defaults to the user's horoscope if the user is logged in,
+    otherwise returns the horoscope for the zodaic that encompasses 
+    today's date.
+    '''
     astro_helper = AstroHelper()
     zodiac_date = UserDetails.objects.get(user=request.user).date_of_birth if request.user.is_authenticated else date.today()
     zodiac_sign = astro_helper.find_zodiac_sign(zodiac_date.day, zodiac_date.month)
@@ -112,42 +135,34 @@ def astro(request):
     
     return HttpResponse(template.render(context, request))
 
-def mosaic(request):
-    if request.method == 'POST':
-        template = loader.get_template('mosaic_render.html')
-        context = {
-            'data':'This is the page when the mosaic is rendered' 
-        }
-    else:
-        template = loader.get_template('mosaic_upload.html')
-        context = {
-            'other_data':'This is the page before the image is uploaded' 
-        }
-    return HttpResponse(template.render(context, request))
-
-
 def get_panel_data(panel): 
+    '''
+    Helper method for creating a matrix of hex codes from the given panel
+    '''
     panel_data =[[panel.pieces[x][y].hex_cd for x in range(len(panel.pieces))] for y in range(len(panel.pieces[0]))]
     return panel_data
 
 class UserViewSet(viewsets.ModelViewSet):
-    """
+    '''
     API endpoint that allows users to be viewed or edited
-    """
+    '''
     queryset = User.objects.all().order_by('-date_joined')
     serializer_class = UserSerializer
     permission_classes = [permissions.IsAuthenticated]
 
 class GroupViewSet(viewsets.ModelViewSet):
-    """
+    '''
     API endpoint that allows groups to be viewed or edited
-    """
+    '''
     queryset = Group.objects.all().order_by('name')
     serializer_class = GroupSerializer
     permission_classes = [permissions.IsAuthenticated]
 
 @api_view(['GET', 'POST'])
 def ornament_list(request, username):
+    '''
+    View all ornaments or create a new ornament
+    '''
 #def ornament_list(request):
     #user = request.user
     ## TODO: create login api and use the current user instead of passing a username
@@ -166,6 +181,9 @@ def ornament_list(request, username):
 
 @api_view(['GET', 'PUT', 'DELETE'])
 def ornament_details(request, id):
+    '''
+    View, update, and delete data for an individual ornament
+    '''
     user = request.user
     try:
         ornament = Ornament.objects.get(ornament_id=id, user=user)
@@ -187,9 +205,9 @@ def ornament_details(request, id):
     
 @api_view(['GET'])
 def horoscope_list(request):
-    """
+    '''
     List all horoscopes
-    """
+    '''
     if request.method == 'GET':
         horoscopes = Horoscope.objects.all()
         serializer = HoroscopeSerializer(horoscopes, many=True)
@@ -197,9 +215,9 @@ def horoscope_list(request):
     
 @api_view(['GET', 'PUT', 'DELETE'])
 def horoscope_details(request, sign):
-    """
+    '''
     View, update, and delete data for an individual horoscope
-    """
+    '''
     try:
         horoscope = Horoscope.objects.filter(sign=sign.capitalize()).first()
     except Horoscope.DoesNotExist:
@@ -217,5 +235,3 @@ def horoscope_details(request, sign):
     elif request.method == 'DELETE':
         horoscope.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
-# 
-# Create your views here.

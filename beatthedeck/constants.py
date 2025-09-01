@@ -1,0 +1,12 @@
+EASY = 'Easy'
+NORMAL = 'Normal'
+HARD = 'Hard'
+EXTREME = 'Extreme'
+EASY_DECKS = 12
+NORMAL_DECKS = 9
+HARD_DECKS = 6
+EXTREME_DECKS = 3
+DIFFICULTY = 'difficulty_level'
+BTD_COOKIE_NAME = 'gamestate'
+DIFFICULTY_SELECTION_PAGE = 'difficulty_selection.html'
+BTD_GAME_PAGE = 'beat_the_deck.html'

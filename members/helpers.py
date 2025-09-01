@@ -8,26 +8,41 @@ import base64
 class ColorHelper():
 
     def __init__(self):
+        '''
+        WE BE INIT AINT WE
+        '''
         pass
     
     def hex_to_bgr(self, hex_cd):
+        '''
+        Convert hex to BGR color
+        '''
         rgb =  tuple(int(hex_cd[i:i+2], 16) for i in (0, 2, 4))
         bgr =  self.rgb_to_bgr(rgb)
         return bgr
     
     def rgb_to_bgr(self, color):
+        '''
+        Convert RGB color to BGR color
+        '''
         red = color[0]
         green = color[1]
         blue = color[2]
         return (blue, green, red)
     
     def bgr_to_hex(self, color):
+        '''
+        Convert BGR color to hex
+        '''
         blue = color[0]
         green = color[1]
         red = color[2]
         return '{:02x}{:02x}{:02x}'.format(red, green, blue)
     
-class LegoDBHelper():
+class BrickDBHelper():
+    '''
+    Helper for interacting with the rebrick api and the bricks in the database
+    '''
    
     def __init__(self) -> None:
 
@@ -36,7 +51,9 @@ class LegoDBHelper():
       rebrick.init(self.API_KEY)
 
     def retrieve_color_info(self, color_id):
-
+      '''
+      Retrieve data about a given color from the rebrick API
+      '''
       response = rebrick.lego.get_color(color_id)
       return json.loads(response.read())
 
@@ -147,7 +164,13 @@ class ImageDisplayHelper():
         return self.image_to_uri(image)
     
 class DataHelper():
+    '''
+    Helper for all things related to database models
+    '''
 
     def save_all(new_entries):
+        '''
+        Save an entire list of new model entries
+        '''
         for entry in new_entries:
             entry.save()
