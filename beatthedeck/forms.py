@@ -5,10 +5,10 @@ DIFFICULTY_CHOICES = (
     (EASY_DECKS, EASY),
     (NORMAL_DECKS, NORMAL),
     (HARD_DECKS, HARD),
-    (EXTREME_DECKS, EXTREME)
+    # (EXTREME_DECKS, EXTREME)
 )
 class DifficultyForm(forms.Form):
-    difficulty_level = forms.ChoiceField(choices=DIFFICULTY_CHOICES, widget=forms.RadioSelect(attrs={'class': 'bg-slate-200 grid grid-cols-4 m-1 h-fill'}))
+    difficulty_level = forms.ChoiceField(choices=DIFFICULTY_CHOICES, widget=forms.RadioSelect(attrs={'class': 'peer hidden', 'name': 'difficulty'}))
 
     class Meta:
         fields = [DIFFICULTY]

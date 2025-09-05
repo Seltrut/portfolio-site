@@ -1,13 +1,14 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   mode: 'jit',
-  purge: ['./**/templates/*.html'],
+  purge: ['./**/templates/*.html', './**/forms.py'],
   content: ["./portfolio_site/staticfiles/*.js", "./beatthedeck/*.py"],
    safelist: [
       {
         pattern: /grid-cols-.*/,
       },
-      'blur-md'
+      'blur-md',
+      'peer'
   ],
   theme: {
     extend: {
