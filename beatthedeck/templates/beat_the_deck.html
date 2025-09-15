@@ -10,9 +10,9 @@
 {% block script %}
 {% endblock %}
 {% block content %}
-<section id="beatTheDeck" class="w-screen h-fit min-h-screen bg-slate-800 p-10 inline-block transition delay-300 duration-1000 ease-in-out overflow-hidden">
+<section id="beatTheDeck" class="w-screen h-fit min-h-screen bg-slate-800 xl:p-10 inline-block transition delay-300 duration-1000 ease-in-out overflow-hidden">
     <div class="text-8xl text-white mb-28 ml-40">BEAT <br>&ensp; THE DECK</div>
-    <div id="gameBoard" class="grid grid-cols-2 2xl:grid-cols-3 gap-y-8 px-20 xl:px-40">
+    <div id="gameBoard" class="grid grid-cols-2 2xl:grid-cols-3 gap-y-8 xl:px-40">
         {% for card in cards %}
             {% include "playing_card.html" with counter=forloop.counter %}
         {% endfor %}
