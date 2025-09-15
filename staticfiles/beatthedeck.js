@@ -54,6 +54,7 @@ function checkIsDeckValid(deck, decknum, dir, cardValue, nextCardValue, nextCard
     trueCardValue = Number(trueCardValue)
     cardValue = Number(cardValue)
 
+    // If the direction of the new card played compared to the old card is opposite to the direction selected, disable the deck
     if(((dir == 'up') && (trueCardValue <= cardValue)) || ((dir == 'down') && (trueCardValue >= cardValue))) {
         //TODO: work on what it looks like
         disableDeck(decknum)

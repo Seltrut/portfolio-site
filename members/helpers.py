@@ -17,6 +17,8 @@ class ColorHelper():
         '''
         Convert hex to BGR color
         '''
+        if len(hex_cd) != 6:
+            raise ValueError('hex_cd should have a length of 6')
         rgb =  tuple(int(hex_cd[i:i+2], 16) for i in (0, 2, 4))
         bgr =  self.rgb_to_bgr(rgb)
         return bgr
@@ -50,7 +52,7 @@ class BrickDBHelper():
       # init rebrick module for general reading
       rebrick.init(self.API_KEY)
 
-    def retrieve_color_info(self, color_id):
+    def retrieve_color_info(self, color_id: int):
       '''
       Retrieve data about a given color from the rebrick API
       '''
@@ -88,11 +90,15 @@ ASTRO_CHOICES = (
 )
 class AstroHelper():
 
-    def find_zodiac_sign(self, day, month): 
+    def find_zodiac_sign(self, day: int, month: int): 
         '''
         Checks moth and date within the valid range of 
         a specified zodiac
         '''
+        if month > 12 or month < 1:
+            raise ValueError('The month value should be between 1 and 12 (January - December)')
+        elif day > 31 or day < 1:
+            raise ValueError('The day value should be between 1 and 31 (sometimes as low as 29)')
         
         if month == 3: 
             astro_sign = 'Pisces' if (day < 21) else 'Aries'

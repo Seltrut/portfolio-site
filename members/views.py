@@ -5,22 +5,13 @@ from django.contrib.auth.models import Group, User
 from rest_framework import permissions, viewsets, status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
-from .models import Member, Item, UploadedImage, UserDetails, Horoscope, LegoBrick, Ornament
+from .models import Item, UploadedImage, UserDetails, Horoscope, LegoBrick, Ornament
 from .forms import UploadImageForm, AstroForm
 from .services import MosaicMakerService
 from .serializers import GroupSerializer, UserSerializer, HoroscopeSerializer, OrnamentSerializer
 from .helpers import AstroHelper, ImageDisplayHelper
 from datetime import date
 import cv2
-
-
-def members(request):
-    mymembers = Member.objects.all().values()
-    template = loader.get_template('all_members.html')
-    context = {
-        'mymembers': mymembers
-    }
-    return HttpResponse(template.render(context, request))
 
 #Storefront inventory
 def inventory(request):
@@ -32,15 +23,6 @@ def inventory(request):
     template = loader.get_template('inventory.html')
     context = {
         'inventory': inventory
-    }
-    return HttpResponse(template.render(context, request))
-
-def details(request, slug):
-
-    mymember = Member.objects.get(slug=slug)
-    template = loader.get_template('details.html')
-    context = {
-        'mymember': mymember,
     }
     return HttpResponse(template.render(context, request))
 
@@ -78,7 +60,6 @@ def upload_image(request):
     if request.method == 'POST':
         mos_maker_service = MosaicMakerService()
         uploaded_image = request.FILES['image']
-        print(uploaded_image.name.split('.')[0])
         pieces_dict, mosaic = mos_maker_service.create_mosaic_from_image(uploaded_image)
         piece_data = {}
         for piece in pieces_dict.keys():
@@ -92,6 +73,7 @@ def upload_image(request):
         mosaic_panels = [[display_helper.numpy_to_uri(cv2.cvtColor(mosaic[x][y].image, cv2.COLOR_BGR2RGB) ) for x in range(len(mosaic))] for y in range(len(mosaic[0]))]
         color_data = [[get_panel_data(mosaic[x][y]) for x in range(len(mosaic))] for y in range(len(mosaic[0]))]
         template = loader.get_template('mosaic_render.html')
+        print('setting context, ')
         context = {
             'panels': mosaic_panels,
             'color_data': color_data,
@@ -100,14 +82,13 @@ def upload_image(request):
             'filename': uploaded_image.name.split('.')[0],
             'num_cols': len(mosaic_panels)
         }
+        print('context should be returned right now will all that stuff')
         return HttpResponse(template.render(context, request))
     else:
         form = UploadImageForm()
-        images = UploadedImage.objects.filter(user=request.user) if request.user.is_authenticated else UploadedImage.objects.all()
         template = loader.get_template('upload_image.html')
         context = {
             'form': form,
-            'images': images,
         }
         return HttpResponse(template.render(context, request))
 

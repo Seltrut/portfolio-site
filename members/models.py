@@ -1,19 +1,6 @@
 from django.db import models
-from django.contrib.auth.models import User
 from django.conf import settings
 from taggit.managers import TaggableManager
-from .constants import zodiac_signs
-
-# Create your models here.
-class Member(models.Model):
-    firstname = models.CharField(max_length=255)
-    lastname = models.CharField(max_length=255)
-    phone = models.IntegerField(null=True)
-    joined_date = models.DateField(null=True)
-    slug = models.SlugField(default='', null=False)
-
-    def __str__(self):
-        return f'{self.firstname} {self.lastname}'
     
 class Item(models.Model):
     title = models.CharField(max_length=255)
@@ -29,7 +16,6 @@ class UploadedImage(models.Model):
     image = models.ImageField(upload_to='uploads/')
     uploadDtTm = models.DateTimeField(auto_now_add=True)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.CASCADE, db_column='user')
-    # image = models.ImageField(upload_to=f'uploads/{user.name}')
 
 ## Horoscope models
 class Horoscope(models.Model):
