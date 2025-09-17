@@ -12,16 +12,16 @@
 
 
 {% block content %}
-<section id="difficulty_selection" class="w-screen h-screen bg-neutral-800 p-10 flex justify-center">
-    <div class="w-2/3 xl:w-1/4 h-3/5 rounded-xl bg-slate-600 relative text-gray-400 dark:text-white font-semibold">
+<section id="difficulty_selection" class="w-screen h-screen bg-seltrut-darkshade p-10 flex justify-center">
+    <div class="w-11/12 xl:w-1/4 h-fit rounded-xl bg-slate-600 relative text-gray-400 dark:text-white font-semibold">
         <div class="h-28 mt-4 mx-4 text-7xl">Beat the Deck</div>
         <div class="mx-10  w-10/12 h-10/12 list-none ">
             <p class="text-3xl ">How to play:</p>
-            <li class="px-6">Choose a difficulty. The difficulty will determmine how many piles of cards you play with.</p>
-            <li class="px-6">Select an arrow next to a pile to play a card on that pile. Select the up arrow if you think the next card will have a higher value than the current card. Similarly select the down arrow if you think the next card will have a lower value.</li>
-            <li class="px-6">If the next card's value is not in the direction you chose or is the same value as the card currently on the top of that pile, the pile will turn red indicating you can no longer play on that pile.</li>
-            <li class="px-6">There are the standard 52 cards in the deck, 13 of each suit. Aces have the highest value while 2's have the lowest value. (2,3,4,5,6,7,8,9,10,J,Q,K,A)</li>
-            <li class="px-6">The game is over once you run out of cards to play or run out of card piles to play on</li>
+            <li class="px-6 mb-2">Choose a difficulty. The difficulty will determine how many piles of cards you play with.</p>
+            <li class="px-6 mb-2">Select an arrow next to a pile to play a card on that pile. Select the up arrow if you think the next card will have a higher value than the current card. Similarly, select the down arrow if you think the next card will have a lower value.</li>
+            <li class="px-6 mb-2">If the next card's value is not in the direction you chose or is the same value as the card currently on the top of that pile, the pile will turn red indicating you can no longer play on that pile.</li>
+            <li class="px-6 mb-2">There are the standard 52 cards in the deck, 13 of each suit. Aces have the highest value while 2's have the lowest value. (2, 3, 4, 5, 6, 7, 8, 9, 10, J, Q, K, A)</li>
+            <li class="px-6 mb-40">To win place all cards from the deck onto piles before running out of piles to play on. Either event will end the game.</li>
         </div>
         <form action="" method="post" enctype="multipart/form-data" class="h-full w-full content-end rounded-xl absolute bottom-0 ring-4 ring-white">
             {% csrf_token %}
@@ -30,21 +30,21 @@
                 <li class="w-full">
                     {{radio.tag}}
                     {% if forloop.first %}
-                    <label for="id_difficulty_level_{{forloop.counter0}}" class="inline-flex content-center justify-center w-full p-5 bg-white border border-gray-200 rounded-tl-xl cursor-pointer dark:hover:text-gray-300 dark:border-gray-700 dark:peer-checked:text-blue-500 peer-checked:border-blue-600 dark:peer-checked:border-blue-600 peer-checked:text-blue-600 hover:text-gray-600 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700">
+                    <label for="id_difficulty_level_{{forloop.counter0}}" class="inline-flex content-center justify-center w-full p-5 border rounded-tl-xl cursor-pointer dark:hover:text-gray-300 border-gray-700 peer-checked:text-blue-500 peer-checked:border-blue-600 hover:text-gray-600 bg-seltrut-dark hover:bg-gray-700 select-none">
                     {% elif forloop.last %}
-                    <label for="id_difficulty_level_{{forloop.counter0}}" class="inline-flex content-center justify-center w-full p-5 bg-white border border-gray-200 rounded-tr-xl cursor-pointer dark:hover:text-gray-300 dark:border-gray-700 dark:peer-checked:text-blue-500 peer-checked:border-blue-600 dark:peer-checked:border-blue-600 peer-checked:text-blue-600 hover:text-gray-600 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700">
+                    <label for="id_difficulty_level_{{forloop.counter0}}" class="inline-flex content-center justify-center w-full p-5 border rounded-tr-xl cursor-pointer dark:hover:text-gray-300 border-gray-700 peer-checked:text-blue-500 peer-checked:border-blue-600 hover:text-gray-600 bg-seltrut-dark hover:bg-gray-700 select-none">
                     {% else %}
-                    <label for="id_difficulty_level_{{forloop.counter0}}" class="inline-flex content-center justify-center w-full p-5 bg-white border border-gray-200 cursor-pointer dark:hover:text-gray-300 dark:border-gray-700 dark:peer-checked:text-blue-500 peer-checked:border-blue-600 dark:peer-checked:border-blue-600 peer-checked:text-blue-600 hover:text-gray-600 hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700">
+                    <label for="id_difficulty_level_{{forloop.counter0}}" class="inline-flex content-center justify-center w-full p-5 border cursor-pointer dark:hover:text-gray-300 border-gray-700 peer-checked:text-blue-500 peer-checked:border-blue-600 hover:text-gray-600 bg-seltrut-dark hover:bg-gray-700 select-none">
                     {% endif %}                         
                         <div class="block">
-                            <div class="w-full text-lg font-semibold">{{ radio.data.label}}</div>
+                            <div class="w-full text-lg font-semibold">{{radio.data.label}}</div>
                             <div class="w-full text-xs font-semibold">{{radio.data.value}} decks</div>
                         </div>
                     </label>
                 </li>
                 {% endfor %}
             </ul>
-            <button class="rounded-b-xl bg-indigo-400 dark:bg-indigo-700 p-2 w-full text-lg font-semibold" type="submit">Play!</button>
+            <button class="rounded-b-xl bg-seltrut-dark p-2 w-full text-lg font-semibold" type="submit">Play!</button>
         </form>
     </div>
 </section>

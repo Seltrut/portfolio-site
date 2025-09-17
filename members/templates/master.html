@@ -9,7 +9,7 @@
         <link rel="stylesheet" href="{% static 'output.css' %}"/>
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
         <script src="{% static 'master.js' %}" defer></script>
-        <script src="{% static 'beatthedeck.js' %}" defer></script>
+        <!-- <script src="{% static 'beatthedeck.js' %}" defer></script> -->
         {% block script %}
         {% endblock %}
     </head>
@@ -21,13 +21,13 @@
               &times;
             </button>
             <!-- mobile navbar -->
-            <nav class="flex fixed flex-col min-h-screen items-center py-8 text-white top-20 w-full " aria-label="mobile">
-              <div class="flex animate-open-menu-item-1 transition  bg-slate-500 w-full">
+            <nav class="flex fixed flex-col min-h-screen items-center py-8 text-seltrut-light top-20 w-full " aria-label="mobile">
+              <div class="flex animate-open-menu-item-1 transition  bg-seltrut-blue w-full">
                 <a href="/" class="w-full text-center color py-6 hover:opacity-60">Home</a>
               </div>
-              <div class="flex animate-open-menu-item-2 transition bg-teal-400 w-full"><a href="{% url 'mosaic_maker' %}" class="w-full text-center color py-6 hover:opacity-60">Projects</a></div>
-              <div class="flex animate-open-menu-item-3 transition bg-orange-400 w-full"><a href="/inventory" class="w-full text-center color py-6 hover:opacity-60">Shop</a></div>
-              <div class="flex animate-open-menu-item-4 transition bg-indigo-400 w-full" ><a href="#" class="w-full text-center color py-6 hover:opacity-60">Contact</a></div>
+              <div class="flex animate-open-menu-item-2 transition bg-seltrut-dark w-full"><a href="{% url 'mosaic_maker' %}" class="w-full text-center color py-6 hover:opacity-60">Projects</a></div>
+              <div class="flex animate-open-menu-item-3 transition bg-seltrut-pink w-full"><a href="/inventory" class="w-full text-center color py-6 hover:opacity-60">Shop</a></div>
+              <div class="flex animate-open-menu-item-4 transition bg-seltrut-tan w-full" ><a href="#" class="w-full text-center color py-6 hover:opacity-60">Contact</a></div>
               <div class="flex animate-open-menu-item-5 transition bg-red-400 w-full" style="transform: translateX(-100vw);"><a href="#" class="w-full text-center color py-6 hover:opacity-90">Secrets</a></div>
             </nav>
           </section>
@@ -38,7 +38,7 @@
           <nav id="navbar" class="bg-white border-gray-200 dark:border-gray-600 dark:bg-gray-900 sticky ">
             <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl p-4 stick">
                 <a href="{% url 'landing' %}" class="flex items-center space-x-3 rtl:space-x-reverse">
-                    <span class="self-center text-5xl font-semibold whitespace-nowrap dark:text-white font-[poppins]">Matt Bolopue</span>
+                    <!-- <span class="self-center text-5xl  whitespace-nowrap dark:text-white font-sans">seltrut.dev</span> -->
                 </a>
                 <button id="hamburger-button" data-collapse-toggle="mega-menu-full" type="button" class="inline-flex items-center p-2 w-16 h-16 justify-center text-sm text-gray-500 rounded-lg xl:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600" aria-controls="mega-menu-full" aria-expanded="false">
                     <span class="sr-only">Open main menu</span>

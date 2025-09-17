@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Item, UploadedImage, Horoscope, HoroscopeHist, UserDetails, LegoBrick, Ornament
+from .models import Item, UploadedImage, Horoscope, HoroscopeHist, UserDetails, LegoBrick, Ornament, Contact
 
 # Register your models here.
 class ItemAdmin(admin.ModelAdmin):
@@ -24,6 +24,9 @@ class HoroscopeHistAdmin(admin.ModelAdmin):
 class OrnamentAdmin(admin.ModelAdmin):
     list_display = ('name', 'desc', 'last_used', 'user', 'image', 'tags', 'year')
 
+class ContactAdmin(admin.ModelAdmin):
+    list_display = ('date', 'name', 'email', 'organization', 'responded')
+
 admin.site.register(Item, ItemAdmin)
 admin.site.register(UploadedImage, UploadedImageAdmin)
 admin.site.register(Horoscope, HoroscopeAdmin)
@@ -31,3 +34,4 @@ admin.site.register(HoroscopeHist, HoroscopeHistAdmin)
 admin.site.register(UserDetails, UserDetailsAdmin)
 admin.site.register(LegoBrick, LegoBrickAdmin)
 admin.site.register(Ornament, OrnamentAdmin)
+admin.site.register(Contact, ContactAdmin)

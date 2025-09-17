@@ -126,9 +126,18 @@ class Ornament(models.Model):
     name = models.CharField(max_length=255)
     desc = models.CharField(max_length=1000)
     last_used = models.DateField(auto_now_add=True)
-    image = models.URLField(null=True, default="")
+    image = models.URLField(null=True, default='')
     year = models.IntegerField(null=False)
     tags = TaggableManager()
 
     def __str__(self):
         return f'{self.name}: {self.last_used}'
+    
+class Contact(models.Model):
+    contact_id = models.AutoField(primary_key=True)
+    name = models.CharField(max_length=50, null=False)
+    email = models.EmailField(null=False)
+    organization = models.CharField(max_length=100, null=True)
+    date = models.DateField(auto_now_add=True)
+    message = models.TextField(null=False)
+    responded = models.BooleanField(default=False)
