@@ -137,7 +137,7 @@ class Contact(models.Model):
     contact_id = models.AutoField(primary_key=True)
     name = models.CharField(max_length=50, null=False)
     email = models.EmailField(null=False)
-    organization = models.CharField(max_length=100, null=True)
+    organization = models.CharField(max_length=100, null=True, blank=True)
     date = models.DateField(auto_now_add=True)
     message = models.TextField(null=False)
     responded = models.BooleanField(default=False)
