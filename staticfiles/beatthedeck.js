@@ -158,6 +158,7 @@ function disableDeck(deckNum) {
 function displayGameEndScreen() {
     setTimeout(1000)
     document.getElementById('beatTheDeck').classList.add('blur-md')
+    $('#gameover-screen').toggleClass('hidden')
     /**
      * TODO: This method
      */

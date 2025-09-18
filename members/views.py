@@ -6,7 +6,7 @@ from rest_framework import permissions, viewsets, status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from .models import Item, UploadedImage, UserDetails, Horoscope, LegoBrick, Ornament
-from .forms import UploadImageForm, AstroForm
+from .forms import UploadImageForm, AstroForm, ContactForm
 from .services import MosaicMakerService
 from .serializers import GroupSerializer, UserSerializer, HoroscopeSerializer, OrnamentSerializer
 from .helpers import AstroHelper, ImageDisplayHelper
@@ -45,8 +45,10 @@ def landing(request):
     Returns an HTTP Response containing the landing page for the site
     '''
     template = loader.get_template('landing.html')
+    form = ContactForm()
     context = {
         'authenticated': request.user.is_authenticated,
+        'form': form
     }
     return HttpResponse(template.render(context))
 

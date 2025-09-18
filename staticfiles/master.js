@@ -14,7 +14,7 @@ const initApp = () => {
 } 
 
 const swapTitle = () => {
-    let titles = ['an Analyzer          ', 'a Creator          ', 'a Problem Solver          ', 'an Engineer          ']
+    let titles = ['an Analyst          ', 'a Creator          ', 'a Problem Solver          ', 'an Engineer          ']
     let title = document.getElementById('job-title')
     let counter = 0
     let pointer = 0

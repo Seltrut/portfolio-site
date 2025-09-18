@@ -2,7 +2,7 @@
 module.exports = {
   mode: 'jit',
   purge: ['./**/templates/*.html', './**/forms.py'],
-  content: ["./portfolio_site/staticfiles/*.js", "./beatthedeck/*.py"],
+  content: ["./portfolio_site/staticfiles/*.js", "./beatthedeck/*.py", "./members/forms.py"],
    safelist: [
       {
         pattern: /grid-cols-.*/,
