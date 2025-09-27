@@ -39,6 +39,7 @@ def beat_the_deck(request):
         return difficulty_form(request, False)
     
 def new_game(form, request):
+    '''Returns an HTTP response for a new game of beat the deck with the selected difficulty level'''
     difficulty_level = int(form.cleaned_data[DIFFICULTY])
     dealt_cards = Card.objects.all().order_by('order_number')[:difficulty_level]
     template = loader.get_template('beat_the_deck.html')
@@ -50,6 +51,9 @@ def new_game(form, request):
     return response
 
 def difficulty_form(request, has_errors: bool):
+    '''
+    Returns an HTTP response displaying the form for difficulty selection
+    '''
     template = loader.get_template('difficulty_selection.html')
     form = DifficultyForm()
     context = {
@@ -62,6 +66,9 @@ def difficulty_form(request, has_errors: bool):
     return HttpResponse(template.render(context, request))
 
 def saved_game(request, order_nums):
+    '''
+    Returns an HTTP response containing the users in progress game
+    '''
     dealt_cards = Card.objects.filter(order_number__in=order_nums)
     sorted_cards = sorted(dealt_cards, key=lambda obj: order_nums.index(obj.order_number))
     template = loader.get_template('beat_the_deck.html')

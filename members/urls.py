@@ -10,6 +10,7 @@ router.register(r'groups', views.GroupViewSet)
 
 urlpatterns = [
     path('', views.landing, name='landing'),
+    path('thankyou/', views.contact_thankyou, name='contact_thankyou'),
     path('inventory/', views.inventory, name='inventory'),
     path('inventory/details/<slug:slug>', views.listing, name='listing'),
     path('mosaic/', views.upload_image, name='mosaic_maker'),

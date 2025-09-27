@@ -1,0 +1,16 @@
+<div class="w-full border border-black shadow-sm content-center card">
+    <a href="#">
+        <img class="p-8 rounded-t-lg aspect-square" src="https://images.squarespace-cdn.com/content/v1/5cf4cfa4382ac0000123aa1b/1737073367922-IYH51X1OKGUGCPXE2MUJ/sv8-5_en_006.png?format=750w" alt="product image" />
+    </a>
+    <div class="px-5 pb-5">
+        <a href="#">
+            <h5 class="text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{{x.title}}</h5>
+        </a>
+        <div class="flex items-center mt-2.5 mb-5">
+        </div>
+        <div class="flex items-center justify-between">
+            <span class="text-3xl font-bold text-gray-900 dark:text-white">${{x.price|floatformat:"0"}}</span>
+            <a href="#" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Add to cart</a>
+        </div>
+    </div>
+</div>

@@ -2,10 +2,11 @@ import json
 from django.http import HttpResponse
 from django.template import loader
 from django.contrib.auth.models import Group, User
+from django.shortcuts import redirect
 from rest_framework import permissions, viewsets, status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
-from .models import Item, UploadedImage, UserDetails, Horoscope, LegoBrick, Ornament
+from .models import Item, UploadedImage, UserDetails, Horoscope, LegoBrick, Ornament, Contact
 from .forms import UploadImageForm, AstroForm, ContactForm
 from .services import MosaicMakerService
 from .serializers import GroupSerializer, UserSerializer, HoroscopeSerializer, OrnamentSerializer
@@ -44,13 +45,32 @@ def landing(request):
     '''
     Returns an HTTP Response containing the landing page for the site
     '''
-    template = loader.get_template('landing.html')
-    form = ContactForm()
-    context = {
-        'authenticated': request.user.is_authenticated,
-        'form': form
-    }
-    return HttpResponse(template.render(context))
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            contact = Contact(name=form.cleaned_data['name'], email=form.cleaned_data['email'], organization=form.cleaned_data['organization'], message=form.cleaned_data['message'])
+            print(contact)
+            contact.save()
+            return redirect('contact_thankyou')
+        else:
+            return HttpResponse('Bad')
+    else:
+        template = loader.get_template('landing.html')
+        form = ContactForm()
+        context = {
+            'authenticated': request.user.is_authenticated,
+            'form': form
+        }
+        return HttpResponse(template.render(context, request))
+    
+def contact_thankyou(request):
+    '''
+    Returns an HTTP Response containing a thank you for people who have filled out the contact form on the landing page
+    '''
+    template = loader.get_template('thank_you.html')
+    context = {}
+    return HttpResponse(template.render(context, request))
+    pass
 
 #Testing for portfolio site
 def upload_image(request):
@@ -75,7 +95,6 @@ def upload_image(request):
         mosaic_panels = [[display_helper.numpy_to_uri(cv2.cvtColor(mosaic[x][y].image, cv2.COLOR_BGR2RGB) ) for x in range(len(mosaic))] for y in range(len(mosaic[0]))]
         color_data = [[get_panel_data(mosaic[x][y]) for x in range(len(mosaic))] for y in range(len(mosaic[0]))]
         template = loader.get_template('mosaic_render.html')
-        print('setting context, ')
         context = {
             'panels': mosaic_panels,
             'color_data': color_data,
@@ -84,7 +103,6 @@ def upload_image(request):
             'filename': uploaded_image.name.split('.')[0],
             'num_cols': len(mosaic_panels)
         }
-        print('context should be returned right now will all that stuff')
         return HttpResponse(template.render(context, request))
     else:
         form = UploadImageForm()
@@ -104,6 +122,7 @@ def astro(request):
     astro_helper = AstroHelper()
     zodiac_date = UserDetails.objects.get(user=request.user).date_of_birth if request.user.is_authenticated else date.today()
     zodiac_sign = astro_helper.find_zodiac_sign(zodiac_date.day, zodiac_date.month)
+    print(zodiac_sign)
     form = AstroForm(initial = {'select_your_sign' : Horoscope.objects.get(sign=zodiac_sign)})
 
     horoscope_data = dict()

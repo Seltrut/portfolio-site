@@ -58,6 +58,45 @@ module.exports = {
           '0%': { transform: 'rotateY(0deg)'},
           '100%': { transform: 'rotateY(180deg)'},
         },
+        'toast': {
+          '0%': { opacity: '0%' },
+          '10%': { opacity: '100%' },
+          '90%': { opacity: '100%' },
+          '100%': { opacity: '0%' },
+        },
+        'horoscope': {
+          '50%':{
+            opacity: '0%',
+
+          },
+          '60%':{
+              opacity: '20%'
+          },
+          '70%':{
+              opacity: '40%'
+          },
+          '80%':{
+              opacity: '60%'
+          },
+          '90%':{
+              opacity: '80%'
+          },
+          '100%':{
+              opacity: '100%'
+          },
+          'from': { 
+              opacity: '0',
+              left: '-100%',
+              top: '-100%',
+              rotate: '-90deg'
+          },
+          'to': { 
+              opacity: '1',
+              left: '5%',
+              top: '70vh',
+              rotate: '0deg'
+          },
+        },
         typewriter: {
           to: {
             left: "100%"
@@ -89,6 +128,9 @@ module.exports = {
         'open-menu-item-4': 'open-menu-item 8s ease-in forwards',
         'open-menu-item-5': 'open-menu-item 120s ease-in 30s forwards', /** Easter egg */
         'flip-deck': 'flip-deck 0.5s ease-in-out forwards',
+        'toast': 'toast 5s ease-in-out forwards',
+        'horoscope-image': 'horoscope, 1.5s ease-in-out forwards',
+        'horoscope': 'horoscope 2s ease-in-out forwards'
         // 'typewriter': 'typewriter 2s steps(11) forwards',
         // 'caret': 'typewriter 2s steps(11) forwards, blink 1s steps(11) infinite 2s'
       }

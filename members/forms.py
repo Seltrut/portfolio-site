@@ -21,7 +21,15 @@ class LoginForm(forms.ModelForm):
 
 class AstroForm(forms.Form):
     select_your_sign = forms.ModelChoiceField(
-        queryset=Horoscope.objects.all(), empty_label=None
+        queryset=Horoscope.objects.all(),
+        empty_label=None, 
+        widget=forms.Select(
+                attrs={
+                    'class': 'w-80 h-16 text-4xl text-yellow-400 bg-blue-600 text-center ring-2 ring-yellow-600 font-semibold',
+                    'onchange': 'displaySign();',
+                    'onload': 'displaySign();'
+                }
+            )
     )
 
     class Meta:

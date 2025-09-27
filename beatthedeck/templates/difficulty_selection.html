@@ -12,10 +12,11 @@
 
 
 {% block content %}
-<section id="difficulty_selection" class="w-screen h-screen bg-seltrut-darkshade p-10 flex justify-center">
-    <div class="w-11/12 xl:w-1/4 h-fit rounded-xl bg-slate-600 relative text-gray-400 dark:text-white font-semibold">
-        <div class="h-28 mt-4 mx-4 text-7xl">Beat the Deck</div>
-        <div class="mx-10  w-10/12 h-10/12 list-none ">
+<section id="difficulty_selection" class="w-screen h-screen bg-seltrut-darkshade p-10 flex justify-center mt-10">
+    <div class="w-11/12 xl:w-[580px] h-fit rounded-xl bg-slate-600 relative text-gray-400 dark:text-white font-semibold overflow-hidden ring-white ring-4">
+        <div class="h-28 mt-4 mx-4 text-7xl z-50 relative">Beat the Deck</div>
+        
+        <div class="mx-10  w-10/12 h-10/12 list-none relative">
             <p class="text-3xl ">How to play:</p>
             <li class="px-6 mb-2">Choose a difficulty. The difficulty will determine how many piles of cards you play with.</p>
             <li class="px-6 mb-2">Select an arrow next to a pile to play a card on that pile. Select the up arrow if you think the next card will have a higher value than the current card. Similarly, select the down arrow if you think the next card will have a lower value.</li>
@@ -23,7 +24,7 @@
             <li class="px-6 mb-2">There are the standard 52 cards in the deck, 13 of each suit. Aces have the highest value while 2's have the lowest value. (2, 3, 4, 5, 6, 7, 8, 9, 10, J, Q, K, A)</li>
             <li class="px-6 mb-40">To win place all cards from the deck onto piles before running out of piles to play on. Either event will end the game.</li>
         </div>
-        <form action="" method="post" enctype="multipart/form-data" class="h-full w-full content-end rounded-xl absolute bottom-0 ring-4 ring-white">
+        <form action="" method="post" enctype="multipart/form-data" class="h-full w-full content-end rounded-xl absolute bottom-0 ring-4 ">
             {% csrf_token %}
             <ul class="grid grid-cols-3">
                 {% for radio in form.difficulty_level %}

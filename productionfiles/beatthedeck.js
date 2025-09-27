@@ -47,8 +47,10 @@ function checkIsDeckValid(deck, decknum, dir, cardValue, nextCardValue, nextCard
     let trueCardValue = faceValues.has(nextCardValue) ? faceValues.get(nextCardValue) : nextCardValue;
     cardValue = faceValues.has(cardValue) ? faceValues.get(cardValue) : cardValue;
     //TODO: set up assets in S3
-    $('#top-'+decknum).attr('src', 'thisisveryfake.mattbolopue.com/top/' + nextCardSuit + '.png').attr('alt', nextCardSuit + " " + nextCardValue)
-    $('#bot-'+decknum).attr('src', 'thisisveryfake.mattbolopue.com/bottom/' + nextCardSuit + '.png').attr('alt', nextCardSuit + " " + nextCardValue)
+    $('#top-'+decknum).attr('src', 'https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/cards/' + nextCardSuit + '.png').attr('alt', nextCardSuit + " " + nextCardValue)
+    $('#bot-'+decknum).attr('src', 'https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/cards/' + nextCardSuit + '.png').attr('alt', nextCardSuit + " " + nextCardValue)
+    $('#top-value-'+decknum).text(nextCardValue)
+    $('#bot-value-'+decknum).text(nextCardValue)
 
 
     trueCardValue = Number(trueCardValue)
@@ -158,6 +160,7 @@ function disableDeck(deckNum) {
 function displayGameEndScreen() {
     setTimeout(1000)
     document.getElementById('beatTheDeck').classList.add('blur-md')
+    $('#gameover-screen').toggleClass('hidden')
     /**
      * TODO: This method
      */
