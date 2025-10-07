@@ -126,13 +126,16 @@ def astro(request):
     form = AstroForm(initial = {'select_your_sign' : Horoscope.objects.get(sign=zodiac_sign)})
 
     horoscope_data = dict()
+    vibes = dict()
     for entry in Horoscope.objects.all():
-        horoscope_data[entry.sign] = entry.today
+        horoscope_data[entry.sign] = entry.horoscope
+        vibes[entry.sign] = entry.vibe
 
     template = loader.get_template('horoscope.html')
     context = {
         'form': form,
         'data': horoscope_data,
+        'vibes': vibes,
     }
     
     return HttpResponse(template.render(context, request))

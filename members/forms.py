@@ -35,6 +35,13 @@ class AstroForm(forms.Form):
     class Meta:
         fields = ['select_your_sign']
 
+    class Media:
+        js = [
+            {
+                'defer': True
+            }
+        ]
+
 class ContactForm(forms.ModelForm):
     class Meta:
         model = Contact

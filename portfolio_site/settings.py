@@ -109,13 +109,6 @@ else:
     }
 }
 
-
-CRONJOBS = [
-    ('0 0 * * * ', 'members.tasks.get_horoscopes'),
-    # Add more cron jobs as needed
-]
-
-
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators
 

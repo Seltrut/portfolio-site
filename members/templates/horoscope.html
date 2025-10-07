@@ -24,55 +24,402 @@
             "Aquarius":"{{data.Aquarius | safe}}", 
             "Pisces":"{{data.Pisces | safe}}", 
     };
+    vibes_dict={ 
+            "Aries":"{{vibes.Aries | safe}}", 
+            "Taurus":"{{vibes.Taurus | safe}}", 
+            "Gemini":"{{vibes.Gemini | safe}}", 
+            "Cancer":"{{vibes.Cancer | safe}}", 
+            "Leo":"{{vibes.Leo | safe}}", 
+            "Virgo":"{{vibes.Virgo | safe}}", 
+            "Libra":"{{vibes.Libra | safe}}", 
+            "Scorpio":"{{vibes.Scorpio | safe}}", 
+            "Saggittarius":"{{vibes.Saggittarius | safe}}", 
+            "Capricorn":"{{vibes.Capricorn | safe}}", 
+            "Aquarius":"{{vibes.Aquarius | safe}}", 
+            "Pisces":"{{vibes.Pisces | safe}}", 
+    };
+
+    var currentSign;
 
     //Reset the animation 
     $(document).on('contentchanged', '#horoscope', function() {
         let horoText = document.getElementById('horoscope')
-        let image = document.getElementById('zodiac-img')
         horoText.classList.toggle('hidden')
-        image.classList.toggle('hidden')
         console.log('content changed')
         setTimeout(function() {
             horoText.classList.toggle('hidden')
-            image.classList.toggle('hidden')
         }, 100);
     });
 
 
     //Swap the picture and horoscope text to the chosen zodiac sign
     function displaySign() {
+        if(currentSign != null) {
+            document.getElementById(currentSign).classList.toggle('hidden')
+        }
         let selector = document.getElementById("id_select_your_sign")
         let sign = selector.options[selector.selectedIndex].text
-        document.getElementById("zodiac-img").src = "https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/zodiac/"+ sign + ".png"
-        document.getElementById("zodiac-img").alt = sign
-        horoscopeText = document.getElementById("horoscope");
+        let horoscopeText = document.getElementById("horoscope");
+        let vibeText = document.getElementById("vibe");
         horoscopeText.innerHTML = astro_dict[sign];
+        vibeText.innerHTML = vibes_dict[sign]
+        document.getElementById(sign).classList.toggle('hidden')
+        currentSign = sign
         $('#horoscope').trigger('contentchanged')
     }
+
+    document.addEventListener('DOMContentLoaded', displaySign)
 
 </script>
 {% endblock %}
 
 {% block content %}
-<section class="flex w-full h-screen bg-indigo-600 p-20">
-    <form id="choose-horoscope" action="/horoscope/" method="post" enctype="multipart/form-data" onchange="this.form.submit()" class="absolute h-fit bottom-16 right-16">
+<section class="flex w-full h-screen bg-seltrut-dark p-20 overflow-y-hidden text-white">
+    <form id="choose-horoscope" action="/horoscope/" method="post" enctype="multipart/form-data" class="absolute h-fit bottom-16 right-16 z-50">
         {% csrf_token %}
-        <div class="select-wrapper form-column form-column-field">
-            <body class="text-yellow-500 w-96" id="sign-select" onchange="displaySign();" onload="displaySign();"  defer>
-                {{ form.select_your_sign }}
-            </body>
-        </div>
+        {{ form.select_your_sign }}
     </form>
 
-    <div id="horoscope-container" class="flex bg-slate-400 bg-opacity-50 w-full">
-        <img id="zodiac-img" class="size-96 absolute right-0 object-contain animate-horoscope-image"src="" alt="">
-        <div class="absolute bottom-32 xl:bottom-16 left-16 w-1/2 xl:w-2/3">
-            <div id="horoscope" class="text-black text-3xl xl:text-5xl font-semibold animate-horoscope"></div>
-            
+    <div id="horoscope-container" class="flex bg-contain bg-no-repeat bg-opacity-0 w-full mx-40 -my-40">
+        <div class="absolute bottom-96 xl:bottom-96 left-16 xl:left-44 xl:w-1/2 w-2/3 z-50">
+            <div id="horoscope" class="text-seltrut-light text-3xl xl:text-5xl font-semibold animate-horoscope bg-seltrut-darkshade bg-opacity-20 p-4 z-50"></div>
         </div>
-        <div id="vibe" class="text-black text-5xl absolute top-20 right-96">VIBE</div>
+        <div id="vibe-container" class="absolute top-40 xl:right-96 left-10 text-seltrut-light text-5xl ">
+            Today's Vibe:
+            <div id="vibe" class="text-seltrut-light text-5xl">VIBE</div>
+        </div>
+        
+        <div id="Aries" class="-mt-12 hidden">
+            <div class="absolute bottom-56 left-[500px] animate-star-1 ">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-[400px] left-[750px] animate-star-2">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-64 left-[925px] animate-star-3">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-[550px] right-[850px] animate-star-4">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-[800px] right-[600px] animate-star-5">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-64 right-[600px] animate-star-6">
+                {% include 'star.html' %}
+            </div>
+        </div>
+        <div id="Taurus" class="-mt-12 hidden">
+            <div class="absolute top-80 left-96 animate-star-1">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-[500px] right-[825px] animate-star-2">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-[400px] left-[1000px] animate-star-3">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-20 left-[1200px] animate-star-4">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-20 left-[900px] animate-star-5">
+                {% include 'star.html' %}
+            </div>
+             <div class="absolute bottom-36 left-[550px] animate-star-6">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-[600px] left-[750px] animate-star-7">
+                {% include 'star.html' %}
+            </div>
+        </div>
+        <div id="Gemini" class="-mt-12 hidden">
+            <div class="absolute top-[550px] right-[425px] animate-star-1">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-[500px] left-[750px] animate-star-2">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-20 left-[900px] animate-star-3">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-44 right-[625px] animate-star-4">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-[425px] right-[850px] animate-star-5">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-96 right-[1200px] animate-star-6">
+                {% include 'star.html' %}
+            </div>
+        </div>
+        <div id="Cancer" class="-mt-12 hidden">
+            <div class="absolute top-60 left-[1000px] animate-star-1">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-[525px] left-[1100px] animate-star-2">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-20 right-[1100px] animate-star-3">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-60 left-[875px] animate-star-4">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-[500px] left-[1100px] animate-star-5">
+                {% include 'star.html' %}
+            </div>
+        </div>
+        <div id="Leo" class="-mt-12 hidden">
+            <div class="absolute bottom-[550px] left-[575px] animate-star-1">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-[550px] left-[950px] animate-star-2">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-80 left-[925px] animate-star-3">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-[450px] right-[1050px] animate-star-4">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-[400px] left-[1100px] animate-star-5">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-64 right-[900px] animate-star-6">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-64 right-[950px] animate-star-7">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-44 right-[750px] animate-star-8">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-64 right-[650px] animate-star-9">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-72 right-[425px] animate-star-10">
+                {% include 'star.html' %}
+            </div>
+        </div>
+        <div id="Virgo" class="-mt-12 hidden">
+            <div class="absolute bottom-20 left-[950px] animate-star-1">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-[600px] left-[750px] animate-star-2">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-20 left-[1050px] animate-star-3">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-[600px] right-[850px] animate-star-4">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-[425px] right-[525px] animate-star-5">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-[600px] right-[1100px] animate-star-6">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-96 left-[1200px] animate-star-7">
+                {% include 'star.html' %}
+            </div>
+        </div>
+        <div id="Libra" class="-mt-12 hidden">
+            <div class="absolute bottom-[650px] left-[600px] animate-star-1">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-[500px] left-[900px] animate-star-2">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-24 left-[1250px] animate-star-3">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-[550px] right-[950px] animate-star-4">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-80 right-[1050px] animate-star-5">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-24 left-[1050px] animate-star-6">
+                {% include 'star.html' %}
+            </div>
+        </div>
+        <div id="Scorpio" class="-mt-12 hidden">
+            <div class="absolute bottom-64 left-[550px] animate-star-4">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-40 left-[700px] animate-star-7">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-28 left-[950px] animate-star-6">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-28 left-[1150px] animate-star-2">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-80 left-[1200px] animate-star-1">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-20 right-[850px] animate-star-3">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-60 right-[700px] animate-star-8">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-[450px] right-[750px] animate-star-5">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-96 right-[1050px] animate-star-10">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-[500px] right-[1150px] animate-star-9">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-[325px] right-[900px] animate-star-3">
+                {% include 'star.html' %}
+            </div>
+
+        </div>
+        <div id="Saggittarius" class="-mt-12 hidden">
+            <div class="absolute top-[500px] right-[1100px] animate-star-4">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-28 right-[950px] animate-star-8">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-20 right-[900px] animate-star-7">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-56 right-[1000px] animate-star-3">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-[550px] right-[1000px] animate-star-">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-[600px] left-[1000px] animate-star-6">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-[500px] left-[850px] animate-star-1">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-[350px] left-[950px] animate-star-5">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-64 left-[775px] animate-star-2">
+                {% include 'star.html' %}
+            </div>
+        </div>
+        <div id="Capricorn" class="-mt-12 hidden">
+            <div class="absolute top-[600px] left-[500px] animate-star-">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-[650px] left-[600px] animate-star-">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-[500px] left-[600px] animate-star-">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-64 left-[850px] animate-star-">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-28 right-[1200px] animate-star-">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-52 right-[1050px] animate-star-">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-[600px] right-[850px] animate-star-">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-[600px] left-[1100px] animate-star-">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-96 right-[800px] animate-star-">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-44 right-[700px] animate-star-">
+                {% include 'star.html' %}
+            </div>
+        </div>
+        <div id="Aquarius" class="-mt-12 hidden">
+            <div class="absolute top-96 left-[575px] animate-star-7">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-[600px] left-[800px] animate-star-4">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-56 left-[1050px] animate-star-6">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-[600px] left-[550px] animate-star-8">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-44 left-[825px] animate-star-1">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-40 left-[925px] animate-star-2">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-20 left-[875px] animate-star-10">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-52 left-[975px] animate-star-9">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-20 right-[1150px] animate-star-3">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-44 right-[600px] animate-star-5">
+                {% include 'star.html' %}
+            </div>
+        </div>
+        <div id="Pisces" class="-mt-12 hidden">
+            <div class="absolute bottom-56 left-[450px] animate-star-5">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-[400px] left-[650px] animate-star-8">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-72 left-[550px] animate-star-3">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-36 left-[625px] animate-star-2">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-32 left-[925px] animate-star-4">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-96 left-[675px] animate-star-1">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute top-[600px] left-[525px] animate-star-5">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-[525px] left-[950px] animate-star-6">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-[475px] left-[1050px] animate-star-1">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-24 right-[800px] animate-star-7">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-80 right-[1000px] animate-star-7">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-96 right-[850px] animate-star-6">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-28 right-[1000px] animate-star-2">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-52 right-[700px] animate-star-3">
+                {% include 'star.html' %}
+            </div>
+            <div class="absolute bottom-64 right-[500px] animate-star-4">
+                {% include 'star.html' %}
+            </div>
+        </div>
     </div>
 </section>
-    
-    
 {% endblock %}

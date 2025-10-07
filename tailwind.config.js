@@ -16,8 +16,15 @@ module.exports = {
         'tallscreen': { 'raw': '(min-aspect-ratio: 13/20)'},
       },
       spacing: {
+        '1/12': '8.3333333%',
         '2/12': '16.6666667%',
-        '1/12': '8.3333333%'
+        '5/12': '41.6666667%',
+        '7/12': '58.3333333%',
+        '10/12': '83.333333%',
+        '11/12': '91.666667%',
+        '4/11': '36.3636364%',
+        '5/11': '45.4545455%'
+
       },
       colors: {
         'seltrut': {
@@ -97,28 +104,20 @@ module.exports = {
               rotate: '0deg'
           },
         },
-        typewriter: {
-          to: {
-            left: "100%"
-          }
-        },
-        blink: {
+        'star': {
           '0%': {
-            opacity: '0',
+            transform: 'translate(100vw, 100vh) scale(1000)',
+            opacity: 0
+            
           },
-          '0.1%': {
-            opacity: '1',
-          },
-          '50%': {
-            opacity: '1',
-          },
-          '50.1%': {
-            opacity: '0',
+          '99%': {
+            opacity: 0.1
           },
           '100%': {
-            opacity: '0',
-          },
-        },
+            transform: 'translate(0vw, 0vh) scale(1)',
+            opacity: 1
+          }
+        }
       },
       animation: {
         'open-menu': 'open-menu 0.5s ease-in-out forwards',
@@ -129,10 +128,17 @@ module.exports = {
         'open-menu-item-5': 'open-menu-item 120s ease-in 30s forwards', /** Easter egg */
         'flip-deck': 'flip-deck 0.5s ease-in-out forwards',
         'toast': 'toast 5s ease-in-out forwards',
-        'horoscope-image': 'horoscope, 1.5s ease-in-out forwards',
-        'horoscope': 'horoscope 2s ease-in-out forwards'
-        // 'typewriter': 'typewriter 2s steps(11) forwards',
-        // 'caret': 'typewriter 2s steps(11) forwards, blink 1s steps(11) infinite 2s'
+        'horoscope': 'horoscope 2s ease-in-out forwards',
+        'star-1': 'star 1s ease-in-out forwards',
+        'star-2': 'star 1.2s ease-in-out forwards',
+        'star-3': 'star 1.4s ease-in-out forwards',
+        'star-4': 'star 1.6s ease-in-out forwards',
+        'star-5': 'star 1.8s ease-in-out forwards',
+        'star-6': 'star 2s ease-in-out forwards',
+        'star-7': 'star 2.2s ease-in-out forwards',
+        'star-8': 'star 2.4s ease-in-out forwards',
+        'star-9': 'star 2.6s ease-in-out forwards',
+        'star-10': 'star 2.8s ease-in-out forwards',
       }
     },
   },

@@ -14,6 +14,7 @@ var disabledDecks = 0;
 var decksInGame = document.getElementsByName('deck').length;
 var gamestate;
 var cardOrderNums;
+var gamewon = false
 
 /**
  * When a button is clicked, make an AJAX call to the backend to get the next card and play it on the deck
@@ -46,7 +47,6 @@ function checkIsDeckValid(deck, decknum, dir, cardValue, nextCardValue, nextCard
 
     let trueCardValue = faceValues.has(nextCardValue) ? faceValues.get(nextCardValue) : nextCardValue;
     cardValue = faceValues.has(cardValue) ? faceValues.get(cardValue) : cardValue;
-    //TODO: set up assets in S3
     $('#top-'+decknum).attr('src', 'https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/cards/' + nextCardSuit + '.png').attr('alt', nextCardSuit + " " + nextCardValue)
     $('#bot-'+decknum).attr('src', 'https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/cards/' + nextCardSuit + '.png').attr('alt', nextCardSuit + " " + nextCardValue)
     $('#top-value-'+decknum).text(nextCardValue)
@@ -74,7 +74,8 @@ function checkIsDeckValid(deck, decknum, dir, cardValue, nextCardValue, nextCard
  * @returns 
  */
 function isGameOver(){
-    return cardNum > 50 || disabledDecks >= decksInGame
+    gamewon = cardNum > 50
+    return gamewon || disabledDecks >= decksInGame
 }
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -149,6 +150,9 @@ function saveGameState(currentDate, disabledDecks, cardID, cardOrderNums) {
  */
 function disableDeck(deckNum) {
     let deck = $('#deck-'+deckNum)
+    // deck.addClass('animate-flip-deck')
+    // deck.toggleClass('hidden')
+    // deck.toggleClass('hidden')
     deck.css('background-color', 'red').css('opacity','0.5');
     $('#play-' + deckNum).find('*').attr('disabled', true)
     disabledDecks = disabledDecks + 1
@@ -161,23 +165,42 @@ function displayGameEndScreen() {
     setTimeout(1000)
     document.getElementById('beatTheDeck').classList.add('blur-md')
     $('#gameover-screen').toggleClass('hidden')
-    /**
-     * TODO: This method
-     */
-    // console.log(gamestate)
-    // console.log(gamestate.length)
-    // var cookie = ""
-    // for(i = 0; i < gamestate.length; i++) {
-    //     cookie = i % 3 == 0 && i > 0 ? cookie + '\n' : cookie;
-    //     cookie = gamestate[i] == 0 ? cookie + "🟩": cookie + "🟥";
-    // }
-    // console.log(cookie)
-    // console.log('game is over, creating cookie')
+
+    let currentDate = new Date()
+    let formattedDate = (currentDate.getMonth()+1) +'/' + currentDate.getDate() + '/' + currentDate.getFullYear()
+    let winLose = gamewon ? "" : "couldn't "
+    let remainingDecks = decksInGame - disabledDecks
+    let deckEmojis = ""
+    for(i = 0; i < gamestate.length; i++) {
+        deckEmojis = i % 3 == 0 && i > 0 ? deckEmojis + '\n' : deckEmojis;
+        deckEmojis = gamestate[i] == 0 ? deckEmojis + "🟩": deckEmojis + "🟥";
+    }
+    let shareText = "I " + winLose + "Beat The Deck today, I have " + remainingDecks + " decks left!\n" +formattedDate + "\n" + deckEmojis
+    $('#results-text').text(shareText)
+    $('#win-loss').text(gamewon ? "You won!!" : "Better luck next time\nTry again tomorrow!")
 }
 
 function toast(toastDivId) {
+    console.log('clicked thing pls see me')
     // $(toastDivId).toggleClass('animate-toast')
     $(toastDivId).toggleClass('hidden')
-    $(toastDivId).toggleClass('flex')
-
+    setTimeout(2000)
+    $(toastDivId).toggleClass('hidden')
 }
+
+// const toast = document.getElementById('toast');
+const shareButton = document.getElementById('share-button');
+const shareScreenExit = document.getElementById('share-screen-exit')
+
+shareButton.addEventListener('click', function(e) {
+    console.log(e);
+    console.log('share clicked')
+    $('#toast').toggleClass('hidden')
+    setTimeout(2000)
+    $('#toast').toggleClass('hidden')
+})
+
+shareScreenExit.addEventListener('click', function(e) {
+    console.log('exit button clicked')
+})
+// toast.addEventListener('')

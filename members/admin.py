@@ -10,7 +10,7 @@ class UploadedImageAdmin(admin.ModelAdmin):
     list_display = ('image', 'user', 'uploadDtTm')
 
 class HoroscopeAdmin(admin.ModelAdmin):
-    list_display = ('horoscope_id', 'sign', 'today')
+    list_display = ('horoscope_id', 'sign', 'horoscope', 'vibe')
 
 class UserDetailsAdmin(admin.ModelAdmin):
     list_display = ('user', 'date_of_birth')
@@ -19,7 +19,7 @@ class LegoBrickAdmin(admin.ModelAdmin):
     list_display = ('brick_id', 'lego_id','rebrick_id', 'piece_id', 'name', 'hex_cd')
 
 class HoroscopeHistAdmin(admin.ModelAdmin):
-    list_display = ('horo_hist_id', 'sign', 'date', 'horoscope')
+    list_display = ('horo_hist_id', 'sign', 'date', 'horoscope', 'prompt')
 
 class OrnamentAdmin(admin.ModelAdmin):
     list_display = ('name', 'desc', 'last_used', 'user', 'image', 'tags', 'year')

@@ -21,7 +21,8 @@ class UploadedImage(models.Model):
 class Horoscope(models.Model):
     horoscope_id = models.AutoField(primary_key=True)
     sign = models.CharField(max_length=20)
-    today = models.CharField(max_length=1000)
+    horoscope = models.CharField(max_length=1000)
+    vibe = models.CharField(max_length=100)
 
     def __str__(self) -> str:
         return f'{self.sign}'
@@ -31,6 +32,7 @@ class HoroscopeHist(models.Model):
     sign = models.CharField(max_length=20)
     date = models.DateField(auto_now_add=True)
     horoscope = models.CharField(max_length=1000)
+    vibe = models.CharField(max_length=100)
     prompt = models.CharField(max_length=200, default='nothing')
 
     def __str__(self) -> str:
