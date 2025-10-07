@@ -74,13 +74,13 @@
 {% endblock %}
 
 {% block content %}
-<section class="flex w-full h-screen bg-seltrut-dark p-20 overflow-y-hidden text-white">
+<section class="flex w-screen h-screen bg-seltrut-dark p-20 overflow-y-hidden text-white">
     <form id="choose-horoscope" action="/horoscope/" method="post" enctype="multipart/form-data" class="absolute h-fit bottom-16 right-16 z-50">
         {% csrf_token %}
         {{ form.select_your_sign }}
     </form>
 
-    <div id="horoscope-container" class="flex bg-contain bg-no-repeat bg-opacity-0 w-full mx-40 -my-40">
+    <div id="horoscope-container" class="flex bg-opacity-0 w-full mx-40 -my-40">
         <div class="absolute bottom-96 xl:bottom-96 left-16 xl:left-44 xl:w-1/2 w-2/3 z-50">
             <div id="horoscope" class="text-seltrut-light text-3xl xl:text-5xl font-semibold animate-horoscope bg-seltrut-darkshade bg-opacity-20 p-4 z-50"></div>
         </div>

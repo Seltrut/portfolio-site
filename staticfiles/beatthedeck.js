@@ -150,9 +150,6 @@ function saveGameState(currentDate, disabledDecks, cardID, cardOrderNums) {
  */
 function disableDeck(deckNum) {
     let deck = $('#deck-'+deckNum)
-    // deck.addClass('animate-flip-deck')
-    // deck.toggleClass('hidden')
-    // deck.toggleClass('hidden')
     deck.css('background-color', 'red').css('opacity','0.5');
     $('#play-' + deckNum).find('*').attr('disabled', true)
     disabledDecks = disabledDecks + 1
@@ -180,18 +177,17 @@ function displayGameEndScreen() {
     $('#win-loss').text(gamewon ? "You won!!" : "Better luck next time\nTry again tomorrow!")
 }
 
-function toast(toastDivId) {
-    console.log('clicked thing pls see me')
-    // $(toastDivId).toggleClass('animate-toast')
-    $(toastDivId).toggleClass('hidden')
-    setTimeout(2000)
-    $(toastDivId).toggleClass('hidden')
-}
+// function toast(toastDivId) {
+//     console.log('clicked thing pls see me')
+//     $(toastDivId).toggleClass('hidden')
+//     setTimeout(2000)
+//     $(toastDivId).toggleClass('hidden')
+// }
 
-// const toast = document.getElementById('toast');
 const shareButton = document.getElementById('share-button');
 const shareScreenExit = document.getElementById('share-screen-exit')
 
+//animation not working idk
 shareButton.addEventListener('click', function(e) {
     console.log(e);
     console.log('share clicked')
@@ -203,4 +199,3 @@ shareButton.addEventListener('click', function(e) {
 shareScreenExit.addEventListener('click', function(e) {
     console.log('exit button clicked')
 })
-// toast.addEventListener('')
