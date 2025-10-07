@@ -30,7 +30,7 @@ SECRET_KEY = 'django-insecure-d)+)r=8ewu4o_w(%4je62e^2!$i4qou)ur3q66vf5zjb1@lows
 IS_HEROKU_APP = "DYNO" in os.environ and "CI" not in os.environ
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['*']
 
@@ -149,7 +149,7 @@ STATICFILES_DIRS = [
     BASE_DIR / 'staticfiles'
 ]
 
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
