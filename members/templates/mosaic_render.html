@@ -69,7 +69,7 @@
 
 {% block content %}
     <section class="flex p-4 bg-gray-600">
-        <div class="w-2/3 p-2  grid grid-cols-{{num_cols}} md:gap-0 content-stretch">
+        <div class="w-2/3 p-2  grid grid-cols-{{num_cols}} md:gap-0 content-stretch mt-40 xl:mt-10">
         {% for row in panels %}
                 {% for col in row %}
                     <img id="panel-{{forloop.parentloop.counter}}-{{forloop.counter}}" class="mosaic-panel gap-1 md:gap-0 outline-none hover:outline-double hover:outline-indigo-600 hover:z-50 hover:border-4 focus:outline-green-400 focus:z-50 focus:border-4 focus:outline-double transi" src="{{ col }}" role="button" x="{{forloop.counter}}" y="{{forloop.parentloop.counter}}" tabindex="1"/>
@@ -87,7 +87,7 @@
         </div>
         <div class="w-full h-fit">
         <div class="rounded bg-gray-800 p-4">
-            <div class="m-auto xl:m-10 w-5/6" id="focus-panel">
+            <div class="m-0 xl:m-10 w-5/6" id="focus-panel">
                 {% for row in color_data%}
                     {% for col in row %}
                     <div class="hidden justify-items-center" id="directions-{{forloop.parentloop.counter}}-{{forloop.counter}}">
@@ -105,11 +105,11 @@
             </div>
         </div>
         <button type="button" class="rounded-t-xl xl:rounded bg-blue-500 text-white w-full h-12 xl:hidden" onclick="generateCSV()">Download CSV</button>
-        <div class="grid grid-cols-5 w-full h-8/12 xl:block xl:h-5/6 xl:w-1/12 xl:fixed xl:bottom-36 xl:right-0 overflow-y-scroll origin-center xl:rounded-xl bg-indigo-400 border-b-4 xl:border-none border-bl">
+        <div class="grid grid-cols-3 w-full h-96 xl:block xl:h-5/6 xl:w-1/12 xl:fixed xl:bottom-36 xl:right-0 overflow-y-scroll origin-center xl:rounded-xl bg-indigo-400 border-b-4 xl:border-none border-bl">
         <button type="button" class="rounded-t-xl xl:rounded bg-blue-500 text-white w-full h-12 hidden xl:block" onclick="generateCSV()">Download CSV</button>
         {% for piece, info in pieces.items %}
-            <div class="p-2 bg-indigo-400 content-center w-full m-auto grid grid-cols-2">
-                <div  class="rounded-full size-5 sm:size-10 md:size-15 lg:size-20 instruction color-{{info.color|lower}} border-4 border-black hover:border-red-600 m-auto" style="background-color: #{{info.color}};" onmouseover="toggleHighlight('color-{{info.color|lower}}')" onmouseout="toggleHighlight('color-{{info.color|lower}}')"></div>
+            <div class="p-2 bg-indigo-400 content-center w-full m-auto grid grid-cols-2 ">
+                <div  class="rounded-full size-16 lg:size-20 instruction color-{{info.color|lower}} border-4 border-black hover:border-red-600 m-auto" style="background-color: #{{info.color}};" onmouseover="toggleHighlight('color-{{info.color|lower}}')" onmouseout="toggleHighlight('color-{{info.color|lower}}')"></div>
                 <div class="table-cell">
                     Amount: {{info.amount}}
                     <br>

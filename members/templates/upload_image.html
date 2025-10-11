@@ -5,18 +5,37 @@
 {% endblock %}
 
 {% block styles %}
+<link rel="stylesheet" href="{% static 'upload_image.css' %}"/>
+<script src="{% static 'upload_image.js' %}" defer></script>
 {% endblock %}
 
 {% block content %}
-    
-     <section class="h-screen bg-gray-500 text-white content-center flex">
-        <div class="m-auto rounded p-32 border-4 border-dashed border-yellow-400" id="drop-area">
-        <form action="" method="post" enctype="multipart/form-data" class="upload-form">
-            {% csrf_token %}
-            {{ form.as_p }}
-
-            <button class="rounded bg-indigo-400 p-2" type="submit">Upload</button>
-        </form>
-    </div>
-     </section>
+     <section class="h-screen bg-gray-500 text-white content-center flex flex-col">
+        <div class="w-full h-40 text-8xl mt-40 ml-8 xl:ml-40 mb-5 xl:mb-0 font-semibold">Toy Brick Mosaic Maker</div>
+        <div class="w-full text-3xl 2xl:ml-40 4xl:ml-80 mb-20 font-semibold grid grid-cols-1 xl:grid-cols-3">
+            <div class="xl:col-span-2 p-10">
+            Upload a picture to create interactive instructions for creating that picture out of toy bricks
+            </div>
+            <div class="float-left text-2xl w-full xl:w-[500px] h-80 xl:h-[500px] bg-black bg-opacity-60 p-10 xl:row-span-2">
+                <span class="text-4xl">DISCLAIMER:</span>
+                <br>
+                <br>
+                Mosaic colors are based off the available bricks as of 2025. Unfortunately, because of the current US administration's policies and tariffs,  
+                the bricks in many of these colors are unavailable for the time being. When more colors become available again we will update the database 
+                to use what is officially available. We apollogize for the inconvenience.
+            </div>
+            <form id="dropzone" action="" method="post" enctype="multipart/form-data" class="upload-form relative w-full xl:w-[1000px] border-2 border-dashed border-seltrut-dark h-full rounded xl:ml-40 pt-10 cursor-pointer">
+                {% csrf_token %}
+                <div class="w-full ml-20 p-16 flex flex-row" onclick="document.getElementById('id_image').click()">
+                    <div class="w-96 xl:ml-40  flex content-center">
+                        <img id="upload_icon" class="size-20" src="{% static 'upload.png' %}"/>
+                        <img id="output" class="max-h-96 max-w-96 ml-10 whitespace-pre text-xl" alt="Click to select an image
+or drag and drop here"/>
+                    </div>
+                    <div class="hidden">{{ form.image }}</div>
+                </div>
+                <button class="rounded-b bg-indigo-400 p-2 absolute bottom-0 right-0 w-full" type="submit">Upload</button>
+            </form>
+        </div>        
+    </section>
 {% endblock %}

@@ -12,6 +12,7 @@ class UploadImageForm(forms.ModelForm):
                 'type': 'file',
                 'id': 'fileElem',
                 'accept': 'image/*',
+                'class': 'bg-seltrut-light file:size-32'
             })
         }
 
@@ -25,7 +26,7 @@ class AstroForm(forms.Form):
         empty_label=None, 
         widget=forms.Select(
                 attrs={
-                    'class': 'w-80 h-16 text-4xl text-yellow-400 bg-blue-600 text-center ring-2 ring-yellow-600 font-semibold',
+                    'class': 'w-screen xl:w-80 h-fit text-8xl xl:text-4xl text-yellow-400 bg-blue-600 text-center ring-2 ring-yellow-600 font-semibold',
                     'onchange': 'displaySign();',
                     'onload': 'displaySign();'
                 }
