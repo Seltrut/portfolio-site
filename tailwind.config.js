@@ -1,4 +1,5 @@
 /** @type {import('tailwindcss').Config} */
+const plugin = require('tailwindcss/plugin')
 module.exports = {
   mode: 'jit',
   purge: ['./**/templates/*.html', './**/forms.py'],
@@ -72,9 +73,15 @@ module.exports = {
           '100%': { opacity: '0%' },
         },
         'horoscope': {
+          '0%': {
+            display:'hidden',
+          },
+          '1%': {
+            display:'block',
+          },
           '50%':{
             opacity: '0%',
-
+            visibility: 'visible'
           },
           '60%':{
               opacity: '20%'
@@ -92,16 +99,10 @@ module.exports = {
               opacity: '100%'
           },
           'from': { 
-              opacity: '0',
-              left: '-100%',
-              top: '-100%',
-              rotate: '-90deg'
+              opacity: '0%',
           },
           'to': { 
-              opacity: '1',
-              left: '5%',
-              top: '70vh',
-              rotate: '0deg'
+              opacity: '100%',
           },
         },
         'star': {
@@ -129,6 +130,7 @@ module.exports = {
         'flip-deck': 'flip-deck 0.5s ease-in-out forwards',
         'toast': 'toast 5s ease-in-out forwards',
         'horoscope': 'horoscope 2s ease-in-out forwards',
+        'horoscope-vibe': 'horoscope 2s ease-in-out forwards',
         'star-1': 'star 1s ease-in-out forwards',
         'star-2': 'star 1.2s ease-in-out forwards',
         'star-3': 'star 1.4s ease-in-out forwards',
@@ -142,6 +144,17 @@ module.exports = {
       }
     },
   },
-  plugins: [],
+  plugins: [
+    plugin(function ({ matchUtilities, theme }) {
+          matchUtilities(
+            {
+              'animate-delay': (value) => ({
+                'animation-delay': value,
+              }),
+            },
+            { values: theme('transitionDelay') }
+          )
+        }),
+  ],
 }
 

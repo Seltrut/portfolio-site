@@ -34,8 +34,13 @@
             </span>
         </div>
     </section>
-    <section id="about" class="w-screen h-screen bg-seltrut-blue p-10 inline-block">  
-        
+    <section id="about" class="w-screen h-screen bg-seltrut-dark p-10 inline-block">
+        <div class="grid grid-cols-6 w-96 gap-2">
+            <div class="col-span-6 content-center justify-end flex ">
+                {% include 'hex_panel.html' with src='https://static.djangoproject.com/img/logos/django-logo-negative.svg' %}
+            </div>
+
+        </div>
     </section>
 
 
@@ -62,22 +67,25 @@
      <section id="projects" class="w-full h-fit bg-red-400 p-10 inline-block text-white font-semibold">  
         <div class="h-[832px] w-full 2xl:w-[1456px] block xl:flex bg-seltrut-darkshade overflow-hidden relative float-left">
             <div class="h-[832px] w-fit xl:w-96 xl:block flex">
-                <div id="tab-1" class="w-1/4 xl:w-64 h-52 bg-slate-300 transition-all duration-200 ease-in-out focus:w-2/6 xl:focus:w-80 border-l-2 focus:border-l-8 border-seltrut-darkshade text-3xl grid grid-cols-3 p-10 overflow-hidden" onclick="displayProject(1)" tabindex="1">
+                <div id="tab-1" class="w-1/4 xl:w-64 h-52 bg-slate-300 transition-all duration-200 ease-in-out focus:w-2/6 xl:focus:w-80 border-l-2 
+                focus:border-l-8 border-seltrut-darkshade text-3xl grid grid-cols-3 p-10 overflow-hidden cursor-pointer" onclick="displayProject(1)" tabindex="1">
                     <div class="mr-10 mb-8 col-span-2">
                         Brick Mosaic Maker
                     </div>
                 </div>
-                <div id="tab-2" class="w-1/4 xl:w-64 h-52 bg-slate-400 transition-all duration-200 ease-in focus:w-2/6 xl:focus:w-80 border-l-2 focus:border-l-8 border-seltrut-darkshade text-3xl grid grid-cols-3 p-10 overflow-hidden" onclick="displayProject(2)" tabindex="1">
+                <div id="tab-2" class="w-1/4 xl:w-64 h-52 bg-slate-400 transition-all duration-200 ease-in focus:w-2/6 xl:focus:w-80 border-l-2 
+                focus:border-l-8 border-seltrut-darkshade text-3xl grid grid-cols-3 p-10 overflow-hidden cursor-pointer" onclick="displayProject(2)" tabindex="1">
                     <div class="mr-10 mb-8 col-span-2">
                         Beat <br>The<br> Deck
                     </div>
                     {% include 'beat_the_deck_graphic.html' %}
-                    
                 </div>
-                <div id="tab-3" class="w-1/4 xl:w-64 h-52 bg-slate-500 transition-all duration-200 ease-out focus:w-2/6 xl:focus:w-80 border-l-2 focus:border-l-8 border-seltrut-darkshade text-3xl grid grid-cols-3 p-10 overflow-hidden" onclick="displayProject(3)" tabindex="1">
+                <div id="tab-3" class="w-1/4 xl:w-64 h-52 bg-slate-500 transition-all duration-200 ease-out focus:w-2/6 xl:focus:w-80 border-l-2 
+                focus:border-l-8 border-seltrut-darkshade text-3xl grid grid-cols-3 p-10 overflow-hidden cursor-pointer" onclick="displayProject(3)" tabindex="1">
                     Daily Horoscope
                 </div>
-                <div id="tab-4" class="w-1/4 xl:w-64 h-52 bg-slate-600 transition-all duration-200 ease-linear focus:w-2/6 xl:focus:w-80 border-l-2 focus:border-l-8 border-seltrut-darkshade text-3xl grid grid-cols-3 p-10 overflow-hidden" onclick="displayProject(4)" tabindex="1">
+                <div id="tab-4" class="w-1/4 xl:w-64 h-52 bg-slate-600 transition-all duration-200 ease-linear focus:w-2/6 xl:focus:w-80 border-l-2 
+                focus:border-l-8 border-seltrut-darkshade text-3xl grid grid-cols-3 p-10 overflow-hidden cursor-pointer" onclick="displayProject(4)" tabindex="1">
                     What's next?
                 </div>
             </div>
@@ -85,26 +93,37 @@
                 <div id="project-default" class="w-full xl:w-[1000px] h-[700px] justify-center content-center text-center bg-blue-400 m-10" tabindex="-1">
                     Click on a tab to see more about it
                 </div>
-                <div id="project-1" class="w-[1000px] h-[700px] justify-center content-center text-center bg-blue-400 m-10 hidden relative" tabindex="-1">
+                <div id="project-1" class="w-[1000px] h-[700px]  bg-blue-900 m-10 hidden relative" tabindex="-1">
                     <a href="{% url 'mosaic_maker' %}" class="rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 font-semibold text-xl cursor-pointer">
-                        <div class="absolute bottom-40 text-5xl after:p-4 right-40 w-40 h-24 after:transition-transform after:duration-300 after:ease-in-out after:hover:translate-x-2 after:hover:translate-y-2 after:border-2 after:border-seltrut-dark after:text-black bg-amber-200 after:w-40 after:h-24 after:absolute after:-top-2 after:-left-2 after:content-['Try_It']">
+                        <div class="absolute bottom-36 xl:bottom-12 text-5xl after:p-4 right-32 w-40 h-24 after:transition-transform after:duration-300 
+                        after:ease-in-out after:hover:translate-x-2 after:hover:translate-y-2 after:border-2 after:border-seltrut-dark after:text-black
+                         bg-amber-200 after:w-40 after:h-24 after:absolute after:-top-2 after:-left-2 after:content-['Try_It']">
                         </div>
                     </a>
-                    <div class="rounded-xl overflow-hidden absolute bottom-20 left-20">
-                        <div class="size-80 transition-all duration-300 ease-in-out bg-no-repeat bg-cover 
+                    <div class="rounded-xl absolute top-12 right-28 ring-4 size-80 xl:size-[450px] ring-amber-200 z-10
+                    after:absolute after:right-0 after:top-0 after:ring-4 after:ring-red-500 after:size-80 xl:after:size-[450px] after:rotate-3 after:rounded-lg after:z-[-1]
+                    before:absolute before:right-0 before:top-0 before:ring-4 before:ring-blue-500 before:size-80 xl:before:size-[450px] before:-rotate-6 before:rounded-lg before:z-[-1]">
+                        <div class="size-80 xl:size-[450px] bg-no-repeat bg-cover rounded-xl
                             bg-[url(https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/ball.png)] 
-                            hover:bg-[url(https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/ball_mosaic.png)] relative">
-                            <div class="w-40 text-seltrut-light bg-seltrut-dark h-24 font-semibold text-lg rounded bg-opacity-40 absolute top-1 right-1 border border-seltrut-light ">
+                            hover:bg-[url(https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/ball_mosaic.png)] relative ">
+                            <div class="w-40 text-seltrut-light bg-seltrut-dark h-24 font-semibold text-lg rounded bg-opacity-40 absolute top-2 right-2 border border-seltrut-light text-center">
                                 Hover to see what this would look like as a mosaic
                             </div>
                         </div>
-                        <!-- <div class="w-80 text-seltrut-light bg-seltrut-dark h-16 font-semibold text-xl rounded-b-xl">Hover to see what this would look like as a mosaic</div> -->
                     </div>
-                    project 1
+                    <div class="bg-seltrut-dark w-72 h-52 p-2 bg-opacity-70 mt-10 ml-10">
+                        Do you want to turn your favorite images into toy brick mosaics to hang on your wall? Well now's your chance! Upload your images to recieve 
+                        easily navigated directions for creating out of toy bricks, including a list of parts that will make purchasing the parts a snap!
+                    </div>
+                    <div class="bg-seltrut-dark w-72 h-20 p-3 bg-opacity-70 mt-10 absolute left-32 top-64">
+                        Each mosaic breaks down into 16x16 panels for easy assembly
+                    </div>
                 </div>
                 <div id="project-2" class="w-[1000px] h-[700px] justify-center content-center text-center bg-slate-400 m-10 hidden bg-opacity-40" tabindex="-1">
                     <a href="{% url 'beat_the_deck' %}" class="rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 font-semibold text-xl cursor-pointer">
-                        <div class="absolute bottom-40 text-5xl after:p-4 right-40 w-40 h-24 after:transition-transform after:duration-300 after:ease-in-out after:hover:translate-x-2 after:hover:translate-y-2 after:border-2 after:border-seltrut-dark after:text-black bg-amber-200 after:w-40 after:h-24 after:absolute after:-top-2 after:-left-2 after:content-['Play']">
+                        <div class="absolute bottom-40 text-5xl after:p-4 right-40 w-40 h-24 after:transition-transform 
+                        after:duration-300 after:ease-in-out after:hover:translate-x-2 after:hover:translate-y-2 after:border-2 after:border-seltrut-dark
+                         after:text-black bg-amber-200 after:w-40 after:h-24 after:absolute after:-top-2 after:-left-2 after:content-['Play']">
                         </div>
                     </a>
                     <div class="w-60 h-fit bg-slate-800 m-4 p-4">
@@ -117,10 +136,12 @@
                              with your friends to see who can beat the deck.
                         </div>
                     </div>
-
+                    <div class="size-96 rounded-2xl ring-2 ring-seltrut-light bg-[url(https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/beat_the_deck.png)] bg-cover"></div>
                 </div>
                 <div id="project-3" class="w-[1000px] h-[700px] justify-center content-center text-center bg-blue-400 m-10 hidden" tabindex="-1">
                     <div class="size-80 bg-[url(https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/ball_mosaic.png)]"></div>
+                    <div>As someone who is against replacing people with AI and is not interested in Astrology, I thought I'd combine the two.</div>
+                    <div>If there's one thing that ChatGPT is good at it's telling people what they want to hear. Come back every day for another horoscope that you definitely shouldn't listen to. If you're lucky you might even see some easter eggs that I added to the prompts just for fun.</div>
                     project 3
                 </div>
                 <div id="project-4" class="w-[1000px] h-[700px] justify-center content-center text-center bg-blue-400 m-10 hidden" tabindex="-1">
@@ -128,7 +149,7 @@
                 </div>
             </div>
         </div>
-        <div class=" text-white w-80 h-40 float-left m-20 p-8 rounded-full">All projects are hosted on this site for now. I may host them separately in the future</div>
+        <div class=" text-white w-80 h-40 float-left m-20 p-8 rounded-full bg-seltrut-dark bg-opacity-40">All projects are hosted on this site for now. I may host them separately in the future</div>
      </section>
 
 
@@ -187,10 +208,10 @@
                 <div class="absolute rounded-full h-48 w-84 right-10 top-5 bg-yellow-400 text-seltrut-light border-yellow-400 p-2 list-none font-mono font-semibold rotate-12 mt-2 xl:mt-0"> 
                     <div class="rounded-full h-44 w-80 right-1/4 top-4 bg-seltrut-dark text-seltrut-light border-2 border-yellow-400 p-8 list-none font-mono font-semibold -rotate-12">
                     <li class="m-2"> 
-                        MattBolopue@gmail.com
+                        <a href="mailto:MattBolopue@gmail.com">MattBolopue@gmail.com</a>
                     </li>
                     <li class="m-2">
-                        (856) 405-7011
+                        <a href="tel:+18564057011">(856) 405-7011</a>
                     </li>
                     <li class="m-2">
                         SOCIALS
@@ -199,8 +220,9 @@
                 </div>
             </div>
             <div class="w-full h-full relative bg-[url(https://kats-bachelor-bucket.s3.us-east-2.amazonaws.com/agi1.jpg)] bg-cover bg-center grayscale z-30 ">
-                <div class="size-60 bg-seltrut-dark bg-opacity-50 m-5 mt-80 text-seltrut-light p-2 font-semibold">
-                    If you like my work, have a project idea, are a potential employer, or just want to say "hi" please feel free to contact me here or through my contact info above. I'll get back to you as soon as I can. If not, please enjoy this picture, I thought it was neat.
+                <div class="size-[21rem] xl:size-60 bg-seltrut-dark bg-opacity-50 m-5 mt-80 text-seltrut-light p-2 font-semibold text-2xl xl:text-base">
+                    If you like my work, have a project idea, are a potential employer, or just want to say "hi" please feel free to contact me here or through my contact info above.
+                     I'll get back to you as soon as I can. If not, please enjoy this picture, I thought it was neat.
                 </div>
             </div>
         </div>
