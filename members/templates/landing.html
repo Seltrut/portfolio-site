@@ -81,8 +81,17 @@
                     {% include 'beat_the_deck_graphic.html' %}
                 </div>
                 <div id="tab-3" class="w-1/4 xl:w-64 h-52 bg-slate-500 transition-all duration-200 ease-out focus:w-2/6 xl:focus:w-80 border-l-2 
-                focus:border-l-8 border-seltrut-darkshade text-3xl grid grid-cols-3 p-10 overflow-hidden cursor-pointer" onclick="displayProject(3)" tabindex="1">
-                    Daily Horoscope
+                focus:border-l-8 border-seltrut-darkshade text-3xl grid grid-cols-3 p-10 overflow-hidden cursor-pointer relative" onclick="displayProject(3)" tabindex="1">
+                    <div class="absolute bottom-16 left-16">
+                        Daily Horoscope
+                    </div>
+                    <div class="absolute bottom-12 right-2">
+                        {%include 'star.html' %}
+                    </div>
+                    <div class="absolute top-12 left-2">
+                        {%include 'star.html' %}
+                    </div>
+                    
                 </div>
                 <div id="tab-4" class="w-1/4 xl:w-64 h-52 bg-slate-600 transition-all duration-200 ease-linear focus:w-2/6 xl:focus:w-80 border-l-2 
                 focus:border-l-8 border-seltrut-darkshade text-3xl grid grid-cols-3 p-10 overflow-hidden cursor-pointer" onclick="displayProject(4)" tabindex="1">
@@ -119,30 +128,47 @@
                         Each mosaic breaks down into 16x16 panels for easy assembly
                     </div>
                 </div>
-                <div id="project-2" class="w-[1000px] h-[700px] justify-center content-center text-center bg-slate-400 m-10 hidden bg-opacity-40" tabindex="-1">
+                <div id="project-2" class="w-[1000px] h-[700px] justify-center content-center text-center bg-slate-400 m-10 hidden bg-opacity-40 relative" tabindex="-1">
                     <a href="{% url 'beat_the_deck' %}" class="rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 font-semibold text-xl cursor-pointer">
-                        <div class="absolute bottom-40 text-5xl after:p-4 right-40 w-40 h-24 after:transition-transform 
+                        <div class="absolute bottom-20 text-5xl after:p-4 right-40 w-40 h-24 after:transition-transform 
                         after:duration-300 after:ease-in-out after:hover:translate-x-2 after:hover:translate-y-2 after:border-2 after:border-seltrut-dark
                          after:text-black bg-amber-200 after:w-40 after:h-24 after:absolute after:-top-2 after:-left-2 after:content-['Play']">
                         </div>
                     </a>
-                    <div class="w-60 h-fit bg-slate-800 m-4 p-4">
+                    <div class="w-60 h-fit bg-slate-800  p-4 absolute left-28 top-16">
                         Found this game on social media but never could find a place to play it digitally so I made my own.
                     </div>
-                    <div class="w-96 rounded-full bg-blue-500 h-60 rotate-12 p-2">
+                    <div class="w-96 rounded-full bg-blue-500 h-60 rotate-12 p-2 absolute bottom-28 left-20">
                         <div class="w-[23.75rem] h-56 rounded-full bg-seltrut-dark -rotate-12 py-8 px-10 border-2 border-blue-500 bg-opacity-90">
                             Try beat the deck by guessing whether the next card is above or below the card currently on top of the pile. 
                             Play with up to 12 piles. It's harder than it looks. Every day there's a new shuffle so share
-                             with your friends to see who can beat the deck.
+                            with your friends to see who can beat the deck.
                         </div>
                     </div>
-                    <div class="size-96 rounded-2xl ring-2 ring-seltrut-light bg-[url(https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/beat_the_deck.png)] bg-cover"></div>
+                    <div class="rounded-xl absolute top-12 right-28 ring-4 size-80 xl:size-96 ring-white z-10
+                    after:absolute after:right-0 after:top-0 after:ring-4 after:ring-red-500 after:size-80 xl:after:size-96 after:rotate-3 after:rounded-lg after:z-[-1]
+                    before:absolute before:right-0 before:top-0 before:ring-4 before:ring-black before:size-80 xl:before:size-96 before:-rotate-6 before:rounded-lg before:z-[-1]">
+                        <div class="size-80 xl:size-96 bg-no-repeat bg-cover rounded-xl
+                            bg-[url(https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/beat_the_deck.png)] relative ">
+                        </div>
+                    </div>
                 </div>
-                <div id="project-3" class="w-[1000px] h-[700px] justify-center content-center text-center bg-blue-400 m-10 hidden" tabindex="-1">
-                    <div class="size-80 bg-[url(https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/ball_mosaic.png)]"></div>
-                    <div>As someone who is against replacing people with AI and is not interested in Astrology, I thought I'd combine the two.</div>
-                    <div>If there's one thing that ChatGPT is good at it's telling people what they want to hear. Come back every day for another horoscope that you definitely shouldn't listen to. If you're lucky you might even see some easter eggs that I added to the prompts just for fun.</div>
-                    project 3
+                <div id="project-3" class="w-[1000px] h-[700px] justify-center content-center text-center bg-teal-800 m-10 hidden relative" tabindex="-1">
+                    <a href="{% url 'horoscope' %}" class="rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 font-semibold text-xl cursor-pointer">
+                        <div class="absolute bottom-20 text-5xl after:p-4 right-40 w-52 h-24 after:transition-transform after:text-4xl
+                        after:duration-300 after:ease-in-out after:hover:translate-x-2 after:hover:translate-y-2 after:border-2 after:border-seltrut-dark
+                         after:text-black bg-amber-200 after:w-52 after:h-24 after:absolute after:-top-2 after:-left-2 after:content-['See_Yours']">
+                        </div>
+                    </a>
+                    <div class="w-60 h-fit bg-slate-800  p-4 absolute left-28 top-28">As someone who is against replacing people with AI and is not interested in Astrology, I thought I'd combine the two.</div>
+                    <div class="w-80 h-fit bg-slate-800  p-4 absolute left-48 bottom-20">If there's one thing that ChatGPT is good at it's telling people what they want to hear. Come back every day for another horoscope that you definitely shouldn't listen to. If you're lucky you might even see some easter eggs that I added to the prompts just for fun.</div>
+                    <div class="rounded-xl absolute top-12 right-28 ring-4 h-80 w-[500px] ring-white z-10
+                    after:absolute after:right-0 after:top-0 after:ring-4 after:ring-red-500  after:h-80 after:w-[500px] after:rotate-3 after:rounded-lg after:z-[-1]
+                    before:absolute before:right-0 before:top-0 before:ring-4 before:ring-black  before:h-80 xl:before:w-[500px] before:-rotate-6 before:rounded-lg before:z-[-1]">
+                        <div class="size-80 xl:h-80 xl:w-[500px] bg-no-repeat bg-cover rounded-xl
+                            bg-[url(https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/horoscope.png)] relative ">
+                        </div>
+                    </div>
                 </div>
                 <div id="project-4" class="w-[1000px] h-[700px] justify-center content-center text-center bg-blue-400 m-10 hidden" tabindex="-1">
                     What's Next?

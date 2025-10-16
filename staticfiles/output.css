@@ -1068,6 +1068,58 @@ video {
   top: 800px;
 }
 
+.top-10{
+  top: 2.5rem;
+}
+
+.left-24{
+  left: 6rem;
+}
+
+.left-28{
+  left: 7rem;
+}
+
+.top-16{
+  top: 4rem;
+}
+
+.bottom-16{
+  bottom: 4rem;
+}
+
+.bottom-32{
+  bottom: 8rem;
+}
+
+.left-48{
+  left: 12rem;
+}
+
+.-right-2{
+  right: -0.5rem;
+}
+
+.bottom-4{
+  bottom: 1rem;
+}
+
+.bottom-8{
+  bottom: 2rem;
+}
+
+.bottom-12{
+  bottom: 3rem;
+}
+
+.left-2{
+  left: 0.5rem;
+}
+
+.left-12{
+  left: 3rem;
+}
+
 .z-10{
   z-index: 10;
 }
@@ -1562,6 +1614,14 @@ video {
 
 .w-screen{
   width: 100vw;
+}
+
+.w-\[500px\]{
+  width: 500px;
+}
+
+.w-52{
+  width: 13rem;
 }
 
 .max-w-96{
@@ -2533,6 +2593,16 @@ video {
   background-color: rgb(250 204 21 / var(--tw-bg-opacity));
 }
 
+.bg-stone-600{
+  --tw-bg-opacity: 1;
+  background-color: rgb(87 83 78 / var(--tw-bg-opacity));
+}
+
+.bg-teal-800{
+  --tw-bg-opacity: 1;
+  background-color: rgb(17 94 89 / var(--tw-bg-opacity));
+}
+
 .bg-opacity-0{
   --tw-bg-opacity: 0;
 }
@@ -2583,6 +2653,10 @@ video {
 
 .bg-gradient-to-bl{
   background-image: linear-gradient(to bottom left, var(--tw-gradient-stops));
+}
+
+.bg-\[url\(https\:\/\/mb-portfolio-site-images\.s3\.us-east-2\.amazonaws\.com\/landing\/horoscope\.png\)\]{
+  background-image: url(https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/horoscope.png);
 }
 
 .from-lime-400{
@@ -2992,9 +3066,26 @@ video {
   filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
 }
 
+.blur-xl{
+  --tw-blur: blur(24px);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+
 .grayscale{
   --tw-grayscale: grayscale(100%);
   filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+
+.backdrop-blur-md{
+  --tw-backdrop-blur: blur(12px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+          backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}
+
+.backdrop-blur-xl{
+  --tw-backdrop-blur: blur(24px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+          backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
 }
 
 .transition{
@@ -3094,9 +3185,20 @@ video {
   height: 20rem;
 }
 
+.before\:size-96::before{
+  content: var(--tw-content);
+  width: 24rem;
+  height: 24rem;
+}
+
 .before\:h-11::before{
   content: var(--tw-content);
   height: 2.75rem;
+}
+
+.before\:h-80::before{
+  content: var(--tw-content);
+  height: 20rem;
 }
 
 .before\:w-10::before{
@@ -3218,6 +3320,12 @@ video {
   --tw-ring-color: rgb(255 255 255 / var(--tw-ring-opacity));
 }
 
+.before\:ring-black::before{
+  content: var(--tw-content);
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(0 0 0 / var(--tw-ring-opacity));
+}
+
 .after\:absolute::after{
   content: var(--tw-content);
   position: absolute;
@@ -3259,6 +3367,12 @@ video {
   height: 20rem;
 }
 
+.after\:size-96::after{
+  content: var(--tw-content);
+  width: 24rem;
+  height: 24rem;
+}
+
 .after\:h-11::after{
   content: var(--tw-content);
   height: 2.75rem;
@@ -3269,6 +3383,11 @@ video {
   height: 6rem;
 }
 
+.after\:h-80::after{
+  content: var(--tw-content);
+  height: 20rem;
+}
+
 .after\:w-10::after{
   content: var(--tw-content);
   width: 2.5rem;
@@ -3277,6 +3396,16 @@ video {
 .after\:w-40::after{
   content: var(--tw-content);
   width: 10rem;
+}
+
+.after\:w-\[500px\]::after{
+  content: var(--tw-content);
+  width: 500px;
+}
+
+.after\:w-52::after{
+  content: var(--tw-content);
+  width: 13rem;
 }
 
 .after\:rotate-3::after{
@@ -3377,6 +3506,30 @@ video {
   padding: 1rem;
 }
 
+.after\:text-xl::after{
+  content: var(--tw-content);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.after\:text-3xl::after{
+  content: var(--tw-content);
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+
+.after\:text-5xl::after{
+  content: var(--tw-content);
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.after\:text-4xl::after{
+  content: var(--tw-content);
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}
+
 .after\:text-black::after{
   content: var(--tw-content);
   --tw-text-opacity: 1;
@@ -3438,6 +3591,11 @@ video {
 
 .after\:content-\[\'Try_It\'\]::after{
   --tw-content: 'Try It';
+  content: var(--tw-content);
+}
+
+.after\:content-\[\'See_Yours\'\]::after{
+  --tw-content: 'See Yours';
   content: var(--tw-content);
 }
 
@@ -3760,6 +3918,11 @@ video {
     height: 450px;
   }
 
+  .xl\:size-96{
+    width: 24rem;
+    height: 24rem;
+  }
+
   .xl\:h-5\/6{
     height: 83.333333%;
   }
@@ -3774,6 +3937,10 @@ video {
 
   .xl\:h-\[832px\]{
     height: 832px;
+  }
+
+  .xl\:h-80{
+    height: 20rem;
   }
 
   .xl\:w-1\/12{
@@ -3822,6 +3989,14 @@ video {
 
   .xl\:w-auto{
     width: auto;
+  }
+
+  .xl\:w-\[450px\]{
+    width: 450px;
+  }
+
+  .xl\:w-\[600px\]{
+    width: 600px;
   }
 
   .xl\:min-w-\[800px\]{
@@ -3898,10 +4073,47 @@ video {
     height: 450px;
   }
 
+  .xl\:before\:size-96::before{
+    content: var(--tw-content);
+    width: 24rem;
+    height: 24rem;
+  }
+
+  .xl\:before\:h-96::before{
+    content: var(--tw-content);
+    height: 24rem;
+  }
+
+  .xl\:before\:w-\[600px\]::before{
+    content: var(--tw-content);
+    width: 600px;
+  }
+
+  .xl\:before\:w-\[500px\]::before{
+    content: var(--tw-content);
+    width: 500px;
+  }
+
   .xl\:after\:size-\[450px\]::after{
     content: var(--tw-content);
     width: 450px;
     height: 450px;
+  }
+
+  .xl\:after\:size-96::after{
+    content: var(--tw-content);
+    width: 24rem;
+    height: 24rem;
+  }
+
+  .xl\:after\:h-96::after{
+    content: var(--tw-content);
+    height: 24rem;
+  }
+
+  .xl\:after\:w-\[600px\]::after{
+    content: var(--tw-content);
+    width: 600px;
   }
 
   .xl\:focus\:w-80:focus{
