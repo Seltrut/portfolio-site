@@ -35,33 +35,70 @@
         </div>
     </section>
     <section id="about" class="w-screen h-screen bg-seltrut-dark p-10 inline-block">
-        <div class="grid grid-cols-6 w-96 gap-2">
-            <div class="col-span-6 content-center justify-end flex ">
-                {% include 'hex_panel.html' with src='https://static.djangoproject.com/img/logos/django-logo-negative.svg' %}
+        <div class="h-fit w-full bg-red-300 justify-end xl:flex block -mr-40">
+            <div class="w-full xl:w-96 xl:h-full bg-violet-700 p-20 text-4xl xl:text-2xl mt-20">Write something about the technologies I like and how I'm constantly looking for more tools to become familiar with</div>
+            
+            <div class="w-[800px] flex justify-end">
+                <div id="about-divider" class="h-[550px] w-2 bg-white -skew-x-[30deg] rounded-3xl mt-32 -mr-20 hidden xl:block"></div>
             </div>
+            <div class="grid grid-cols-5 w-fit gap-2 my-16 gap-y-0">
+                <!-- row 1 -->
+                <div class="col-span-3 row-start content-center justify-end flex">
+                    {% include 'hex_panel.html' with src='https://static.djangoproject.com/img/logos/django-logo-negative.svg' %}
+                </div>
+                <div class="col-span-2 content-center justify-start flex">
+                    {% include 'hex_panel.html' with src='https://tailwindcss.com/_next/static/media/tailwindcss-mark.d52e9897.svg' %}
+                </div>
 
+
+
+
+                <!-- row 2 -->
+                <div class="col-span-2 content-center justify-end flex -mt-10 mr-[-5.5rem]">
+                    {% include 'hex_panel.html' with src='https://wiki.postgresql.org/images/a/a4/PostgreSQL_logo.3colors.svg' %}
+                </div>
+                <div class="col-span-2  content-center justify-center flex -mt-10">
+                    {% include 'hex_panel.html' with src='https://www.vectorlogo.zone/logos/java/java-ar21.svg' %}
+                </div>
+                <div class="col-span-1 content-center justify-start flex -mt-10 ml-[-5.5rem]">
+                    {% include 'hex_panel.html' with src='https://tailwindcss.com/_next/static/media/tailwindcss-mark.d52e9897.svg' %}
+                </div>
+
+                <!-- row 3 -->
+                <div class="col-span-2 content-center justify-end flex -mt-10">
+                    {% include 'hex_panel.html' with src='https://wiki.postgresql.org/images/a/a4/PostgreSQL_logo.3colors.svg' %}
+                </div>
+                <div class="col-span-1 content-center justify-center flex -mt-10">
+                    {% include 'hex_panel.html' with src='https://static.djangoproject.com/img/logos/django-logo-negative.svg' %}
+                </div>
+                <div class="col-span-2 content-center justify-start flex -mt-10">
+                    {% include 'hex_panel.html' with src='https://tailwindcss.com/_next/static/media/tailwindcss-mark.d52e9897.svg' %}
+                </div>
+
+                <!-- row 4 -->
+                <div class="col-span-1 content-center justify-end flex -mt-10 mr-[-5.5rem]">
+                    {% include 'hex_panel.html' with src='https://wiki.postgresql.org/images/a/a4/PostgreSQL_logo.3colors.svg' %}
+                </div>
+                <div class="col-span-2 content-center justify-center flex -mt-10">
+                    {% include 'hex_panel.html' with src='https://static.djangoproject.com/img/logos/django-logo-negative.svg' %}
+                </div>
+                <div class="col-span-2 content-center justify-start flex -mt-10 ml-[-5.5rem]">
+                    {% include 'hex_panel.html' with src='https://tailwindcss.com/_next/static/media/tailwindcss-mark.d52e9897.svg' %}
+                </div>
+
+                <!-- row 5 -->
+                <div class="col-span-2 content-center justify-end flex -mt-10">
+                    {% include 'hex_panel.html' with src='https://wiki.postgresql.org/images/a/a4/PostgreSQL_logo.3colors.svg' %}
+                </div>
+                <div class="col-span-2 content-center justify-start flex -mt-10">
+                    {% include 'hex_panel.html' with src='https://static.djangoproject.com/img/logos/django-logo-negative.svg' %}
+                </div>
+
+
+                
+            </div>
         </div>
     </section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
      <section id="projects" class="w-full h-fit bg-red-400 p-10 inline-block text-white font-semibold">  
@@ -70,7 +107,7 @@
                 <div id="tab-1" class="w-1/4 xl:w-64 h-52 bg-slate-300 transition-all duration-200 ease-in-out focus:w-2/6 xl:focus:w-80 border-l-2 
                 focus:border-l-8 border-seltrut-darkshade text-3xl grid grid-cols-3 p-10 overflow-hidden cursor-pointer" onclick="displayProject(1)" tabindex="1">
                     <div class="mr-10 mb-8 col-span-2">
-                        Brick Mosaic Maker
+                        Brick <br>Mosaic <br>Maker
                     </div>
                 </div>
                 <div id="tab-2" class="w-1/4 xl:w-64 h-52 bg-slate-400 transition-all duration-200 ease-in focus:w-2/6 xl:focus:w-80 border-l-2 
@@ -83,7 +120,7 @@
                 <div id="tab-3" class="w-1/4 xl:w-64 h-52 bg-slate-500 transition-all duration-200 ease-out focus:w-2/6 xl:focus:w-80 border-l-2 
                 focus:border-l-8 border-seltrut-darkshade text-3xl grid grid-cols-3 p-10 overflow-hidden cursor-pointer relative" onclick="displayProject(3)" tabindex="1">
                     <div class="absolute bottom-16 left-16">
-                        Daily Horoscope
+                        Daily <br> Horoscope
                     </div>
                     <div class="absolute bottom-12 right-2">
                         {%include 'star.html' %}
@@ -116,7 +153,7 @@
                             bg-[url(https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/ball.png)] 
                             hover:bg-[url(https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/ball_mosaic.png)] relative ">
                             <div class="w-40 text-seltrut-light bg-seltrut-dark h-24 font-semibold text-lg rounded bg-opacity-40 absolute top-2 right-2 border border-seltrut-light text-center">
-                                Hover to see what this would look like as a mosaic
+                                <span class="hidden xl:inline ">Hover</span><span class="inline xl:hidden text-nowrap">Click</span> to see what this would look like as a mosaic
                             </div>
                         </div>
                     </div>
@@ -130,7 +167,7 @@
                 </div>
                 <div id="project-2" class="w-[1000px] h-[700px] justify-center content-center text-center bg-slate-400 m-10 hidden bg-opacity-40 relative" tabindex="-1">
                     <a href="{% url 'beat_the_deck' %}" class="rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 font-semibold text-xl cursor-pointer">
-                        <div class="absolute bottom-20 text-5xl after:p-4 right-40 w-40 h-24 after:transition-transform 
+                        <div class="absolute bottom-40 xl:bottom-20 text-5xl after:p-4 right-40 w-40 h-24 after:transition-transform 
                         after:duration-300 after:ease-in-out after:hover:translate-x-2 after:hover:translate-y-2 after:border-2 after:border-seltrut-dark
                          after:text-black bg-amber-200 after:w-40 after:h-24 after:absolute after:-top-2 after:-left-2 after:content-['Play']">
                         </div>
@@ -138,7 +175,7 @@
                     <div class="w-60 h-fit bg-slate-800  p-4 absolute left-28 top-16">
                         Found this game on social media but never could find a place to play it digitally so I made my own.
                     </div>
-                    <div class="w-96 rounded-full bg-blue-500 h-60 rotate-12 p-2 absolute bottom-28 left-20">
+                    <div class="w-96 rounded-full bg-blue-500 h-60 rotate-12 p-2 absolute bottom-40 xl:bottom-28 left-20">
                         <div class="w-[23.75rem] h-56 rounded-full bg-seltrut-dark -rotate-12 py-8 px-10 border-2 border-blue-500 bg-opacity-90">
                             Try beat the deck by guessing whether the next card is above or below the card currently on top of the pile. 
                             Play with up to 12 piles. It's harder than it looks. Every day there's a new shuffle so share
@@ -155,17 +192,17 @@
                 </div>
                 <div id="project-3" class="w-[1000px] h-[700px] justify-center content-center text-center bg-teal-800 m-10 hidden relative" tabindex="-1">
                     <a href="{% url 'horoscope' %}" class="rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 font-semibold text-xl cursor-pointer">
-                        <div class="absolute bottom-20 text-5xl after:p-4 right-40 w-52 h-24 after:transition-transform after:text-4xl
+                        <div class="absolute bottom-48 xl:bottom-20 text-5xl after:p-4 right-40 w-52 h-24 after:transition-transform after:text-4xl
                         after:duration-300 after:ease-in-out after:hover:translate-x-2 after:hover:translate-y-2 after:border-2 after:border-seltrut-dark
                          after:text-black bg-amber-200 after:w-52 after:h-24 after:absolute after:-top-2 after:-left-2 after:content-['See_Yours']">
                         </div>
                     </a>
-                    <div class="w-60 h-fit bg-slate-800  p-4 absolute left-28 top-28">As someone who is against replacing people with AI and is not interested in Astrology, I thought I'd combine the two.</div>
-                    <div class="w-80 h-fit bg-slate-800  p-4 absolute left-48 bottom-20">If there's one thing that ChatGPT is good at it's telling people what they want to hear. Come back every day for another horoscope that you definitely shouldn't listen to. If you're lucky you might even see some easter eggs that I added to the prompts just for fun.</div>
+                    <div class="w-60 h-fit bg-slate-800  p-4 absolute left-16 xl:left-28 top-16 xl:top-28">As someone who is against replacing people with AI and is not interested in Astrology, I thought I'd combine the two.</div>
+                    <div class="w-80 h-fit bg-slate-800  p-4 absolute left-20 bottom-40 xl:bottom-20">If there's one thing that ChatGPT is good at it's writing things people ordinarily wouldn't have time for. Come back every day for another horoscope that you definitely shouldn't listen to. If you're lucky you might even see some easter eggs that I added to the prompts just for fun.</div>
                     <div class="rounded-xl absolute top-12 right-28 ring-4 h-80 w-[500px] ring-white z-10
-                    after:absolute after:right-0 after:top-0 after:ring-4 after:ring-red-500  after:h-80 after:w-[500px] after:rotate-3 after:rounded-lg after:z-[-1]
-                    before:absolute before:right-0 before:top-0 before:ring-4 before:ring-black  before:h-80 xl:before:w-[500px] before:-rotate-6 before:rounded-lg before:z-[-1]">
-                        <div class="size-80 xl:h-80 xl:w-[500px] bg-no-repeat bg-cover rounded-xl
+                    after:absolute after:right-0 after:top-0 after:ring-4 after:ring-blue-800  after:h-80 after:w-[500px] after:rotate-3 after:rounded-lg after:z-[-1]
+                    before:absolute before:right-0 before:top-0 before:ring-4 before:ring-yellow-600 before:h-80 before:w-[500px] before:-rotate-6 before:rounded-lg before:z-[-1]">
+                        <div class="h-80 w-[500px] xl:h-80 xl:w-[500px] bg-no-repeat bg-cover rounded-xl
                             bg-[url(https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/horoscope.png)] relative ">
                         </div>
                     </div>
@@ -175,43 +212,11 @@
                 </div>
             </div>
         </div>
-        <div class=" text-white w-80 h-40 float-left m-20 p-8 rounded-full bg-seltrut-dark bg-opacity-40">All projects are hosted on this site for now. I may host them separately in the future</div>
+        <div class=" text-white w-[40rem] h-80 xl:w-80 xl:h-48 float-left m-20 px-16 xl:px-10 py-8 xl:py-4 rounded-full bg-seltrut-dark bg-opacity-40 xl:text-xl text-4xl"><span class="text-6xl xl:text-4xl block">&#9432;</span> All projects are hosted on this site for now. I may host them separately in the future</div>
      </section>
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-     <section id="contact" class="w-screen h-[1000px] bg-violet-500 py-6">
+     <section id="contact" class="w-screen h-[1000px] bg-violet-500 py-6 inline-block">
         <div class="w-full h-32 flex justify-center text-8xl">
             Get in Touch
         </div>
