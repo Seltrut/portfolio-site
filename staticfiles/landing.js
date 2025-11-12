@@ -19,10 +19,30 @@ const swapTitle = () => {
             word = titles[counter]
         }
     }, 100)
-
 }
 
+const hexPanels = document.getElementsByClassName('hexpanel');
+const aboutDivider = document.getElementById("about-divider")
+const chillins = aboutDivider.chil
+Array.prototype.forEach.call(hexPanels, function(panel) {
+    let tech = panel.getAttribute('data-technology')
+    // console.log(tech)
+    let info = document.getElementById(tech + '-info')
+    panel.addEventListener("mouseover", () => {
+        console.log(panel)
+        aboutDivider.classList.remove('w-2')
+        aboutDivider.classList.add('w-full')
+        
+        info.classList.remove('hidden')
+    });
+    panel.addEventListener("mouseout", () => { 
+        console.log(panel)
+        aboutDivider.classList.remove('w-full')
+        aboutDivider.classList.add('w-2')
+        info.classList.add('hidden')
 
+    });
+})
 
 
 

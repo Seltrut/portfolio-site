@@ -177,12 +177,15 @@ function displayGameEndScreen() {
     $('#win-loss').text(gamewon ? "You won!!" : "Better luck next time\nTry again tomorrow!")
 }
 
-// function toast(toastDivId) {
-//     console.log('clicked thing pls see me')
-//     $(toastDivId).toggleClass('hidden')
-//     setTimeout(2000)
-//     $(toastDivId).toggleClass('hidden')
-// }
+/**
+ * Copies results to clipboard for sharing ala wordle
+ */
+function copyResultsToClipboard() {
+    let text = document.getElementById('results-text').innerHTML;
+    navigator.clipboard.writeText(text)
+    document.getElementById('share-button').innerHTML = 'Copied!'
+    
+}
 
 const shareButton = document.getElementById('share-button');
 const shareScreenExit = document.getElementById('share-screen-exit')

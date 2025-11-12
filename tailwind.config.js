@@ -2,7 +2,7 @@
 const plugin = require('tailwindcss/plugin')
 module.exports = {
   mode: 'jit',
-  purge: ['./**/templates/*.html', './**/forms.py'],
+  purge: ['./**/templates/*.html', './**/forms.py', './**/*.js'],
   content: ["./portfolio_site/staticfiles/*.js", "./beatthedeck/*.py", "./members/forms.py"],
    safelist: [
       {
@@ -25,19 +25,9 @@ module.exports = {
         '11/12': '91.666667%',
         '4/11': '36.3636364%',
         '5/11': '45.4545455%'
-
       },
       colors: {
         'seltrut': {
-          // 100: '#0E1B24',
-          // 200: '#2E4143',
-          // 300: '#2F8282',
-          // 400: '#97C683',
-          // 500: '#E7E7B0'
-          // lightshade: '#F5F8F7',
-          // lightaccent: '#73BDE9',
-          // brand: '#F48D5C',
-          // darkaccent: '#BD7378',
           darkshade: '#3F4D6F',
           light: '#ECF1F3',
           tan: '#D2C089',
@@ -118,6 +108,10 @@ module.exports = {
             transform: 'translate(0vw, 0vh) scale(1)',
             opacity: 1
           }
+        },
+        'gradient': {
+          '0%, 100%': { backgroundPosition: '0% center'},
+          '50%': { backgroundPosition: '300% center'}
         }
       },
       animation: {
@@ -141,6 +135,7 @@ module.exports = {
         'star-8': 'star 2.4s ease-in-out forwards',
         'star-9': 'star 2.6s ease-in-out forwards',
         'star-10': 'star 2.8s ease-in-out forwards',
+        'gradient': 'gradient 4s linear infinite',
       }
     },
   },

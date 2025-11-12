@@ -34,73 +34,131 @@
             </span>
         </div>
     </section>
-    <section id="about" class="w-screen h-screen bg-seltrut-dark p-10 inline-block">
-        <div class="h-fit w-full bg-red-300 justify-end xl:flex block -mr-40">
-            <div class="w-full xl:w-96 xl:h-full bg-violet-700 p-20 text-4xl xl:text-2xl mt-20">Write something about the technologies I like and how I'm constantly looking for more tools to become familiar with</div>
-            
+    <section id="about" class="w-screen h-fit bg-seltrut-dark p-10 inline-block">
+        <div class="h-fit w-full justify-end xl:flex block -mr-40">
+            <div class="w-full xl:w-[500px] xl:h-full bg-violet-500 p-12 text-4xl xl:text-3xl mt-20 mr-40 text-seltrut-light">
+                As a career software engineer I strive to be language agnostic and use the correct tool for the job. 
+                Unfortunately, no one has the time to learn all of them. While I'm always looking to learn new ones, 
+                here are the technologies I am currently using and most familiar with <span class="hidden xl:inline ">(hover over each to learn more 
+                about how I've used them)</span>:
+
+            </div>
             <div class="w-[800px] flex justify-end">
-                <div id="about-divider" class="h-[550px] w-2 bg-white -skew-x-[30deg] rounded-3xl mt-32 -mr-20 hidden xl:block"></div>
+                <div id="about-divider" class="h-[650px] w-2 bg-seltrut-light -skew-x-[30deg] rounded-3xl mt-20 -mr-20 hidden xl:block transition-all duration-1000 text-2xl">
+                    <div id="django-info" class="hidden pl-40 pr-32 py-20 h-full w-full animate-horoscope skew-x-[30deg]">
+                        When it comes to this portfolio site and my projects, Django takes center stage. 
+                        Most of my experience as an engineer is with backend technologies, so inevitably 
+                        projects that I would work on were more about logic and handling data than anything else. 
+                        But I wanted to make my work more accessible not just to other developers but to anyone
+                        which is where Django comes in. Django lets me manage data and computations on the back 
+                        end coupled with an easy way to pass that data to the front end. The thriving community, 
+                        ample support from the developers, and multitude of add-ons like Django Rest Framework 
+                        and Django Taggit made it an easy choice when deciding how display my work to the public.
+                    </div>
+                    <div id="tailwind-info" class="hidden pl-40 pr-32 py-20 h-full w-full animate-horoscope skew-x-[30deg]">
+                        TailwindCSS is a major component when creating this site and my personal projects at the moment. 
+                        While it's true that anything you can do with TailwindCSS can be done with vanilla CSS I find it 
+                        much more efficient. Tailwind takes the concepts of reusability in code and takes it to the next 
+                        level for CSS. While the HTML can look a bit messier with the CSS feels much cleaner with every used
+                        class in one file. It also means I'm less likely to fumble over naming similar classes that display 
+                        very differently. Plus every Tailwind class is one-to-one with a specific style so learning Tailwind 
+                        has made me more familiar with vanila CSS to the point where I'm comfortable using either.
+                    </div>
+                    <div id="python-info" class="hidden pl-40 pr-32 py-12 h-full w-full animate-horoscope skew-x-[30deg]">
+                        While I've only had the chance to use Python on my personal projects it is by far my favorite language
+                        and I hope to be able to use it professionally soon. This whole site started with because I wanted to 
+                        be able to easily display the directions for my Toy Brick Mosaic Maker (see below) which I had written 
+                        in Python. That led me to Django as an easy way to display my work for others while also learning a new 
+                        Python package which for me is one of the most enjoyable parts of Python. Beyond that I've also created 
+                        tools for webcrawling, updating property files en masse and much more. 
+                    </div>
+                    <div id="java-info" class="hidden pl-40 pr-32 py-12 h-full w-full animate-horoscope skew-x-[30deg]">
+                        For the last 6 years of my career I have worked almost exclusively in Java, creating and
+                        maintaining the backend for Cerner's (now Oracle Health) Electronic Health Record system. 
+                        I was responsible for the business logic that happened whenever a user made an API call from 
+                        the front end, dealing with any data that came through and managing the database. Beyond
+                        my professional work I have been working in Java since highschool and throughout college.
+                        While ideally I would work with other technologies to continue learning new things and bettering 
+                        myself, I will always be ready and willing to return to Java as I have use it more than any other
+                        language out there.
+                    </div>
+                    <div id="git-info" class="hidden pl-40 pr-32 py-12 h-full w-full animate-horoscope skew-x-[30deg]">
+                        I have been using Git and Github for projects since college. I have had the pleasure to sample
+                        other repo software solutions and I can say without a doubt that Git is the best. I have used Git
+                        for most of my career and until I see a better option I hope that continues to be the case. Even now
+                        this site is managed with Git to deploy on Heroku. Check out the source code on my personal <a href="https://github.com/Seltrut">GitHub</a>.
+                    </div>
+                    <div id="sql-info" class="hidden pl-40 pr-32 py-12 h-full w-full animate-horoscope skew-x-[30deg]">
+                        Most projects I've worked on involved SQL to some degree although the flavor does change. While working
+                        for Cerner we used Oracle Database and PL/SQL but in my personal projects I use SQLite before deployment 
+                        and PostgreSQL for production like on this site.
+                    </div>
+                    <div id="cucumber-info" class="hidden pl-40 pr-32 py-12 h-full w-full animate-horoscope skew-x-[30deg]">
+                        Hopefully we can all agree by now that testing is important but Cucumber takes that to the 
+                        next level. Instead of testing individual pieces of code Cucumber provides an intuitive
+                        framework for ensuring the behavior of a product is what we expect it to be and remains 
+                        that way until the expectation changes. Working closely with designers and project managers I've 
+                        been developing Cucumber tests for the last 6 years, ensuring that our acceptance criteria 
+                        was fully met before merging code changes. While I don't use it for my personal projects it's 
+                        difficult to imagine a product in production without some sort of acceptance test driven framework 
+                        keeping the product and the developers on the same page.
+                    </div>
+                    <div id="html-info" class="hidden pl-40 pr-32 py-12 h-full w-full animate-horoscope skew-x-[30deg]">
+                        I've never used HTML in my life. This site was created by sheer force of will and nothing else.
+                        Please move on.
+                    </div>
+                    <div id="javascript-info" class="hidden pl-40 pr-32 py-12 h-full w-full animate-horoscope skew-x-[30deg]">
+                        Javascript is a mess but it also holds the internet together as we know it. Not too dissimilar from 
+                        back end languages I've used Javascript less but it still feels relatively familiar and it was honestly 
+                        fun finding out what I could do with it and how while creating this site.
+                    </div>
+                    <div id="jenkins-info" class="hidden pl-40 pr-32 py-12 h-full w-full animate-horoscope skew-x-[30deg]">
+                        I'm not sure where I would be without Jenkins. Probably on a beach somewhere having a nice time 
+                        with a smile on my face blissfully unaware of the bugs caused by some software I pushed. Certainly
+                        there would be less sleepless nights spent wondering why the Jenkins build failed while my
+                        local build is passing. Still, when working with enterprise systems it is nothing short of necessary 
+                        to ensure systems are working as intended
+                    </div>
+                </div>
             </div>
             <div class="grid grid-cols-5 w-fit gap-2 my-16 gap-y-0">
                 <!-- row 1 -->
                 <div class="col-span-3 row-start content-center justify-end flex">
-                    {% include 'hex_panel.html' with src='https://static.djangoproject.com/img/logos/django-logo-negative.svg' %}
+                    {% include 'hex_panel.html' with src='https://static.djangoproject.com/img/logos/django-logo-negative.svg' tech='django' padding='pt-16 pl-6'%}
                 </div>
                 <div class="col-span-2 content-center justify-start flex">
-                    {% include 'hex_panel.html' with src='https://tailwindcss.com/_next/static/media/tailwindcss-mark.d52e9897.svg' %}
+                    {% include 'hex_panel.html' with src='https://tailwindcss.com/_next/static/media/tailwindcss-mark.d52e9897.svg' tech='tailwind' padding='pt-16 pl-6'%}
                 </div>
-
-
-
-
                 <!-- row 2 -->
                 <div class="col-span-2 content-center justify-end flex -mt-10 mr-[-5.5rem]">
-                    {% include 'hex_panel.html' with src='https://wiki.postgresql.org/images/a/a4/PostgreSQL_logo.3colors.svg' %}
+                    {% include 'hex_panel.html' with src='https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/python.svg' tech='python'  padding='pt-10 pl-6'%}
                 </div>
                 <div class="col-span-2  content-center justify-center flex -mt-10">
-                    {% include 'hex_panel.html' with src='https://www.vectorlogo.zone/logos/java/java-ar21.svg' %}
+                    {% include 'hex_panel.html' with src='https://www.vectorlogo.zone/logos/java/java-ar21.svg' tech='java' padding='pt-16 pl-4'%}
                 </div>
                 <div class="col-span-1 content-center justify-start flex -mt-10 ml-[-5.5rem]">
-                    {% include 'hex_panel.html' with src='https://tailwindcss.com/_next/static/media/tailwindcss-mark.d52e9897.svg' %}
+                    {% include 'hex_panel.html' with src='https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/git.svg' tech='git' padding='pt-16 pl-4' %}
                 </div>
-
                 <!-- row 3 -->
                 <div class="col-span-2 content-center justify-end flex -mt-10">
-                    {% include 'hex_panel.html' with src='https://wiki.postgresql.org/images/a/a4/PostgreSQL_logo.3colors.svg' %}
+                    {% include 'hex_panel.html' with src='https://wiki.postgresql.org/images/a/a4/PostgreSQL_logo.3colors.svg' tech='sql' %}
                 </div>
                 <div class="col-span-1 content-center justify-center flex -mt-10">
-                    {% include 'hex_panel.html' with src='https://static.djangoproject.com/img/logos/django-logo-negative.svg' %}
+                    {% include 'hex_panel.html' with src='https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/cucumber.svg' tech='cucumber' padding='pt-8 pl-6' %}
                 </div>
                 <div class="col-span-2 content-center justify-start flex -mt-10">
-                    {% include 'hex_panel.html' with src='https://tailwindcss.com/_next/static/media/tailwindcss-mark.d52e9897.svg' %}
+                    {% include 'hex_panel.html' with src='https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/html.svg' tech='html' padding='pt-10 pl-8'%}
                 </div>
-
                 <!-- row 4 -->
-                <div class="col-span-1 content-center justify-end flex -mt-10 mr-[-5.5rem]">
-                    {% include 'hex_panel.html' with src='https://wiki.postgresql.org/images/a/a4/PostgreSQL_logo.3colors.svg' %}
+                <div class="col-span-2 content-center justify-end flex -mt-10 mr-[-5.5rem]">
+                    {% include 'hex_panel.html' with src='https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/javascript.svg' tech='javascript' padding='pt-10 pl-7'%}
                 </div>
-                <div class="col-span-2 content-center justify-center flex -mt-10">
-                    {% include 'hex_panel.html' with src='https://static.djangoproject.com/img/logos/django-logo-negative.svg' %}
+                <div class="col-span-2 content-center justify-start flex -mt-10 ml-[5.5rem]">
+                    {% include 'hex_panel.html' with src='https://static.djangoproject.com/img/logos/django-logo-negative.svg' tech='jenkins' %}
                 </div>
-                <div class="col-span-2 content-center justify-start flex -mt-10 ml-[-5.5rem]">
-                    {% include 'hex_panel.html' with src='https://tailwindcss.com/_next/static/media/tailwindcss-mark.d52e9897.svg' %}
-                </div>
-
-                <!-- row 5 -->
-                <div class="col-span-2 content-center justify-end flex -mt-10">
-                    {% include 'hex_panel.html' with src='https://wiki.postgresql.org/images/a/a4/PostgreSQL_logo.3colors.svg' %}
-                </div>
-                <div class="col-span-2 content-center justify-start flex -mt-10">
-                    {% include 'hex_panel.html' with src='https://static.djangoproject.com/img/logos/django-logo-negative.svg' %}
-                </div>
-
-
-                
             </div>
         </div>
     </section>
-
-
      <section id="projects" class="w-full h-fit bg-red-400 p-10 inline-block text-white font-semibold">  
         <div class="h-[832px] w-full 2xl:w-[1456px] block xl:flex bg-seltrut-darkshade overflow-hidden relative float-left">
             <div class="h-[832px] w-fit xl:w-96 xl:block flex">
@@ -214,8 +272,6 @@
         </div>
         <div class=" text-white w-[40rem] h-80 xl:w-80 xl:h-48 float-left m-20 px-16 xl:px-10 py-8 xl:py-4 rounded-full bg-seltrut-dark bg-opacity-40 xl:text-xl text-4xl"><span class="text-6xl xl:text-4xl block">&#9432;</span> All projects are hosted on this site for now. I may host them separately in the future</div>
      </section>
-
-
      <section id="contact" class="w-screen h-[1000px] bg-violet-500 py-6 inline-block">
         <div class="w-full h-32 flex justify-center text-8xl">
             Get in Touch
