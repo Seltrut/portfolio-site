@@ -15,6 +15,7 @@ module.exports = {
     extend: {
       screens: {
         'tallscreen': { 'raw': '(min-aspect-ratio: 13/20)'},
+        '3xl': '2000px'
       },
       spacing: {
         '1/12': '8.3333333%',
