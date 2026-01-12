@@ -25,6 +25,6 @@ VALUE_CHOICES = (
 
 class Card(models.Model):
     card_id = models.AutoField(primary_key=True)
-    value = models.CharField(max_length=2, choices=VALUE_CHOICES, null=False, editable=False)
+    value = models.CharField(max_length=2, choices=VALUE_CHOICES, null=False)
     suit = models.CharField(max_length=8, choices=SUIT_CHOICES, null=False)
     order_number = models.IntegerField(null=False)

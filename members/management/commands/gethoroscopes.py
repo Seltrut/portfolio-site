@@ -56,33 +56,3 @@ class Command(BaseCommand):
             input=prompt,
         )
         return response.output_text, prompt
-
-
-
-
-# client = OpenAI(
-#     api_key=os.environ.get('OPENAI_API_KEY'),
-# )
-
-# def get_horoscopes():
-#     Horoscope.objects.all()
-#     histories = []
-#     for entry in Horoscope.objects.all():
-#         sign = entry.sign
-#         horoscope = ask_chatgpt_for_horoscope(sign)
-#         history = HoroscopeHist(sign=sign, horoscope=horoscope)
-#         histories.append(history)
-#         entry.today = horoscope
-
-#     DataHelper.save_all(histories)
-
-# def ask_chatgpt_for_horoscope(sign: str):
-#     tone = '' if randrange(10) % 2 == 0 else choice(tone_modifiers)
-#     weird = choice(weird_modifiers)
-#     prompt = 'Give me a ' + tone + ' horoscope for ' + sign + ' ' + weird
-#     response = client.responses.create(
-#         model="gpt-4o",
-#         input=prompt,
-#     )
-#     return response.output_text
-

@@ -1948,5 +1948,394 @@
       "hex_cd": "FCFCFC",
       "lego_id": 6514061
     }
+  },
+  {
+    "model": "beatthedeck.card",
+    "pk": 92,
+    "fields": {
+      "value": "A",
+      "suit": "DIAMONDS",
+      "order_number": 13
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 93,
+    "fields": {
+      "value": "2",
+      "suit": "DIAMONDS",
+      "order_number": 14
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 94,
+    "fields": {
+      "value": "3",
+      "suit": "DIAMONDS",
+      "order_number": 15
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 95,
+    "fields": {
+      "value": "4",
+      "suit": "DIAMONDS",
+      "order_number": 16
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 96,
+    "fields": {
+      "value": "5",
+      "suit": "DIAMONDS",
+      "order_number": 17
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 97,
+    "fields": {
+      "value": "6",
+      "suit": "DIAMONDS",
+      "order_number": 18
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 98,
+    "fields": {
+      "value": "7",
+      "suit": "DIAMONDS",
+      "order_number": 19
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 99,
+    "fields": {
+      "value": "8",
+      "suit": "DIAMONDS",
+      "order_number": 20
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 100,
+    "fields": {
+      "value": "9",
+      "suit": "DIAMONDS",
+      "order_number": 21
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 101,
+    "fields": {
+      "value": "10",
+      "suit": "DIAMONDS",
+      "order_number": 22
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 102,
+    "fields": {
+      "value": "J",
+      "suit": "DIAMONDS",
+      "order_number": 23
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 103,
+    "fields": {
+      "value": "Q",
+      "suit": "DIAMONDS",
+      "order_number": 24
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 104,
+    "fields": {
+      "value": "K",
+      "suit": "DIAMONDS",
+      "order_number": 25
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 105,
+    "fields": {
+      "value": "A",
+      "suit": "SPADES",
+      "order_number": 26
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 106,
+    "fields": {
+      "value": "2",
+      "suit": "SPADES",
+      "order_number": 27
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 107,
+    "fields": {
+      "value": "3",
+      "suit": "SPADES",
+      "order_number": 28
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 108,
+    "fields": {
+      "value": "4",
+      "suit": "SPADES",
+      "order_number": 29
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 109,
+    "fields": {
+      "value": "5",
+      "suit": "SPADES",
+      "order_number": 30
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 110,
+    "fields": {
+      "value": "6",
+      "suit": "SPADES",
+      "order_number": 31
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 111,
+    "fields": {
+      "value": "7",
+      "suit": "SPADES",
+      "order_number": 32
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 112,
+    "fields": {
+      "value": "8",
+      "suit": "SPADES",
+      "order_number": 33
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 113,
+    "fields": {
+      "value": "9",
+      "suit": "SPADES",
+      "order_number": 34
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 114,
+    "fields": {
+      "value": "10",
+      "suit": "SPADES",
+      "order_number": 35
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 115,
+    "fields": {
+      "value": "J",
+      "suit": "SPADES",
+      "order_number": 36
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 116,
+    "fields": {
+      "value": "Q",
+      "suit": "SPADES",
+      "order_number": 37
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 117,
+    "fields": {
+      "value": "K",
+      "suit": "SPADES",
+      "order_number": 38
+    }
+  }
+    ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 118,
+    "fields": {
+      "value": "A",
+      "suit": "CLUBS",
+      "order_number": 39
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 119,
+    "fields": {
+      "value": "2",
+      "suit": "CLUBS",
+      "order_number": 40
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 120,
+    "fields": {
+      "value": "3",
+      "suit": "CLUBS",
+      "order_number": 41
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 121,
+    "fields": {
+      "value": "4",
+      "suit": "CLUBS",
+      "order_number": 42
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 122,
+    "fields": {
+      "value": "5",
+      "suit": "CLUBS",
+      "order_number": 43
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 123,
+    "fields": {
+      "value": "6",
+      "suit": "CLUBS",
+      "order_number": 44
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 124,
+    "fields": {
+      "value": "7",
+      "suit": "CLUBS",
+      "order_number": 45
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 125,
+    "fields": {
+      "value": "8",
+      "suit": "CLUBS",
+      "order_number": 46
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 126,
+    "fields": {
+      "value": "9",
+      "suit": "CLUBS",
+      "order_number": 47
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 127,
+    "fields": {
+      "value": "10",
+      "suit": "CLUBS",
+      "order_number": 48
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 128,
+    "fields": {
+      "value": "J",
+      "suit": "CLUBS",
+      "order_number": 49
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 129,
+    "fields": {
+      "value": "Q",
+      "suit": "CLUBS",
+      "order_number": 50
+    }
+  }
+  ,
+  {
+    "model": "beatthedeck.card",
+    "pk": 130,
+    "fields": {
+      "value": "K",
+      "suit": "CLUBS",
+      "order_number": 51
+    }
   }
 ]

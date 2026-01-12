@@ -117,12 +117,10 @@
                         back end languages I've used Javascript less but it still feels relatively familiar and it was honestly 
                         fun finding out what I could do with it and how while creating this site.
                     </div>
-                    <div id="spaghetti-info" class="hidden pl-8 pr-8 py-10 h-full w-full animate-horoscope">
-                        I'm not sure where I would be without Jenkins. Probably on a beach somewhere having a nice time 
-                        with a smile on my face blissfully unaware of the bugs caused by some software I pushed. Certainly
-                        there would be less sleepless nights spent wondering why the Jenkins build failed while my
-                        local build is passing. Still, when working with enterprise systems it is nothing short of necessary 
-                        to ensure systems are working as intended
+                    <div id="more-info" class="hidden pl-8 pr-8 py-10 h-full w-full animate-horoscope">
+                        And more! There are so many exciting technologies out there that I'd love to work with in the future 
+                        when the project demamds it. If you actually read this feel free to let me know what technologies you find 
+                        and who knows I might use it for my next project.
                     </div>
                 </div>
             </div>
@@ -146,7 +144,7 @@
                 </div>
                 <!-- row 3 -->
                 <div class="col-span-2 content-center justify-end flex -mt-10 mr-0 xl:mr-8 3xl:mr-0">
-                    {% include 'hex_panel.html' with src='https://wiki.postgresql.org/images/a/a4/PostgreSQL_logo.3colors.svg' tech='sql' %}
+                    {% include 'hex_panel.html' with src='https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/sql.png' tech='sql' padding='pt-16' %}
                 </div>
                 <div class="col-span-1 content-center justify-center flex -mt-10 mr-0 xl:mr-8 3xl:mr-0">
                     {% include 'hex_panel.html' with src='https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/cucumber.svg' tech='cucumber' padding='pt-8 pl-6' %}
@@ -159,7 +157,7 @@
                     {% include 'hex_panel.html' with src='https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/javascript.svg' tech='javascript' padding='pt-10 pl-7'%}
                 </div>
                 <div class="col-span-2 content-center justify-start flex -mt-10 ml-[5.5rem] xl:ml-14 3xl:ml-[5.5rem] ">
-                    {% include 'hex_panel.html' with src='https://static.djangoproject.com/img/logos/django-logo-negative.svg' tech='spaghetti' %}
+                    {% include 'hex_panel.html' with src='https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/more.png' tech='more' padding='invert pt-8 pl-6' %}
                 </div>
             </div>
         </div>
@@ -172,19 +170,19 @@
                 Projects
             </div>
         </div>
-                <div id="project-1" class="w-full h-fit min-h-screen relative" >
+                <div id="project-1" class="w-full h-fit min-h-[700px] xl:min-h-screen relative bg-gray-500 bg-opacity-20" >
                     <div class="w-full h-32 flex justify-start p-12">
-                        <div class="relative text-6xl z-10 text-seltrut-light">
+                        <div class="relative text-6xl xl:text-7xl z-10 text-seltrut-light xl:ml-20">
                             Toy Brick <br>Mosaic Maker
                         </div>
                     </div>
                     <a href="{% url 'mosaic_maker' %}" class="rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 font-semibold text-xl cursor-pointer">
-                        <div class="absolute bottom-56 xl:bottom-12 text-5xl after:p-4 right-32 w-40 h-24 after:transition-transform after:duration-300 
+                        <div class="absolute bottom-12 text-5xl after:p-4 right-32 w-40 h-24 after:transition-transform after:duration-300 
                         after:ease-in-out after:hover:translate-x-2 after:hover:translate-y-2 after:border-2 after:border-seltrut-dark after:text-black
                          bg-amber-200 after:w-40 after:h-24 after:absolute after:-top-2 after:-left-2 after:content-['Try_It']">
                         </div>
                     </a>
-                    <div class="rounded-xl absolute top-12 right-28 ring-4 size-80 xl:size-[700px] ring-amber-200 z-10
+                    <div class="rounded-xl absolute top-12 right-28 xl:top-44 ring-4 size-80 xl:size-[700px] ring-amber-200 z-10
                     after:absolute after:right-0 after:top-0 after:ring-4 after:ring-red-500 after:size-80 xl:after:size-[700px] after:rotate-3 after:rounded-lg after:z-[-1]
                     before:absolute before:right-0 before:top-0 before:ring-4 before:ring-blue-500 before:size-80 xl:before:size-[700px] before:-rotate-6 before:rounded-lg before:z-[-1]">
                         <div class="size-80 xl:size-[700px] bg-no-repeat bg-cover rounded-xl
@@ -195,40 +193,44 @@
                             </div>
                         </div>
                     </div>
-                    <div class="bg-seltrut-dark w-96 h-fit  bg-opacity-70 absolute top-96 left-44 text-2xl p-5">
-                        Do you want to turn your favorite images into toy brick mosaics to hang on your wall? Well now's your chance! Upload your images to recieve 
+                    <div class="bg-gray-400 w-96 h-fit  bg-opacity-70 absolute top-44 left-10 xl:top-96 xl:left-96 text-2xl p-5">
+                        Ever wanted to turn your favorite images into toy brick mosaics to hang on your wall? Well now's your chance! Upload your images to recieve 
                         easily navigated directions for creating it out of toy bricks, including a list of parts that will make purchasing the parts a snap!
                     </div>
-                    <div class="bg-seltrut-dark w-72 h-fit p-3 bg-opacity-70 mt-10 absolute left-32 top-64 text-2xl">
+                    <div class="bg-seltrut-dark w-72 h-fit p-3 bg-opacity-70 mt-10 absolute right-20 bottom-44 xl:right-80 text-2xl">
                         Each mosaic breaks down into 16x16 panels for easy assembly
                     </div>
                 </div>
-                <div id="project-2" class="w-full h-[500px] xl:h-[700px] justify-center content-center text-center -m-10 bg-opacity-5 relative" >
+                <div id="project-2" class="w-full h-fit min-h-[700px] xl:min-h-screen relative bg-gray-600 bg-opacity-20 p-20" >
+                    <div class="w-full h-32 flex justify-start xl:p-12">
+                        <div class="flex justify-end w-full text-6xl xl:text-7xl z-10 text-seltrut-light xl:mr-40">
+                            Beat The Deck
+                        </div>
+                    </div>
                     <a href="{% url 'beat_the_deck' %}" class="rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 font-semibold text-xl cursor-pointer">
-                        <div class="absolute bottom-40 xl:bottom-20 text-5xl after:p-4 right-40 w-40 h-24 after:transition-transform 
+                        <div class="absolute bottom-16 xl:bottom-20 text-5xl after:p-4 right-40 w-40 h-24 after:transition-transform 
                         after:duration-300 after:ease-in-out after:hover:translate-x-2 after:hover:translate-y-2 after:border-2 after:border-seltrut-dark
                          after:text-black bg-amber-200 after:w-40 after:h-24 after:absolute after:-top-2 after:-left-2 after:content-['Play']">
                         </div>
                     </a>
-                    <div class="w-60 h-fit bg-slate-800  p-4 absolute left-28 top-16">
+                    <div class="bg-seltrut-dark w-96 xl:w-72 h-fit p-3 bg-opacity-70 mt-10 absolute left-20 bottom-8 xl:bottom-44 xl:right-80 text-2xl">
                         Found this game on social media but never could find a place to play it digitally so I made my own.
                     </div>
-                    <div class="w-96 rounded-full bg-blue-500 h-60 rotate-12 p-2 absolute bottom-40 xl:bottom-28 left-20">
-                        <div class="w-[23.75rem] h-56 rounded-full bg-seltrut-dark -rotate-12 py-8 px-10 border-2 border-blue-500 bg-opacity-90">
-                            Try beat the deck by guessing whether the next card is above or below the card currently on top of the pile. 
-                            Play with up to 12 piles. It's harder than it looks. Every day there's a new shuffle so share
-                            with your friends to see who can beat the deck.
-                        </div>
+                    <div class="bg-gray-400 w-96 h-fit bg-opacity-70 absolute top-44 right-10 xl:top-96 xl:right-96 text-2xl p-5">
+                        Try beat the deck by guessing whether the next card is above or below the card currently on top of the pile. 
+                        Play with up to 12 piles. It's harder than it looks. Every day there's a new shuffle so share
+                        with your friends to see who can beat the deck.
                     </div>
-                    <div class="rounded-xl absolute top-12 right-28 ring-4 size-80 xl:size-96 ring-white z-10
-                    after:absolute after:right-0 after:top-0 after:ring-4 after:ring-red-500 after:size-80 xl:after:size-96 after:rotate-3 after:rounded-lg after:z-[-1]
-                    before:absolute before:right-0 before:top-0 before:ring-4 before:ring-black before:size-80 xl:before:size-96 before:-rotate-6 before:rounded-lg before:z-[-1]">
-                        <div class="size-80 xl:size-96 bg-no-repeat bg-cover rounded-xl
+
+                    <div class="rounded-xl absolute top-44 left-28 xl:top-44 ring-4 size-80 xl:size-[700px] ring-amber-200 z-10
+                    after:absolute after:left-0 after:top-0 after:ring-4 after:ring-red-500 after:size-80 xl:after:size-[700px] after:rotate-3 after:rounded-lg after:z-[-1]
+                    before:absolute before:left-0 before:top-0 before:ring-4 before:ring-black before:size-80 xl:before:size-[700px] before:-rotate-6 before:rounded-lg before:z-[-1]">
+                        <div class="size-80 xl:size-[700px] bg-no-repeat bg-cover rounded-xl
                             bg-[url(https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/beat_the_deck.png)] relative ">
                         </div>
                     </div>
                 </div>
-                <div id="project-3" class="w-[1000px] h-[700px] justify-center content-center text-center bg-teal-800 relative" >
+                <div id="project-3" class="w-full h-fit min-h-[700px] xl:min-h-screen justify-center content-center text-center bg-teal-800 relative" >
                     <a href="{% url 'horoscope' %}" class="rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 font-semibold text-xl cursor-pointer">
                         <div class="absolute bottom-48 xl:bottom-20 text-5xl after:p-4 right-40 w-52 h-24 after:transition-transform after:text-4xl
                         after:duration-300 after:ease-in-out after:hover:translate-x-2 after:hover:translate-y-2 after:border-2 after:border-seltrut-dark
@@ -245,7 +247,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="project-4" class="w-[1000px] h-[700px] justify-center content-center text-center bg-blue-400 relative hidden"  >
+                <div id="project-4" class="w-full h-fit min-h-[700px] xl:min-h-screen justify-center content-center text-center bg-blue-400 relative"  >
                     What's Next?
                 </div>
             <!-- </div> -->

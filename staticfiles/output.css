@@ -662,14 +662,6 @@ video {
   position: sticky;
 }
 
-.-bottom-\[420px\]{
-  bottom: -420px;
-}
-
-.-left-12{
-  left: -3rem;
-}
-
 .-top-28{
   top: -7rem;
 }
@@ -688,10 +680,6 @@ video {
 
 .bottom-12{
   bottom: 3rem;
-}
-
-.bottom-16{
-  bottom: 4rem;
 }
 
 .bottom-20{
@@ -802,20 +790,12 @@ video {
   left: 4rem;
 }
 
-.left-2{
-  left: 0.5rem;
-}
-
 .left-20{
   left: 5rem;
 }
 
 .left-28{
   left: 7rem;
-}
-
-.left-32{
-  left: 8rem;
 }
 
 .left-96{
@@ -940,6 +920,10 @@ video {
 
 .right-2{
   right: 0.5rem;
+}
+
+.right-20{
+  right: 5rem;
 }
 
 .right-28{
@@ -1146,12 +1130,12 @@ video {
   top: 800px;
 }
 
-.right-44{
-  right: 11rem;
+.bottom-16{
+  bottom: 4rem;
 }
 
-.left-44{
-  left: 11rem;
+.bottom-8{
+  bottom: 2rem;
 }
 
 .z-10{
@@ -1194,20 +1178,12 @@ video {
   float: left;
 }
 
-.-m-10{
-  margin: -2.5rem;
-}
-
 .m-0{
   margin: 0px;
 }
 
 .m-1{
   margin: 0.25rem;
-}
-
-.m-10{
-  margin: 2.5rem;
 }
 
 .m-2{
@@ -1224,10 +1200,6 @@ video {
 
 .m-auto{
   margin: auto;
-}
-
-.m-3{
-  margin: 0.75rem;
 }
 
 .-my-40{
@@ -1320,10 +1292,6 @@ video {
   margin-bottom: 1.25rem;
 }
 
-.mb-8{
-  margin-bottom: 2rem;
-}
-
 .ml-10{
   margin-left: 2.5rem;
 }
@@ -1350,10 +1318,6 @@ video {
 
 .mr-0{
   margin-right: 0px;
-}
-
-.mr-10{
-  margin-right: 2.5rem;
 }
 
 .mr-40{
@@ -1396,8 +1360,24 @@ video {
   margin-top: 20rem;
 }
 
-.mb-10{
-  margin-bottom: 2.5rem;
+.ml-12{
+  margin-left: 3rem;
+}
+
+.ml-16{
+  margin-left: 4rem;
+}
+
+.ml-14{
+  margin-left: 3.5rem;
+}
+
+.mr-20{
+  margin-right: 5rem;
+}
+
+.mr-8{
+  margin-right: 2rem;
 }
 
 .block{
@@ -1498,10 +1478,6 @@ video {
   height: 4rem;
 }
 
-.h-20{
-  height: 5rem;
-}
-
 .h-24{
   height: 6rem;
 }
@@ -1530,18 +1506,6 @@ video {
   height: 1.25rem;
 }
 
-.h-52{
-  height: 13rem;
-}
-
-.h-56{
-  height: 14rem;
-}
-
-.h-60{
-  height: 15rem;
-}
-
 .h-80{
   height: 20rem;
 }
@@ -1554,24 +1518,12 @@ video {
   height: 1000px;
 }
 
-.h-\[1032px\]{
-  height: 1032px;
-}
-
 .h-\[650px\]{
   height: 650px;
 }
 
-.h-\[700px\]{
-  height: 700px;
-}
-
 .h-\[800px\]{
   height: 800px;
-}
-
-.h-\[832px\]{
-  height: 832px;
 }
 
 .h-auto{
@@ -1595,20 +1547,16 @@ video {
   height: 100vh;
 }
 
-.h-\[500px\]{
-  height: 500px;
-}
-
 .max-h-96{
   max-height: 24rem;
 }
 
-.min-h-screen{
-  min-height: 100vh;
+.min-h-\[700px\]{
+  min-height: 700px;
 }
 
-.w-1\/4{
-  width: 25%;
+.min-h-screen{
+  min-height: 100vh;
 }
 
 .w-10{
@@ -1681,14 +1629,6 @@ video {
 
 .w-96{
   width: 24rem;
-}
-
-.w-\[1000px\]{
-  width: 1000px;
-}
-
-.w-\[23\.75rem\]{
-  width: 23.75rem;
 }
 
 .w-\[40rem\]{
@@ -2442,10 +2382,6 @@ video {
   border-bottom-width: 4px;
 }
 
-.border-l-2{
-  border-left-width: 2px;
-}
-
 .border-t-2{
   border-top-width: 2px;
 }
@@ -2461,11 +2397,6 @@ video {
 .border-black{
   --tw-border-opacity: 1;
   border-color: rgb(0 0 0 / var(--tw-border-opacity));
-}
-
-.border-blue-500{
-  --tw-border-opacity: 1;
-  border-color: rgb(59 130 246 / var(--tw-border-opacity));
 }
 
 .border-gray-100{
@@ -2496,11 +2427,6 @@ video {
 .border-seltrut-dark{
   --tw-border-opacity: 1;
   border-color: rgb(38 34 46 / var(--tw-border-opacity));
-}
-
-.border-seltrut-darkshade{
-  --tw-border-opacity: 1;
-  border-color: rgb(63 77 111 / var(--tw-border-opacity));
 }
 
 .border-seltrut-light{
@@ -2546,11 +2472,6 @@ video {
 .bg-blue-700{
   --tw-bg-opacity: 1;
   background-color: rgb(29 78 216 / var(--tw-bg-opacity));
-}
-
-.bg-blue-900{
-  --tw-bg-opacity: 1;
-  background-color: rgb(30 58 138 / var(--tw-bg-opacity));
 }
 
 .bg-gray-400{
@@ -2638,19 +2559,9 @@ video {
   background-color: rgb(255 136 51 / var(--tw-bg-opacity));
 }
 
-.bg-slate-300{
-  --tw-bg-opacity: 1;
-  background-color: rgb(203 213 225 / var(--tw-bg-opacity));
-}
-
 .bg-slate-400{
   --tw-bg-opacity: 1;
   background-color: rgb(148 163 184 / var(--tw-bg-opacity));
-}
-
-.bg-slate-500{
-  --tw-bg-opacity: 1;
-  background-color: rgb(100 116 139 / var(--tw-bg-opacity));
 }
 
 .bg-slate-600{
@@ -2692,16 +2603,16 @@ video {
   --tw-bg-opacity: 0;
 }
 
+.bg-opacity-20{
+  --tw-bg-opacity: 0.2;
+}
+
 .bg-opacity-30{
   --tw-bg-opacity: 0.3;
 }
 
 .bg-opacity-40{
   --tw-bg-opacity: 0.4;
-}
-
-.bg-opacity-5{
-  --tw-bg-opacity: 0.05;
 }
 
 .bg-opacity-50{
@@ -2714,10 +2625,6 @@ video {
 
 .bg-opacity-70{
   --tw-bg-opacity: 0.7;
-}
-
-.bg-opacity-90{
-  --tw-bg-opacity: 0.9;
 }
 
 .bg-\[url\(https\:\/\/kats-bachelor-bucket\.s3\.us-east-2\.amazonaws\.com\/agi1\.jpg\)\]{
@@ -2940,6 +2847,10 @@ video {
 
 .pt-8{
   padding-top: 2rem;
+}
+
+.pl-16{
+  padding-left: 4rem;
 }
 
 .text-center{
@@ -3273,24 +3184,12 @@ video {
   transition-duration: 1000ms;
 }
 
-.duration-200{
-  transition-duration: 200ms;
-}
-
 .ease-in{
   transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
 }
 
 .ease-in-out{
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.ease-linear{
-  transition-timing-function: linear;
-}
-
-.ease-out{
-  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
 .sale-card .card:nth-child(even){
@@ -3321,6 +3220,11 @@ video {
 .before\:bottom-8::before{
   content: var(--tw-content);
   bottom: 2rem;
+}
+
+.before\:left-0::before{
+  content: var(--tw-content);
+  left: 0px;
 }
 
 .before\:right-0::before{
@@ -3485,6 +3389,11 @@ video {
 .after\:-top-2::after{
   content: var(--tw-content);
   top: -0.5rem;
+}
+
+.after\:left-0::after{
+  content: var(--tw-content);
+  left: 0px;
 }
 
 .after\:right-0::after{
@@ -3768,16 +3677,8 @@ video {
   z-index: 50;
 }
 
-.focus\:w-2\/6:focus{
-  width: 33.333333%;
-}
-
 .focus\:border-4:focus{
   border-width: 4px;
-}
-
-.focus\:border-l-8:focus{
-  border-left-width: 8px;
 }
 
 .focus\:outline-none:focus{
@@ -3893,16 +3794,8 @@ video {
 }
 
 @media (min-width: 1280px){
-  .xl\:static{
-    position: static;
-  }
-
   .xl\:fixed{
     position: fixed;
-  }
-
-  .xl\:bottom-12{
-    bottom: 3rem;
   }
 
   .xl\:bottom-16{
@@ -3911,10 +3804,6 @@ video {
 
   .xl\:bottom-20{
     bottom: 5rem;
-  }
-
-  .xl\:bottom-28{
-    bottom: 7rem;
   }
 
   .xl\:bottom-36{
@@ -3933,6 +3822,10 @@ video {
     left: 11rem;
   }
 
+  .xl\:left-96{
+    left: 24rem;
+  }
+
   .xl\:right-0{
     right: 0px;
   }
@@ -3941,12 +3834,28 @@ video {
     right: 4rem;
   }
 
+  .xl\:right-80{
+    right: 20rem;
+  }
+
   .xl\:right-96{
     right: 24rem;
   }
 
   .xl\:top-28{
     top: 7rem;
+  }
+
+  .xl\:top-44{
+    top: 11rem;
+  }
+
+  .xl\:top-96{
+    top: 24rem;
+  }
+
+  .xl\:bottom-44{
+    bottom: 11rem;
   }
 
   .xl\:order-1{
@@ -4010,6 +3919,14 @@ video {
     margin-top: 1.5rem;
   }
 
+  .xl\:ml-20{
+    margin-left: 5rem;
+  }
+
+  .xl\:mr-40{
+    margin-right: 10rem;
+  }
+
   .xl\:block{
     display: block;
   }
@@ -4034,11 +3951,6 @@ video {
   .xl\:size-60{
     width: 15rem;
     height: 15rem;
-  }
-
-  .xl\:size-96{
-    width: 24rem;
-    height: 24rem;
   }
 
   .xl\:size-\[700px\]{
@@ -4066,16 +3978,12 @@ video {
     height: 500px;
   }
 
-  .xl\:h-\[832px\]{
-    height: 832px;
-  }
-
   .xl\:h-full{
     height: 100%;
   }
 
-  .xl\:h-\[700px\]{
-    height: 700px;
+  .xl\:min-h-screen{
+    min-height: 100vh;
   }
 
   .xl\:w-1\/12{
@@ -4090,24 +3998,12 @@ video {
     width: 33.333333%;
   }
 
-  .xl\:w-64{
-    width: 16rem;
-  }
-
   .xl\:w-80{
     width: 20rem;
   }
 
-  .xl\:w-96{
-    width: 24rem;
-  }
-
   .xl\:w-\[1000px\]{
     width: 1000px;
-  }
-
-  .xl\:w-\[1200px\]{
-    width: 1200px;
   }
 
   .xl\:w-\[500px\]{
@@ -4124,6 +4020,10 @@ video {
 
   .xl\:w-auto{
     width: auto;
+  }
+
+  .xl\:w-72{
+    width: 18rem;
   }
 
   .xl\:min-w-\[800px\]{
@@ -4157,6 +4057,10 @@ video {
 
   .xl\:p-10{
     padding: 2.5rem;
+  }
+
+  .xl\:p-12{
+    padding: 3rem;
   }
 
   .xl\:px-10{
@@ -4204,10 +4108,9 @@ video {
     line-height: 1.75rem;
   }
 
-  .xl\:before\:size-96::before{
-    content: var(--tw-content);
-    width: 24rem;
-    height: 24rem;
+  .xl\:text-7xl{
+    font-size: 4.5rem;
+    line-height: 1;
   }
 
   .xl\:before\:size-\[700px\]::before{
@@ -4216,20 +4119,10 @@ video {
     height: 700px;
   }
 
-  .xl\:after\:size-96::after{
-    content: var(--tw-content);
-    width: 24rem;
-    height: 24rem;
-  }
-
   .xl\:after\:size-\[700px\]::after{
     content: var(--tw-content);
     width: 700px;
     height: 700px;
-  }
-
-  .xl\:focus\:w-80:focus{
-    width: 20rem;
   }
 }
 
@@ -4240,10 +4133,6 @@ video {
 
   .\32xl\:ml-40{
     margin-left: 10rem;
-  }
-
-  .\32xl\:w-\[1456px\]{
-    width: 1456px;
   }
 
   .\32xl\:grid-cols-3{
