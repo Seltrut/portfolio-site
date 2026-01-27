@@ -26,9 +26,9 @@
 {% endblock %}
 
 {% block content %}
-    <section id="intro" class="w-full h-[800px] bg-seltrut-test-100 xl:p-1 flex">
-        <div class="w-full xl:w-1/3 xl:h-96 bg-gray-400 bg-opacity-30 xl:left-1/3 top-80 absolute text-7xl font-extralight text-center py-12 rounded-xl z-10">
-            Hi, My name is Matt and I'm <br> 
+    <section id="intro" class="w-full min-h-screen bg-amber-500 xl:p-1 flex">
+        <div class="w-full xl:w-1/3 xl:h-96 bg-gray-400 bg-opacity-30 xl:left-1/3 top-96 absolute text-7xl font-extralight text-center py-12 rounded-xl z-10">
+            Hi, my name is Matt and I'm <br> 
             <span id="job-title" class="">
 
             </span>
@@ -120,7 +120,7 @@
                     <div id="more-info" class="hidden pl-8 pr-8 py-10 h-full w-full animate-horoscope">
                         And more! There are so many exciting technologies out there that I'd love to work with in the future 
                         when the project demamds it. If you actually read this feel free to let me know what technologies you find 
-                        and who knows I might use it for my next project.
+                        interesting or fun and who knows I might use it for my next project.
                     </div>
                 </div>
             </div>
@@ -166,11 +166,11 @@
         <hr class="h-px my-20 mx-40 bg-seltrut-darkshade border-0">
         <div class="w-full h-32 flex justify-center">
             <div class="relative text-8xl z-10 text-seltrut-light
-            before:absolute before:bg-emerald-500 before:h-5 before:w-36 before:hover:w-56 before:transition-all before:z-[-1] before:bottom-8 before:right-0">
+                        before:absolute before:bg-emerald-500 before:h-5 before:w-36 before:hover:w-56 before:transition-all before:z-[-1] before:bottom-8 before:right-0">
                 Projects
             </div>
         </div>
-                <div id="project-1" class="w-full h-fit min-h-[700px] xl:min-h-screen relative bg-gray-500 bg-opacity-20" >
+                <div id="project-1" class="w-full h-fit min-h-[700px] xl:min-h-screen relative" >
                     <div class="w-full h-32 flex justify-start p-12">
                         <div class="relative text-6xl xl:text-7xl z-10 text-seltrut-light xl:ml-20">
                             Toy Brick <br>Mosaic Maker
@@ -178,30 +178,30 @@
                     </div>
                     <a href="{% url 'mosaic_maker' %}" class="rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 font-semibold text-xl cursor-pointer">
                         <div class="absolute bottom-12 text-5xl after:p-4 right-32 w-40 h-24 after:transition-transform after:duration-300 
-                        after:ease-in-out after:hover:translate-x-2 after:hover:translate-y-2 after:border-2 after:border-seltrut-dark after:text-black
-                         bg-amber-200 after:w-40 after:h-24 after:absolute after:-top-2 after:-left-2 after:content-['Try_It']">
+                                    after:ease-in-out after:hover:translate-x-2 after:hover:translate-y-2 after:border-2 after:border-seltrut-light after:text-seltrut-light
+                                  bg-amber-500 after:w-40 after:h-24 after:absolute after:-top-2 after:-left-2 after:content-['Try_It']">
                         </div>
                     </a>
-                    <div class="rounded-xl absolute top-12 right-28 xl:top-44 ring-4 size-80 xl:size-[700px] ring-amber-200 z-10
-                    after:absolute after:right-0 after:top-0 after:ring-4 after:ring-red-500 after:size-80 xl:after:size-[700px] after:rotate-3 after:rounded-lg after:z-[-1]
-                    before:absolute before:right-0 before:top-0 before:ring-4 before:ring-blue-500 before:size-80 xl:before:size-[700px] before:-rotate-6 before:rounded-lg before:z-[-1]">
-                        <div class="size-80 xl:size-[700px] bg-no-repeat bg-cover rounded-xl
-                            bg-[url(https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/ball.png)] 
-                            hover:bg-[url(https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/ball_mosaic.png)] relative ">
+                    <div class="rounded-xl absolute top-12 right-28 xl:top-44 ring-4 size-80 xl:size-[500px] 3xl:size-[700px]  ring-amber-200 z-10
+                                after:absolute after:right-0 after:top-0 after:ring-4 after:ring-red-500 after:size-80 xl:after:size-[500px] 3xl:after:size-[700px] after:rotate-3 after:rounded-lg after:z-[-1]
+                                before:absolute before:right-0 before:top-0 before:ring-4 before:ring-blue-500 before:size-80 xl:before:size-[500px] 3xl:before:size-[700px] before:-rotate-6 before:rounded-lg before:z-[-1]">
+                        <div class="size-80 xl:size-[500px] 3xl:size-[700px] bg-no-repeat bg-cover rounded-xl
+                                    bg-[url(https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/ball.png)] 
+                                    hover:bg-[url(https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/ball_mosaic.png)] relative ">
                             <div class="w-40 text-seltrut-light bg-seltrut-dark h-24 font-semibold text-lg rounded bg-opacity-40 absolute top-2 right-2 border border-seltrut-light text-center">
                                 <span class="hidden xl:inline ">Hover</span><span class="inline xl:hidden text-nowrap">Click</span> to see what this would look like as a mosaic
                             </div>
                         </div>
                     </div>
-                    <div class="bg-gray-400 w-96 h-fit  bg-opacity-70 absolute top-44 left-10 xl:top-96 xl:left-96 text-2xl p-5">
+                    <div class="bg-gray-400 w-96 h-fit  bg-opacity-70 absolute top-44 left-10 xl:top-96 xl:left-56 text-2xl p-5">
                         Ever wanted to turn your favorite images into toy brick mosaics to hang on your wall? Well now's your chance! Upload your images to recieve 
                         easily navigated directions for creating it out of toy bricks, including a list of parts that will make purchasing the parts a snap!
                     </div>
-                    <div class="bg-seltrut-dark w-72 h-fit p-3 bg-opacity-70 mt-10 absolute right-20 bottom-44 xl:right-80 text-2xl">
+                    <div class="bg-gray-400 w-72 h-fit p-3 bg-opacity-70 mt-10 absolute bottom-44 left-[450px] xl:left-[700px] text-2xl ">
                         Each mosaic breaks down into 16x16 panels for easy assembly
                     </div>
                 </div>
-                <div id="project-2" class="w-full h-fit min-h-[700px] xl:min-h-screen relative bg-gray-600 bg-opacity-20 p-20" >
+                <div id="project-2" class="w-full h-fit min-h-[700px] xl:min-h-screen relative bg-gray-600 p-20" >
                     <div class="w-full h-32 flex justify-start xl:p-12">
                         <div class="flex justify-end w-full text-6xl xl:text-7xl z-10 text-seltrut-light xl:mr-40">
                             Beat The Deck
@@ -209,49 +209,59 @@
                     </div>
                     <a href="{% url 'beat_the_deck' %}" class="rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 font-semibold text-xl cursor-pointer">
                         <div class="absolute bottom-16 xl:bottom-20 text-5xl after:p-4 right-40 w-40 h-24 after:transition-transform 
-                        after:duration-300 after:ease-in-out after:hover:translate-x-2 after:hover:translate-y-2 after:border-2 after:border-seltrut-dark
-                         after:text-black bg-amber-200 after:w-40 after:h-24 after:absolute after:-top-2 after:-left-2 after:content-['Play']">
+                                    after:duration-300 after:ease-in-out after:hover:translate-x-2 after:hover:translate-y-2 after:border-2 after:border-seltrut-light
+                                  after:text-seltrut-light bg-amber-500 after:w-40 after:h-24 after:absolute after:-top-2 after:-left-2 after:content-['Play']">
                         </div>
                     </a>
-                    <div class="bg-seltrut-dark w-96 xl:w-72 h-fit p-3 bg-opacity-70 mt-10 absolute left-20 bottom-8 xl:bottom-44 xl:right-80 text-2xl">
+                    <div class="bg-seltrut-dark w-96 xl:w-72 h-fit p-3 bg-opacity-70 mt-10 absolute right-[435px] bottom-24 xl:right-[800px] text-2xl">
                         Found this game on social media but never could find a place to play it digitally so I made my own.
                     </div>
-                    <div class="bg-gray-400 w-96 h-fit bg-opacity-70 absolute top-44 right-10 xl:top-96 xl:right-96 text-2xl p-5">
+                    <div class="bg-seltrut-dark w-96 h-fit bg-opacity-70 absolute top-44 right-10 xl:top-96 xl:right-96 text-2xl p-5">
                         Try beat the deck by guessing whether the next card is above or below the card currently on top of the pile. 
                         Play with up to 12 piles. It's harder than it looks. Every day there's a new shuffle so share
                         with your friends to see who can beat the deck.
                     </div>
 
-                    <div class="rounded-xl absolute top-44 left-28 xl:top-44 ring-4 size-80 xl:size-[700px] ring-amber-200 z-10
-                    after:absolute after:left-0 after:top-0 after:ring-4 after:ring-red-500 after:size-80 xl:after:size-[700px] after:rotate-3 after:rounded-lg after:z-[-1]
-                    before:absolute before:left-0 before:top-0 before:ring-4 before:ring-black before:size-80 xl:before:size-[700px] before:-rotate-6 before:rounded-lg before:z-[-1]">
-                        <div class="size-80 xl:size-[700px] bg-no-repeat bg-cover rounded-xl
+                    <div class="rounded-xl absolute top-16 left-28 xl:top-44 ring-4 size-80 xl:size-[500px] 3xl:size-[700px] ring-amber-200 z-10
+                                after:absolute after:left-0 after:top-0 after:ring-4 after:ring-red-500 after:size-80 xl:after:size-[500px] 3xl:after:size-[700px] after:rotate-3 after:rounded-lg after:z-[-1]
+                                before:absolute before:left-0 before:top-0 before:ring-4 before:ring-black before:size-80 xl:before:size-[500px] 3xl:before:size-[700px] before:-rotate-6 before:rounded-lg before:z-[-1]">
+                        <div class="size-80 xl:size-[500px] 3xl:size-[700px] bg-no-repeat bg-cover rounded-xl
                             bg-[url(https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/beat_the_deck.png)] relative ">
                         </div>
                     </div>
                 </div>
-                <div id="project-3" class="w-full h-fit min-h-[700px] xl:min-h-screen justify-center content-center text-center bg-teal-800 relative" >
+                <div id="project-3" class="w-full h-fit min-h-[700px] xl:min-h-screen relative mt-10" >
+                    <div class="w-full h-32 flex justify-start xl:p-12">
+                        <div class="flex justify-start w-full text-6xl xl:text-7xl z-10 text-seltrut-light xl:mr-40 ml-10">
+                            Daily <br>Horoscope
+                        </div>
+                    </div>
                     <a href="{% url 'horoscope' %}" class="rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 font-semibold text-xl cursor-pointer">
-                        <div class="absolute bottom-48 xl:bottom-20 text-5xl after:p-4 right-40 w-52 h-24 after:transition-transform after:text-4xl
-                        after:duration-300 after:ease-in-out after:hover:translate-x-2 after:hover:translate-y-2 after:border-2 after:border-seltrut-dark
-                         after:text-black bg-amber-200 after:w-52 after:h-24 after:absolute after:-top-2 after:-left-2 after:content-['See_Yours']">
+                        <div class="absolute bottom-20 xl:bottom-20 text-5xl after:p-4 right-12 xl:right-40 w-52 h-24 after:transition-transform after:text-4xl
+                                    after:duration-300 after:ease-in-out after:hover:translate-x-2 after:hover:translate-y-2 after:border-2 after:border-seltrut-light
+                                  after:text-seltrut-light bg-amber-500 after:w-52 after:h-24 after:absolute after:-top-2 after:-left-2 after:content-['See_Yours']">
                         </div>
                     </a>
-                    <div class="w-60 h-fit bg-slate-800  p-4 absolute left-16 xl:left-28 top-16 xl:top-28">As someone who is against replacing people with AI and is not interested in Astrology, I thought I'd combine the two.</div>
-                    <div class="w-80 h-fit bg-slate-800  p-4 absolute left-20 bottom-40 xl:bottom-20">If there's one thing that ChatGPT is good at it's writing things people ordinarily wouldn't have time for. Come back every day for another horoscope that you definitely shouldn't listen to. If you're lucky you might even see some easter eggs that I added to the prompts just for fun.</div>
-                    <div class="rounded-xl absolute top-12 right-28 ring-4 h-80 w-[500px] ring-white z-10
-                    after:absolute after:right-0 after:top-0 after:ring-4 after:ring-blue-800  after:h-80 after:w-[500px] after:rotate-3 after:rounded-lg after:z-[-1]
-                    before:absolute before:right-0 before:top-0 before:ring-4 before:ring-yellow-600 before:h-80 before:w-[500px] before:-rotate-6 before:rounded-lg before:z-[-1]">
-                        <div class="h-80 w-[500px] xl:h-80 xl:w-[500px] bg-no-repeat bg-cover rounded-xl
+                    <div class="w-80 h-fit bg-gray-400 p-4 bg-opacity-70 absolute left-16 xl:left-[500px] top-32 xl:top-28 text-2xl 3xl:top-96">
+                        Powered by ChatGPT. That being said, please don't replace people with AI. With this I am not advocating for the use of AI in the place of people, but instead showing off that I can consume the API if there was a need.
+                    </div>
+                    <div class="w-[600px] h-fit bg-gray-400 bg-opacity-70 p-4 absolute left-20 xl:left-96 bottom-4 xl:bottom-20 text-2xl">
+
+                        If there's one thing that ChatGPT is good at it's writing things people ordinarily wouldn't have time for. Come back every day for another 
+                        horoscope that you definitely shouldn't listen to. If you're lucky you might even see some easter eggs 
+                        that I added to the prompts just for fun.
+                    </div>
+                    <div class="rounded-xl absolute top-8 xl:top-16 right-12 xl:right-28 ring-4 h-80 w-[500px] xl:h-[500px] xl:w-[780px] 3xl:h-[700px] 3xl:w-[1100px] ring-white z-10
+                                after:absolute after:right-0 after:top-0 after:ring-4 after:ring-blue-800 after:h-80 after:w-[500px] xl:after:h-[500px] xl:after:w-[780px] 3xl:after:h-[700px] 3xl:after:w-[1100px] after:rotate-3 after:rounded-lg after:z-[-1]
+                                before:absolute before:right-0 before:top-0 before:ring-4 before:ring-yellow-600 before:h-80 before:w-[500px] xl:before:h-[500px] xl:before:w-[780px] 3xl:before:h-[700px] 3xl:before:w-[1100px] before:-rotate-6 before:rounded-lg before:z-[-1]">
+                        <div class="h-80 w-[500px] xl:h-[500px] xl:w-[780px] 3xl:h-[700px] 3xl:w-[1100px] bg-no-repeat bg-cover rounded-xl
                             bg-[url(https://mb-portfolio-site-images.s3.us-east-2.amazonaws.com/landing/horoscope.png)] relative ">
                         </div>
                     </div>
                 </div>
-                <div id="project-4" class="w-full h-fit min-h-[700px] xl:min-h-screen justify-center content-center text-center bg-blue-400 relative"  >
+                <div id="project-4" class="w-full h-fit min-h-[700px] xl:min-h-screen justify-center content-center text-center bg-blue-400 relative hidden"  >
                     What's Next?
                 </div>
-            <!-- </div> -->
-        <!-- </div> -->
         <div class=" text-white w-[40rem] h-80 xl:w-80 xl:h-48 float-left m-20 px-16 xl:px-10 py-8 xl:py-4 rounded-full bg-seltrut-dark bg-opacity-40 xl:text-xl text-4xl hidden"><span class="text-6xl xl:text-4xl block">&#9432;</span> All projects are hosted on this site for now. I may host them separately in the future</div>
      </section>
      <section id="contact" class="w-screen h-[1000px] bg-violet-500 py-6 inline-block">
@@ -260,40 +270,44 @@
                 Get In Touch
             </div>
         </div>
-        <div class="w-full xl:w-1/3 h-fit bg-slate-400 absolute xl:left-1/3 grid xl:grid-cols-3 grid-cols-1 border-seltrut-dark shadow-black shadow-2xl overflow-hidden xl:min-w-[800px] mb-12">
-            <div class="w-full col-span-2 z-40 font-semibold text-xl">
-                <form  method="post"  class="w-full p-4 z-50">
-                    {% csrf_token %}
-                    {% for field in form %}
-                        <div class="w-full float-right mb-1">
-                            {{field.label}}
+        <div class="w-full flex justify-center"> 
+
+        
+            <div class="w-full xl:w-1/2 h-fit bg-slate-400 grid xl:grid-cols-3 grid-cols-1 border-seltrut-dark shadow-black shadow-2xl overflow-hidden xl:min-w-[800px] mb-12">
+                <div class="w-full col-span-2 z-40 font-semibold text-xl relative">
+                    <form  method="post"  class="w-full p-4 z-50">
+                        {% csrf_token %}
+                        {% for field in form %}
+                            <div class="w-full float-right mb-1">
+                                {{field.label}}
+                            </div>
+                            <div class="w-full">
+                                {{field}}
+                            </div>
+                        {% endfor %}
+                        <button class="bg-yellow-400 p-2 float-end mb-2 w-full" type="submit">
+                            Submit
+                        </button>
+                    </form>
+                    <div class="absolute rounded-full h-48 w-84 right-10 xl:-right-40 top-5 xl:top-10 bg-yellow-400 text-seltrut-light border-yellow-400 p-2 list-none font-mono font-semibold rotate-12 mt-2 xl:mt-0"> 
+                        <div class="rounded-full h-44 w-80 right-1/4 top-4 bg-seltrut-dark text-seltrut-light border-2 border-yellow-400 p-8 list-none font-mono font-semibold -rotate-12">
+                        <li class="m-2"> 
+                            <a href="mailto:MattBolopue@gmail.com">MattBolopue@gmail.com</a>
+                        </li>
+                        <li class="m-2">
+                            <a href="tel:+18564057011">(856) 405-7011</a>
+                        </li>
+                        <li class="m-2 hidden">
+                            SOCIALS
+                        </li>
                         </div>
-                        <div class="w-full">
-                            {{field}}
-                        </div>
-                    {% endfor %}
-                    <button class="bg-yellow-400 p-2 float-end mb-2 w-full" type="submit">
-                        Submit
-                    </button>
-                </form>
-                <div class="absolute rounded-full h-48 w-84 right-10 top-5 bg-yellow-400 text-seltrut-light border-yellow-400 p-2 list-none font-mono font-semibold rotate-12 mt-2 xl:mt-0"> 
-                    <div class="rounded-full h-44 w-80 right-1/4 top-4 bg-seltrut-dark text-seltrut-light border-2 border-yellow-400 p-8 list-none font-mono font-semibold -rotate-12">
-                    <li class="m-2"> 
-                        <a href="mailto:MattBolopue@gmail.com">MattBolopue@gmail.com</a>
-                    </li>
-                    <li class="m-2">
-                        <a href="tel:+18564057011">(856) 405-7011</a>
-                    </li>
-                    <li class="m-2">
-                        SOCIALS
-                    </li>
                     </div>
                 </div>
-            </div>
-            <div class="w-full h-full relative bg-[url(https://kats-bachelor-bucket.s3.us-east-2.amazonaws.com/agi1.jpg)] bg-cover bg-center grayscale z-30 ">
-                <div class="size-[21rem] xl:size-60 bg-seltrut-dark bg-opacity-50 m-5 mt-80 text-seltrut-light p-2 font-semibold text-2xl xl:text-base">
-                    If you like my work, have a project idea, are a potential employer, or just want to say "hi" please feel free to contact me here or through my contact info above.
-                     I'll get back to you as soon as I can. If not, please enjoy this picture, I thought it was neat.
+                <div class="w-full h-full relative bg-[url(https://kats-bachelor-bucket.s3.us-east-2.amazonaws.com/agi1.jpg)] bg-cover bg-center grayscale z-30 ">
+                    <div class="size-[21rem] xl:size-60 bg-seltrut-dark bg-opacity-50 m-5 mt-80 text-seltrut-light p-2 font-semibold text-2xl xl:text-base">
+                        If you like my work, have a project idea, are a potential employer, or just want to say "hi" please feel free to contact me here or through my contact info above.
+                        I'll get back to you as soon as I can. If not, please enjoy this picture, I thought it was neat.
+                    </div>
                 </div>
             </div>
         </div>
